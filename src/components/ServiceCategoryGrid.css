@@ -1,0 +1,178 @@
+/* ============================================================
+   PROFESSIONAL SERVICE CATEGORY GRID — LISTO PATRÓN
+   5x2 symmetrical desktop layout, bespoke duotone SVG squircles
+   ============================================================ */
+
+.lp-pro-cats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.lp-pro-cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px 16px 20px;
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(242, 96, 0, 0.12);
+  box-shadow:
+    0 4px 14px rgba(15, 23, 42, 0.05),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  text-decoration: none;
+  color: #18181B;
+  cursor: pointer;
+  overflow: visible;
+  transition:
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.lp-pro-cat-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(242, 96, 0, 0.55);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F5 100%);
+  box-shadow:
+    0 18px 36px rgba(242, 96, 0, 0.16),
+    0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* Squircle Icon Badge */
+.lp-pro-cat-icon-box {
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--cat-bg, linear-gradient(145deg, #FFF3E8 0%, #FFE4CC 100%));
+  color: var(--cat-color, #EA580C);
+  border: 1px solid var(--cat-border, rgba(242, 96, 0, 0.18));
+  box-shadow:
+    0 8px 18px var(--cat-shadow, rgba(242, 96, 0, 0.16)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+}
+
+.lp-pro-cat-icon-box svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.lp-pro-cat-card:hover .lp-pro-cat-icon-box {
+  transform: scale(1.1) rotate(-3deg);
+  box-shadow:
+    0 12px 24px var(--cat-shadow, rgba(242, 96, 0, 0.28)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Text hierarchy */
+.lp-pro-cat-texts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.lp-pro-cat-name {
+  font-family: 'Outfit', 'Nunito', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #18181B;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+
+.lp-pro-cat-sub {
+  font-family: 'Nunito', 'Outfit', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748B;
+  line-height: 1.25;
+}
+
+/* Signature "Ver todos" CTA Card */
+.lp-pro-cat-card.is-cta {
+  background: linear-gradient(145deg, #FF7A1F 0%, #F26000 55%, #D84800 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 12px 28px rgba(242, 96, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+}
+
+.lp-pro-cat-card.is-cta:hover {
+  background: linear-gradient(145deg, #FF8A33 0%, #FF6600 55%, #DF4B00 100%);
+  border-color: #FFFFFF;
+  box-shadow: 0 20px 40px rgba(242, 96, 0, 0.45);
+}
+
+.lp-pro-cat-card.is-cta .lp-pro-cat-icon-box {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(6px);
+}
+
+.lp-pro-cat-card.is-cta .lp-pro-cat-name {
+  color: #FFFFFF;
+}
+
+.lp-pro-cat-card.is-cta .lp-pro-cat-sub {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .lp-pro-cats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 780px) {
+  .lp-pro-cats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .lp-pro-cat-card {
+    padding: 18px 10px 16px;
+    border-radius: 18px;
+  }
+  .lp-pro-cat-icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+  }
+  .lp-pro-cat-icon-box svg {
+    width: 28px;
+    height: 28px;
+  }
+  .lp-pro-cat-name {
+    font-size: 13.5px;
+  }
+  .lp-pro-cat-sub {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 520px) {
+  .lp-pro-cats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

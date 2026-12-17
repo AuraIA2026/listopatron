@@ -16,6 +16,7 @@ import pro24 from '../assets/landing/extracted_24.jpeg';
 import pro25 from '../assets/landing/extracted_25.jpeg';
 import logoMarcador from '../assets/logo_marcador.png';
 import ShopCarouselRow from '../components/ShopCarouselRow';
+import ServiceCategoryGrid from '../components/ServiceCategoryGrid';
 import {
   StarburstSticker,
   FlashTagSticker,
@@ -2409,18 +2410,7 @@ export default function LandingPage({ navigate, lang }) {
     </div>
     <h2 className="section-title sr sr-delay-1">Todo lo que necesitas<br/><span>en un solo lugar</span></h2>
     <p className="section-sub">Desde plomería hasta niñeras — el profesional que buscas está a minutos de ti.</p>
-    <div className="cats-grid">
-      <a href="https://listopatron.vercel.app/?search=Mantenimiento" onClick={(e) => { e.preventDefault(); goToVercel('Mantenimiento'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/MECANICO.png" alt="Mantenimiento" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Mantenimiento</span></a>
-      <a href="https://listopatron.vercel.app/?search=Limpieza" onClick={(e) => { e.preventDefault(); goToVercel('Limpieza'); }} style={{cursor: "pointer"}} className="cat-card lp-has-mini-sticker"><MiniCardSticker text="🔥 TOP" variant="fire" rotate={8} /><span className="cat-icon"><img src="./assets/profesionales/limpiesa.png" alt="Limpieza" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Limpieza</span></a>
-      <a href="https://listopatron.vercel.app/?search=Cuidado%20personal" onClick={(e) => { e.preventDefault(); goToVercel('Cuidado personal'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/masajes.png" alt="Cuidado personal" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Cuidado personal</span></a>
-      <a href="https://listopatron.vercel.app/?search=Eventos" onClick={(e) => { e.preventDefault(); goToVercel('Eventos'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/organisadora de boda.png" alt="Eventos" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Eventos</span></a>
-      <a href="https://listopatron.vercel.app/?search=Personalizado" onClick={(e) => { e.preventDefault(); goToVercel('Personalizado'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/Pintor.png" alt="Personalizado" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Personalizado</span></a>
-      <a href="https://listopatron.vercel.app/?search=Electricista" onClick={(e) => { e.preventDefault(); goToVercel('Electricista'); }} style={{cursor: "pointer"}} className="cat-card lp-has-mini-sticker"><MiniCardSticker text="⚡ RÁPIDO" variant="gold" rotate={-7} /><span className="cat-icon"><img src="./assets/profesionales/electricista.png" alt="Electricista" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Electricista</span></a>
-      <a href="https://listopatron.vercel.app/?search=Plomero" onClick={(e) => { e.preventDefault(); goToVercel('Plomero'); }} style={{cursor: "pointer"}} className="cat-card lp-has-mini-sticker"><MiniCardSticker text="💥 OFERTA" variant="emerald" rotate={7} /><span className="cat-icon"><img src="./assets/profesionales/Plomero.png" alt="Plomero" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Plomero</span></a>
-      <a href="https://listopatron.vercel.app/?search=Mecánica" onClick={(e) => { e.preventDefault(); goToVercel('Mecánica'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/MECANICO.png" alt="Mec. Motos" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Mec. Motos</span></a>
-      <a href="https://listopatron.vercel.app/?search=Niñera" onClick={(e) => { e.preventDefault(); goToVercel('Niñera'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/niñera.png" alt="Niñera" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Niñera</span></a>
-      <a href="https://listopatron.vercel.app" onClick={(e) => { e.preventDefault(); goToVercel(''); }} style={{cursor: "pointer"}} className="cat-card cta-cat"><span className="cat-icon" style={{"color": "#fff", "display": "flex", "alignItems": "center", "justifyContent": "center", "width": "48px", "height": "48px", "fontSize": "24px"}}>✦</span><span className="cat-name">Ver todos</span></a>
-    </div>
+    <ServiceCategoryGrid onSelectCategory={(query) => goToVercel(query)} />
 
     {/*  Profesionales destacados  */}
     <div style={{"marginTop": "64px"}}>
