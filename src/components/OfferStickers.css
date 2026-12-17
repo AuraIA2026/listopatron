@@ -620,18 +620,71 @@
 }
 
 /* ============================================================
-   5. TIRA ANIMADA DE STICKERS DE OFERTAS (Ribbon de vida)
+   5. TIRA ANIMADA DE STICKERS DE OFERTAS (Grilla alineada 4 cols)
    ============================================================ */
 .lp-offers-sticker-strip {
   width: 100%;
   max-width: 1000px;
-  margin: 14px 15px 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 6px 4px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.lp-offers-sticker-strip .lp-flash-sticker {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 11px 14px;
+  border-radius: 16px;
+  border-width: 2.5px;
+  animation: none;
+  transform: none;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.lp-offers-sticker-strip .lp-flash-sticker:hover {
+  transform: translateY(-4px) scale(1.02) !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+.lp-offers-sticker-strip .lp-flash-texts {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.lp-offers-sticker-strip .lp-flash-title {
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lp-offers-sticker-strip .lp-flash-sub {
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 900px) {
+  .lp-offers-sticker-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lp-offers-sticker-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .lp-offers-sticker-strip .lp-flash-sticker {
+    padding: 9px 10px;
+  }
+  .lp-offers-sticker-strip .lp-flash-title { font-size: 11.5px; }
+  .lp-offers-sticker-strip .lp-flash-sub { font-size: 9.5px; }
 }
 
 /* Posicionamiento de stickers sobre contenedores existentes */

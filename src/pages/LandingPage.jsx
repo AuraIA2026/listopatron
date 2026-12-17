@@ -1366,49 +1366,50 @@ export default function LandingPage({ navigate, lang }) {
       </div>
     </div>
 
-    {/* TIRA ANIMADA DE STICKERS DE OFERTAS */}
-    <div className="lp-offers-sticker-strip" aria-label="Stickers de ofertas destacadas">
-      <FlashTagSticker
-        icon="🎁"
-        title="3 MESES GRATIS"
-        subtitle="Comercios Partner + Caja"
-        variant="fire"
-        rotate={-3}
-        onClick={() => setShowDeliveryModal(true)}
-      />
-      <FlashTagSticker
-        icon="🔥"
-        title="30% OFF BOLSAS"
-        subtitle="⏳ Oferta limitada"
-        variant="gold"
-        rotate={2.5}
-        onClick={() => {
-          const msg = encodeURIComponent("¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar la oferta limitada de 30% OFF.");
-          window.open(`https://wa.me/18099090455?text=${msg}`, '_blank');
-        }}
-      />
-      <FlashTagSticker
-        icon="⚡"
-        title="TIENDA EN OFERTA"
-        subtitle="Equipos desde RD$890"
-        variant="electric"
-        rotate={-2}
-        onClick={() => navigate ? navigate('shop') : (window.location.href = '/?page=shop')}
-      />
+    {/* TIRA ALINEADA Y ANIMADA DE STICKERS DE OFERTAS */}
+    <div style={{ width: '100%', padding: '16px 15px 2px', display: 'flex', justifyContent: 'center', boxSizing: 'border-box' }}>
+      <div className="lp-offers-sticker-strip" aria-label="Stickers de ofertas destacadas">
+        <FlashTagSticker
+          icon="🎁"
+          title="3 MESES GRATIS"
+          subtitle="Comercios Partner + Caja"
+          variant="fire"
+          rotate={0}
+          onClick={() => setShowDeliveryModal(true)}
+        />
+        <FlashTagSticker
+          icon="🔥"
+          title="30% OFF BOLSAS"
+          subtitle="⏳ Oferta limitada"
+          variant="gold"
+          rotate={0}
+          onClick={() => {
+            const msg = encodeURIComponent("¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar la oferta limitada de 30% OFF.");
+            window.open(`https://wa.me/18099090455?text=${msg}`, '_blank');
+          }}
+        />
+        <FlashTagSticker
+          icon="⚡"
+          title="TIENDA EN OFERTA"
+          subtitle="Equipos desde RD$890"
+          variant="electric"
+          rotate={0}
+          onClick={() => navigate ? navigate('shop') : (window.location.href = '/?page=shop')}
+        />
+        <FlashTagSticker
+          icon="💎"
+          title="SIN COMISIÓN"
+          subtitle="3 meses gratis · Planes Pro"
+          variant="emerald"
+          rotate={0}
+          onClick={() => setShowPlanModal(true)}
+        />
+      </div>
     </div>
 
     {/*  CARRUSEL OFICIAL DE PLANES PROFESIONALES (BÁSICO, GOLD, PLATINUM, VIP)  */}
-    <div id="planes-carrusel-section" style={{ width: '100%', background: '#F26000', padding: '26px 15px 12px', display: 'flex', justifyContent: 'center' }}>
+    <div id="planes-carrusel-section" style={{ width: '100%', background: '#F26000', padding: '14px 15px 12px', display: 'flex', justifyContent: 'center' }}>
       <div className="plans-hero-container">
-        {/* Sticker colgante de oferta sobre el carrusel de planes */}
-        <PriceDropSticker
-          label="¡SIN COMISIÓN!"
-          sub="3 MESES GRATIS"
-          rotate={-6}
-          className="lp-sticker-pos-tl"
-          onClick={() => setShowPlanModal(true)}
-        />
-
         {/* Flecha Anterior */}
         <button 
           onClick={prevPlanSlide} 
