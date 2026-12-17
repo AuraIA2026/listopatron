@@ -1,9 +1,10 @@
 // Carrusel de la Tienda: bolsas y empaques personalizados (formato tarjeta vertical)
 import React, { useEffect, useState } from 'react';
+import { StarburstSticker } from './OfferStickers';
 
 const WA = '18099090455';
 const waLink = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-const PEDIR = waLink('¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar el 20% de descuento en las primeras 5,000.');
+const PEDIR = waLink('¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar la oferta limitada de 30% OFF.');
 
 const SLIDES = [
   { img: '/tienda/bolsa1.jpg', main: true },
@@ -33,7 +34,17 @@ export default function BolsasCarousel() {
       <div className="bcv-head">
         <span className="bcv-tag">🛍️ Fábrica de bolsas</span>
         <h2>Fabricamos<br /><em>tus bolsas</em></h2>
-        <div className="bcv-offer"><b>20%</b><span>OFF<small>primeras 5,000</small></span></div>
+        <StarburstSticker
+          topText="OFERTA"
+          mainText="30% OFF"
+          subText="LIMITADA"
+          theme="gold"
+          size={84}
+          rotate={9}
+          style={{ position: 'absolute', top: '0px', right: '0px', zIndex: 4 }}
+          onClick={() => window.open(PEDIR, '_blank')}
+          title="¡30% OFF en bolsas personalizadas · Oferta limitada!"
+        />
       </div>
 
       <div className="bcv-stage">
@@ -63,7 +74,7 @@ const CSS = `
   background: radial-gradient(circle at 85% 10%, #ffb066 0%, transparent 45%), linear-gradient(160deg, #FF7A1F 0%, #FF6000 55%, #e85400 100%); box-shadow: 0 14px 34px rgba(255,96,0,.28); }
 .bcv-head { position: relative; }
 .bcv-tag { display: inline-block; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.5); padding: 4px 11px; border-radius: 99px; font-weight: 800; font-size: 12px; margin-bottom: 8px; }
-.bcv h2 { margin: 0; font-size: 34px; line-height: .98; font-weight: 900; letter-spacing: -.02em; color: #fff; text-transform: uppercase; }
+.bcv h2 { margin: 0; font-size: 30px; line-height: .98; font-weight: 900; letter-spacing: -.02em; color: #fff; text-transform: uppercase; padding-right: 84px; }
 .bcv h2 em { font-style: normal; color: #fff3e6; }
 .bcv-offer { position: absolute; top: 0; right: 0; display: flex; align-items: center; gap: 6px; background: #fff; color: #FF6000; border-radius: 16px; padding: 6px 10px; box-shadow: 0 10px 24px rgba(0,0,0,.2); animation: bcvPulse 2.2s ease-in-out infinite; }
 .bcv-offer b { font-size: 28px; font-weight: 900; line-height: 1; }

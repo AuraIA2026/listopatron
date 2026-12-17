@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ShopCarouselRow from '../components/ShopCarouselRow';
+import { StarburstSticker, FlashTagSticker, PriceDropSticker, MiniCardSticker, FloatingOfferStickerDock } from '../components/OfferStickers';
 
 const R = '/tienda/ropa/';
 const products = [
@@ -403,9 +404,26 @@ export default function ShopPage({ onNavigate, navigate }) {
       <ShopCarouselRow products={products} onPick={addToCart} />
 
       {/* SHOP HERO HEADER */}
-      <header className="shop-hero">
+      <header className="shop-hero" style={{ position: 'relative' }}>
         <div className="shop-hero-overlay"></div>
         <div className="shop-hero-content">
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
+            <FlashTagSticker
+              icon="🔥"
+              title="¡OFERTAS DE TIENDA!"
+              subtitle="Precios directos de fábrica"
+              variant="fire"
+              compact
+              rotate={-3}
+              onClick={() => setSelectedCategory('all')}
+            />
+            <PriceDropSticker
+              label="ENVÍO RÁPIDO"
+              sub="TODO RD 🇩🇴"
+              rotate={3}
+              onClick={() => setSelectedCategory('all')}
+            />
+          </div>
           <span className="shop-tag">INSUMOS PROFESIONALES</span>
           <h1 className="shop-hero-heading">
             <span className="shop-hero-subtitle">Equípate con</span>
@@ -425,7 +443,20 @@ export default function ShopPage({ onNavigate, navigate }) {
       {/* PRODUCT CATALOG CATALOG */}
       <main className="shop-main">
         <div className="shop-container">
-          <img src="/tienda/ropa/banner_pantalones.png" alt="Pantalones de trabajo flexibles, cómodos y elásticos" style={{ width: '100%', maxHeight: '420px', objectFit: 'cover', borderRadius: '22px', marginBottom: '40px', boxShadow: '0 14px 34px rgba(0,0,0,.15)' }} />
+          <div style={{ position: 'relative', marginBottom: '40px' }}>
+            <StarburstSticker
+              topText="¡OFERTA!"
+              mainText="PRECIOS"
+              subText="DE FÁBRICA"
+              theme="gold"
+              size={94}
+              rotate={10}
+              style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 5 }}
+              onClick={() => setSelectedCategory('pantalones')}
+              title="Ver pantalones de trabajo en oferta"
+            />
+            <img src="/tienda/ropa/banner_pantalones.png" alt="Pantalones de trabajo flexibles, cómodos y elásticos" style={{ width: '100%', maxHeight: '420px', objectFit: 'cover', borderRadius: '22px', display: 'block', boxShadow: '0 14px 34px rgba(0,0,0,.15)' }} />
+          </div>
           <h2 className="shop-section-title">Productos <span>Disponibles</span></h2>
           <p className="shop-section-sub">Insumos y equipos con los mejores estándares para tus servicios diarios.</p>
           
@@ -459,8 +490,37 @@ export default function ShopPage({ onNavigate, navigate }) {
 
           <div className="products-grid">
             {filteredProducts.map((product) => (
-              <div key={product.id} className="product-card">
-                {product.badge && <span className="product-card-badge">{product.badge}</span>}
+              <div key={product.id} className="product-card" style={{ position: 'relative' }}>
+                {product.badge === 'Oferta' ? (
+                  <StarburstSticker
+                    topText="¡HOT!"
+                    mainText="OFERTA"
+                    subText="HOY"
+                    theme="red"
+                    size={76}
+                    rotate={-10}
+                    style={{ position: 'absolute', top: '8px', left: '8px', zIndex: 5 }}
+                    onClick={() => addToCart(product)}
+                    title={`Agregar ${product.name} en oferta`}
+                  />
+                ) : product.badge === 'Más vendido' ? (
+                  <FlashTagSticker
+                    icon="⭐"
+                    title="MÁS VENDIDO"
+                    subtitle=""
+                    variant="gold"
+                    compact
+                    rotate={-4}
+                    style={{ position: 'absolute', top: '10px', left: '10px', zIndex: 5 }}
+                    onClick={() => addToCart(product)}
+                  />
+                ) : product.badge === 'Popular' ? (
+                  <MiniCardSticker text="🔥 POPULAR" variant="fire" rotate={-6} style={{ top: '10px', left: '10px', right: 'auto' }} />
+                ) : product.badge === 'Nuevo' ? (
+                  <MiniCardSticker text="✨ NUEVO" variant="emerald" rotate={-5} style={{ top: '10px', left: '10px', right: 'auto' }} />
+                ) : (
+                  product.badge && <span className="product-card-badge">{product.badge}</span>
+                )}
                 <div className="product-img-wrapper" style={{ position: 'relative' }}>
                   <img src={product.image} alt={product.name} className="product-img" />
                   <img src="./assets/logo_esquina.png" alt="Listo" className="shop-product-corner-badge" />
@@ -696,6 +756,16 @@ export default function ShopPage({ onNavigate, navigate }) {
       )}
 
       {/* FOOTER */}
+      <FloatingOfferStickerDock
+        onOpenPartner={() => { window.location.href = '/?page=socios'; }}
+        onOpenPlans={() => { window.location.href = '/?comprar-plan=1'; }}
+        onOpenShop={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onOpenBolsasWhatsApp={() => {
+          const msg = encodeURIComponent("¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar la oferta limitada de 30% OFF.");
+          window.open(`https://wa.me/18099090455?text=${msg}`, '_blank');
+        }}
+      />
+
       <footer className="shop-footer">
         <p className="footer-copy">© {new Date().getFullYear()} Listo Patrón. Todos los derechos reservados.</p>
       </footer>

@@ -1,9 +1,10 @@
 // Fila de tarjetas verticales de la Tienda (estilo Amazon)
 import React, { useEffect, useRef, useState } from 'react';
 import BolsasCarousel from './BolsasCarousel';
+import { StarburstSticker } from './OfferStickers';
 
 // Tarjeta vertical con cuadrícula 2x2 de productos que rota por páginas
-function ProductGridCard({ title, kicker, items, bg, accent, onPick }) {
+function ProductGridCard({ title, kicker, items, bg, accent, sticker, onPick }) {
   const pages = [];
   for (let k = 0; k < items.length; k += 4) pages.push(items.slice(k, k + 4));
   const [p, setP] = useState(0);
@@ -16,7 +17,22 @@ function ProductGridCard({ title, kicker, items, bg, accent, onPick }) {
   }, [p, pause, pages.length]);
 
   return (
-    <section className="sr-card" style={{ background: bg }} onMouseEnter={() => setPause(true)} onMouseLeave={() => setPause(false)}>
+    <section className={`sr-card ${sticker ? 'has-sticker' : ''}`} style={{ background: bg }} onMouseEnter={() => setPause(true)} onMouseLeave={() => setPause(false)}>
+      {sticker && (
+        <StarburstSticker
+          topText={sticker.topText}
+          mainText={sticker.mainText}
+          subText={sticker.subText}
+          theme={sticker.theme}
+          size={76}
+          rotate={sticker.rotate}
+          style={{ position: 'absolute', top: '10px', right: '10px', zIndex: 4 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (onPick && items[0]) onPick(items[0]);
+          }}
+        />
+      )}
       {kicker && <span className="sr-kick">{kicker}</span>}
       <h3 className="sr-title">{title}</h3>
       <div className="sr-pages">
@@ -50,10 +66,31 @@ export default function ShopCarouselRow({ products = [], onPick }) {
     { id: 'r4', name: 'Guantes de trabajo antideslizantes', price: 450, image: '/tienda/ropa_guantes.png', category: 'ropa' },
   ];
   const cards = [
-    { title: 'Ropa de trabajo', kicker: 'Uniformes para tu equipo', items: ropa, bg: 'linear-gradient(165deg,#ff8a2b,#d94f00)', accent: '#1d1d1f' },
+    {
+      title: 'Ropa de trabajo',
+      kicker: 'Uniformes para tu equipo',
+      items: ropa,
+      bg: 'linear-gradient(165deg,#ff8a2b,#d94f00)',
+      accent: '#1d1d1f',
+      sticker: { topText: '¡HOT!', mainText: 'OFERTA', subText: 'HOY', theme: 'gold', rotate: 9 },
+    },
     { title: 'Pantalones de trabajo', kicker: 'Resistentes y cómodos', items: by('pantalones'), bg: 'linear-gradient(165deg,#3a2a1e,#1f1712)', accent: '#FF6000' },
-    { title: 'Trajes y protección', kicker: 'Seguridad certificada', items: by('proteccion'), bg: 'linear-gradient(165deg,#24543b,#163626)', accent: '#2fb36b' },
-    { title: 'Equipos de seguridad', kicker: 'Esenciales del patrón', items: by('seguridad'), bg: 'linear-gradient(165deg,#1f3b73,#14264b)', accent: '#3b82f6' },
+    {
+      title: 'Trajes y protección',
+      kicker: 'Seguridad certificada',
+      items: by('proteccion'),
+      bg: 'linear-gradient(165deg,#24543b,#163626)',
+      accent: '#2fb36b',
+      sticker: { topText: 'TOP', mainText: 'PROMO', subText: 'PRO', theme: 'orange', rotate: -8 },
+    },
+    {
+      title: 'Equipos de seguridad',
+      kicker: 'Esenciales del patrón',
+      items: by('seguridad'),
+      bg: 'linear-gradient(165deg,#1f3b73,#14264b)',
+      accent: '#3b82f6',
+      sticker: { topText: 'DESDE', mainText: 'RD$890', subText: 'OFERTA', theme: 'red', rotate: 8 },
+    },
   ].filter((c) => c.items.length);
 
   const scroll = (dir) => {
@@ -79,11 +116,12 @@ const CSS = `
 .sr-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 24px 18px; scrollbar-width: none; }
 .sr-row::-webkit-scrollbar { display: none; }
 .sr-slot { flex: 0 0 clamp(270px, 24vw, 320px); height: 520px; scroll-snap-align: start; }
-.sr-card { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 22px 16px 16px; border-radius: 22px; color: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.18); transition: transform .25s; }
+.sr-card { position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 22px 16px 16px; border-radius: 22px; color: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.18); transition: transform .25s; }
 .sr-slot:hover .sr-card, .sr-slot:hover .bcv { transform: translateY(-4px); }
 .bcv { transition: transform .25s; }
 .sr-kick { font-size: 13px; font-weight: 700; opacity: .85; }
 .sr-title { margin: 0; font-size: 28px; line-height: 1.05; font-weight: 900; color: #fff; }
+.sr-card.has-sticker .sr-kick, .sr-card.has-sticker .sr-title { padding-right: 78px; }
 .sr-pages { position: relative; flex: 1; min-height: 0; }
 .sr-grid { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; opacity: 0; transform: translateX(16px); transition: opacity .6s, transform .6s; pointer-events: none; }
 .sr-grid.on { opacity: 1; transform: none; pointer-events: auto; }

@@ -1,0 +1,838 @@
+/* ============================================================
+   STICKERS ANIMADOS DE OFERTAS — LISTO PATRÓN
+   Estilo vinyl die-cut con borde blanco, brillo, chispas y rebote
+   ============================================================ */
+
+/* --- KEYFRAMES --- */
+@keyframes lpStickerWobble {
+  0%, 100% { transform: rotate(var(--st-rot, -7deg)) scale(1); }
+  25%      { transform: rotate(calc(var(--st-rot, -7deg) + 4deg)) scale(1.04); }
+  50%      { transform: rotate(calc(var(--st-rot, -7deg) - 3deg)) scale(1.01); }
+  75%      { transform: rotate(calc(var(--st-rot, -7deg) + 2deg)) scale(1.05); }
+}
+
+@keyframes lpStickerBounce {
+  0%, 100% { transform: translateY(0) rotate(var(--st-rot, -6deg)) scale(1); }
+  40%      { transform: translateY(-7px) rotate(calc(var(--st-rot, -6deg) + 3deg)) scale(1.05); }
+  65%      { transform: translateY(-2px) rotate(calc(var(--st-rot, -6deg) - 2deg)) scale(1.02); }
+}
+
+@keyframes lpStickerPulsePop {
+  0%, 100% { transform: rotate(var(--st-rot, -8deg)) scale(1); }
+  45%      { transform: rotate(calc(var(--st-rot, -8deg) + 3deg)) scale(1.08); }
+  55%      { transform: rotate(calc(var(--st-rot, -8deg) - 2deg)) scale(1.06); }
+}
+
+@keyframes lpStickerSwing {
+  0%, 100% { transform: rotate(calc(var(--st-rot, -5deg) - 4deg)); }
+  50%      { transform: rotate(calc(var(--st-rot, -5deg) + 5deg)); }
+}
+
+@keyframes lpStarSpinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes lpStickerSheen {
+  0%   { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+  20%  { opacity: 0.75; }
+  50%  { transform: translateX(180%) skewX(-24deg); opacity: 0; }
+  100% { transform: translateX(180%) skewX(-24deg); opacity: 0; }
+}
+
+@keyframes lpSparkleTwinkle {
+  0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.45; }
+  50%      { transform: scale(1.25) rotate(25deg); opacity: 1; }
+}
+
+@keyframes lpStickerIconHop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35%      { transform: translateY(-3px) scale(1.18) rotate(-8deg); }
+  65%      { transform: translateY(0) scale(1.05) rotate(6deg); }
+}
+
+@keyframes lpDockRing {
+  0%   { transform: scale(0.92); opacity: 0.8; }
+  70%  { transform: scale(1.38); opacity: 0; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+@keyframes lpDrawerPop {
+  from { opacity: 0; transform: translateY(18px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================================================
+   1. STARBURST STICKER (Sello estrella dentada die-cut)
+   ============================================================ */
+.lp-star-sticker {
+  --st-rot: -10deg;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--st-size, 108px);
+  height: var(--st-size, 108px);
+  cursor: pointer;
+  user-select: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  animation: lpStickerPulsePop 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.34));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+  z-index: 12;
+  font-family: 'Fredoka One', 'Outfit', system-ui, sans-serif;
+}
+
+.lp-star-sticker:hover {
+  animation-play-state: paused;
+  transform: rotate(0deg) scale(1.14) !important;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+}
+
+.lp-star-sticker:active {
+  transform: scale(0.98) !important;
+}
+
+.lp-star-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: lpStarSpinSlow 18s linear infinite;
+  overflow: visible;
+}
+
+.lp-star-content {
+  position: relative;
+  z-index: 2;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 0.96;
+  padding: 6px;
+  margin: 0 !important;
+  pointer-events: none;
+}
+
+.lp-star-top {
+  font-family: 'Outfit', 'Nunito', sans-serif;
+  font-size: calc(var(--st-size, 108px) * 0.11);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  opacity: 0.96;
+  margin: 0 0 1px 0 !important;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.lp-star-main {
+  font-size: calc(var(--st-size, 108px) * 0.235);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+.lp-star-sub {
+  font-family: 'Outfit', 'Nunito', sans-serif;
+  font-size: calc(var(--st-size, 108px) * 0.105);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  margin: 3px 0 0 0 !important;
+  background: rgba(0, 0, 0, 0.24);
+  padding: 2px 7px;
+  border-radius: 99px;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.lp-star-sparkle {
+  position: absolute;
+  z-index: 3;
+  font-size: calc(var(--st-size, 108px) * 0.18);
+  color: #FFF7AE !important;
+  margin: 0 !important;
+  text-shadow: 0 0 8px rgba(255, 230, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  animation: lpSparkleTwinkle 1.7s ease-in-out infinite;
+}
+
+.lp-star-sparkle.sp-1 { top: -4px; right: 2px; animation-delay: 0s; }
+.lp-star-sparkle.sp-2 { bottom: 2px; left: -2px; animation-delay: 0.85s; font-size: calc(var(--st-size, 108px) * 0.14); }
+
+/* Temas de Starburst (especificidad reforzada contra estilos padre) */
+.lp-star-sticker.lp-star-theme-red,
+.lp-star-sticker.lp-star-theme-red .lp-star-top,
+.lp-star-sticker.lp-star-theme-red .lp-star-sub { color: #FFFFFF !important; }
+.lp-star-sticker.lp-star-theme-red .lp-star-main { color: #FFF200 !important; }
+
+.lp-star-sticker.lp-star-theme-gold,
+.lp-star-sticker.lp-star-theme-gold .lp-star-top { color: #1E1300 !important; }
+.lp-star-sticker.lp-star-theme-gold .lp-star-main { color: #B91C1C !important; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65); }
+.lp-star-sticker.lp-star-theme-gold .lp-star-sub { background: #1E1300; color: #FFE600 !important; }
+
+.lp-star-sticker.lp-star-theme-orange,
+.lp-star-sticker.lp-star-theme-orange .lp-star-top,
+.lp-star-sticker.lp-star-theme-orange .lp-star-sub { color: #FFFFFF !important; }
+.lp-star-sticker.lp-star-theme-orange .lp-star-main { color: #FFF8C2 !important; }
+
+.lp-star-sticker.lp-star-theme-green,
+.lp-star-sticker.lp-star-theme-green .lp-star-top,
+.lp-star-sticker.lp-star-theme-green .lp-star-sub { color: #FFFFFF !important; }
+.lp-star-sticker.lp-star-theme-green .lp-star-main { color: #FEF08A !important; }
+
+.lp-star-sticker.lp-star-theme-purple,
+.lp-star-sticker.lp-star-theme-purple .lp-star-top,
+.lp-star-sticker.lp-star-theme-purple .lp-star-sub { color: #FFFFFF !important; }
+.lp-star-sticker.lp-star-theme-purple .lp-star-main { color: #FDE047 !important; }
+
+/* ============================================================
+   2. FLASH TAG STICKER (Sticker die-cut oval/píldora con brillo)
+   ============================================================ */
+.lp-flash-sticker {
+  --st-rot: -4deg;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px 7px 11px;
+  border-radius: 18px;
+  border: 3px solid #FFFFFF;
+  color: #FFFFFF;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.28),
+    0 2px 0 rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  animation: lpStickerWobble 3.4s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  z-index: 12;
+  font-family: 'Outfit', 'Nunito', system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.lp-flash-sticker::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 13px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+.lp-flash-sticker::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 48%;
+  height: 120%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: lpStickerSheen 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.lp-flash-sticker:hover {
+  animation-play-state: paused;
+  transform: rotate(0deg) scale(1.09) translateY(-2px) !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36);
+}
+
+.lp-flash-icon {
+  font-size: 20px;
+  line-height: 1;
+  display: inline-block;
+  animation: lpStickerIconHop 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+}
+
+.lp-flash-texts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.08;
+}
+
+.lp-flash-title {
+  font-family: 'Fredoka One', 'Outfit', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+}
+
+.lp-flash-sub {
+  font-size: 10.5px;
+  font-weight: 800;
+  opacity: 0.95;
+  white-space: nowrap;
+}
+
+.lp-flash-sticker.compact {
+  padding: 5px 11px 5px 9px;
+  border-width: 2.5px;
+  border-radius: 14px;
+  gap: 6px;
+}
+.lp-flash-sticker.compact::before { border-radius: 10px; }
+.lp-flash-sticker.compact .lp-flash-icon { font-size: 15px; }
+.lp-flash-sticker.compact .lp-flash-title { font-size: 11.5px; }
+.lp-flash-sticker.compact .lp-flash-sub { font-size: 9.5px; }
+
+/* Variantes de color FlashTag */
+.lp-flash-fire {
+  background: linear-gradient(135deg, #FF2A5F 0%, #FF5100 55%, #FF8C00 100%);
+}
+.lp-flash-gold {
+  background: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
+  color: #1F1300;
+}
+.lp-flash-gold .lp-flash-title {
+  color: #991B1B;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.lp-flash-gold .lp-flash-sub { color: #1F1300; }
+.lp-flash-gold::before { border-color: rgba(153, 27, 27, 0.35); }
+
+.lp-flash-emerald {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+}
+.lp-flash-electric {
+  background: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%);
+}
+
+/* ============================================================
+   3. PRICE DROP / HANGING TAG STICKER (Etiqueta colgante)
+   ============================================================ */
+.lp-price-sticker {
+  --st-rot: 5deg;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px 6px 16px;
+  background: linear-gradient(135deg, #FFE600 0%, #FFB800 100%);
+  color: #1C1000;
+  border: 3px solid #FFFFFF;
+  border-radius: 10px 18px 18px 10px;
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.28);
+  font-family: 'Fredoka One', 'Outfit', sans-serif;
+  transform-origin: 12px 50%;
+  animation: lpStickerSwing 3.2s ease-in-out infinite;
+  cursor: pointer;
+  user-select: none;
+  z-index: 12;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lp-price-sticker:hover {
+  animation-play-state: paused;
+  transform: rotate(0deg) scale(1.1) !important;
+}
+
+.lp-price-hole {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: inset 0 1.5px 2px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.lp-price-label {
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  color: #B91C1C;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lp-price-sub {
+  font-family: 'Outfit', 'Nunito', sans-serif;
+  font-size: 10.5px;
+  font-weight: 900;
+  background: #1C1000;
+  color: #FFE600;
+  padding: 2px 7px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   4. FLOATING OFFER STICKER DOCK (Esquina inferior izquierda)
+   ============================================================ */
+.lp-offer-dock-wrap {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: 'Outfit', 'Nunito', system-ui, sans-serif;
+}
+
+.lp-offer-dock-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.lp-offer-dock-visual {
+  --st-rot: -5deg;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #FF1E56 0%, #FF5E00 60%, #FF9A00 100%);
+  color: #FFFFFF;
+  border: 3.5px solid #FFFFFF;
+  border-radius: 999px;
+  padding: 8px 18px 8px 10px;
+  box-shadow:
+    0 12px 28px rgba(255, 58, 0, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+  animation: lpStickerBounce 2.8s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  pointer-events: none;
+}
+
+.lp-offer-dock-visual::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 3px solid #FFE600;
+  animation: lpDockRing 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.lp-offer-dock-btn:hover .lp-offer-dock-visual {
+  animation-play-state: paused;
+  transform: rotate(0deg) scale(1.08) translateY(-3px) !important;
+  box-shadow: 0 16px 36px rgba(255, 58, 0, 0.6);
+}
+
+.lp-offer-dock-star {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #FFE600;
+  color: #B91C1C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+  animation: lpStickerIconHop 1.6s ease-in-out infinite;
+}
+
+.lp-offer-dock-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.08;
+}
+
+.lp-offer-dock-kicker {
+  font-size: 9.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #FFF4A3;
+}
+
+.lp-offer-dock-title {
+  font-family: 'Fredoka One', 'Outfit', sans-serif;
+  font-size: 14.5px;
+  color: #FFFFFF;
+  text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
+}
+
+.lp-offer-dock-count {
+  position: absolute;
+  top: -9px;
+  right: -6px;
+  background: #FFE600;
+  color: #991B1B;
+  border: 2.5px solid #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 99px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+  letter-spacing: 0.3px;
+}
+
+/* Panel desplegable de Ofertas */
+.lp-offer-panel {
+  width: min(350px, calc(100vw - 32px));
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 3px solid #FF6B00;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  animation: lpDrawerPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.lp-offer-panel-head {
+  background: linear-gradient(135deg, #FF2A5F 0%, #FF6B00 100%);
+  color: #FFFFFF;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lp-offer-panel-head h4 {
+  margin: 0;
+  font-family: 'Fredoka One', 'Outfit', sans-serif;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.lp-offer-panel-head p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  opacity: 0.92;
+  font-weight: 600;
+}
+
+.lp-offer-panel-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.lp-offer-panel-close:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: rotate(90deg);
+}
+
+.lp-offer-panel-list {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: #FFF9F5;
+}
+
+.lp-offer-card-item {
+  width: 100%;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1.5px solid #FFE2CC;
+  border-radius: 16px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lp-offer-card-item:hover {
+  transform: translateY(-2px) scale(1.015);
+  border-color: #FF6B00;
+  box-shadow: 0 8px 18px rgba(242, 96, 0, 0.16);
+}
+
+.lp-offer-mini-badge {
+  min-width: 56px;
+  height: 52px;
+  border-radius: 14px;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-family: 'Fredoka One', 'Outfit', sans-serif;
+  line-height: 1;
+  transform: rotate(-4deg);
+  flex-shrink: 0;
+}
+
+.lp-offer-mini-badge strong { font-size: 15px; }
+.lp-offer-mini-badge span {
+  font-family: 'Outfit', sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.lp-offer-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lp-offer-card-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #1A1A2E;
+  margin-bottom: 2px;
+}
+
+.lp-offer-card-desc {
+  font-size: 11.5px;
+  color: #64748B;
+  line-height: 1.3;
+}
+
+.lp-offer-card-go {
+  font-size: 16px;
+  font-weight: 900;
+  color: #FF6B00;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   5. TIRA ANIMADA DE STICKERS DE OFERTAS (Ribbon de vida)
+   ============================================================ */
+.lp-offers-sticker-strip {
+  width: 100%;
+  max-width: 1000px;
+  margin: 14px 15px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 4px;
+}
+
+/* Posicionamiento de stickers sobre contenedores existentes */
+.lp-sticker-anchor {
+  position: relative;
+}
+
+.lp-sticker-pos-tl {
+  position: absolute;
+  top: -16px;
+  left: 10px;
+}
+
+.lp-sticker-pos-tr {
+  position: absolute;
+  top: -16px;
+  right: 10px;
+}
+
+.lp-sticker-pos-video-tl {
+  position: absolute;
+  top: clamp(16px, 2.6vw, 24px);
+  left: clamp(16px, 2.6vw, 24px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .lp-star-sticker {
+    width: calc(var(--st-size, 108px) * 0.78);
+    height: calc(var(--st-size, 108px) * 0.78);
+  }
+  .lp-star-main { font-size: calc(var(--st-size, 108px) * 0.19); }
+  .lp-star-top  { font-size: calc(var(--st-size, 108px) * 0.092); }
+  .lp-star-sub  { font-size: calc(var(--st-size, 108px) * 0.095); }
+
+  .lp-sticker-pos-tl { top: -10px; left: 4px; }
+  .lp-sticker-pos-tr { top: -10px; right: 4px; }
+
+  .lp-offer-dock-wrap {
+    bottom: 18px;
+    left: 14px;
+  }
+  .sx .lp-offer-dock-wrap {
+    bottom: 78px;
+  }
+  .lp-offer-dock-visual {
+    padding: 7px 14px 7px 8px;
+    gap: 8px;
+  }
+  .lp-offer-dock-star {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+  .lp-offer-dock-title {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lp-offers-sticker-strip {
+    gap: 8px;
+  }
+  .lp-flash-sticker {
+    padding: 6px 11px 6px 9px;
+  }
+  .lp-flash-title { font-size: 12px; }
+  .lp-flash-sub { font-size: 9.5px; }
+}
+
+/* ============================================================
+   6. MINI STICKER FLOTANTE PARA TARJETAS (Categorías / Badges)
+   ============================================================ */
+.lp-mini-card-sticker {
+  --st-rot: 8deg;
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 2.5px solid #FFFFFF;
+  background: linear-gradient(135deg, #FF1E56 0%, #FF6B00 100%);
+  color: #FFFFFF;
+  font-family: 'Fredoka One', 'Outfit', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  box-shadow: 0 5px 12px rgba(255, 30, 86, 0.38);
+  animation: lpStickerPulsePop 2.4s ease-in-out infinite;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.lp-mini-card-sticker.gold {
+  background: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
+  color: #7C2D12;
+  box-shadow: 0 5px 12px rgba(245, 158, 11, 0.4);
+}
+
+.lp-mini-card-sticker.emerald {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  box-shadow: 0 5px 12px rgba(16, 185, 129, 0.4);
+}
+
+/* ============================================================
+   7. COMIC POP / MEGAPHONE STICKER (Burbuja explosiva de oferta)
+   ============================================================ */
+.lp-comic-sticker {
+  --st-rot: -6deg;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 22px 22px 22px 4px;
+  border: 3.5px solid #FFFFFF;
+  background: linear-gradient(135deg, #FF005C 0%, #FF5500 55%, #FFB800 100%);
+  color: #FFFFFF;
+  font-family: 'Fredoka One', 'Outfit', sans-serif;
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    0 10px 24px rgba(255, 30, 86, 0.42),
+    4px 4px 0 rgba(20, 12, 0, 0.25);
+  animation: lpStickerBounce 3s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 12;
+}
+
+.lp-comic-sticker:hover {
+  animation-play-state: paused;
+  transform: rotate(0deg) scale(1.1) translateY(-3px) !important;
+}
+
+.lp-comic-emoji {
+  font-size: 22px;
+  line-height: 1;
+  animation: lpStickerIconHop 1.5s ease-in-out infinite;
+}
+
+.lp-comic-texts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.05;
+}
+
+.lp-comic-big {
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #FFF8C2;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+}
+
+.lp-comic-small {
+  font-family: 'Outfit', 'Nunito', sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+/* Helpers de fila de stickers inline dentro de secciones */
+.lp-section-sticker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 10px auto 18px;
+}
+
+/* Asegurar que cat-card permita ver el mini sticker sobresaliendo */
+.cat-card.lp-has-mini-sticker {
+  position: relative;
+  overflow: visible !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-star-sticker,
+  .lp-star-svg,
+  .lp-star-sparkle,
+  .lp-flash-sticker,
+  .lp-flash-sticker::after,
+  .lp-flash-icon,
+  .lp-price-sticker,
+  .lp-offer-dock-visual,
+  .lp-offer-dock-visual::before,
+  .lp-offer-dock-star,
+  .lp-mini-card-sticker,
+  .lp-comic-sticker,
+  .lp-comic-emoji {
+    animation: none !important;
+  }
+}

@@ -16,6 +16,14 @@ import pro24 from '../assets/landing/extracted_24.jpeg';
 import pro25 from '../assets/landing/extracted_25.jpeg';
 import logoMarcador from '../assets/logo_marcador.png';
 import ShopCarouselRow from '../components/ShopCarouselRow';
+import {
+  StarburstSticker,
+  FlashTagSticker,
+  PriceDropSticker,
+  MiniCardSticker,
+  ComicPopSticker,
+  FloatingOfferStickerDock,
+} from '../components/OfferStickers';
 
 function DeliveryPartnerModal({ onClose, navigate }) {
   const [activeTab, setActiveTab] = useState('registro'); // 'registro' | 'programa' | 'pasos' | 'documentos' | 'soluciones' | 'testimonios' | 'dudas'
@@ -1070,6 +1078,17 @@ export default function LandingPage({ navigate, lang }) {
     </div>
   </a>
 
+  {/*  STICKER FLOTANTE INTERACTIVO DE OFERTAS  */}
+  <FloatingOfferStickerDock
+    onOpenPlans={() => setShowPlanModal(true)}
+    onOpenPartner={() => setShowDeliveryModal(true)}
+    onOpenShop={() => navigate ? navigate('shop') : (window.location.href = '/?page=shop')}
+    onOpenBolsasWhatsApp={() => {
+      const msg = encodeURIComponent("¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar la oferta limitada de 30% OFF.");
+      window.open(`https://wa.me/18099090455?text=${msg}`, '_blank');
+    }}
+  />
+
   {/*  BOTÓN SCROLL TO TOP  */}
   <button className="scroll-top" id="scrollTop" aria-label="Volver arriba">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -1230,6 +1249,19 @@ export default function LandingPage({ navigate, lang }) {
         <span className="snowflake" style={{ left: '94%', animationDelay: '2s', animationDuration: '8.5s' }}>❅</span>
       </div>
 
+      {/* Sticker animado de oferta en la esquina superior izquierda del video */}
+      <StarburstSticker
+        topText="¡OFERTA!"
+        mainText="3 MESES"
+        subText="GRATIS"
+        theme="red"
+        size={90}
+        rotate={-10}
+        className="lp-sticker-pos-video-tl"
+        onClick={() => setShowDeliveryModal(true)}
+        title="¡3 meses gratis en PedidosListo Partner! Haz clic para ver la oferta"
+      />
+
       {/* Video 1: Navidad Santa sobre el Monumento (sale primero - sin loop, al terminar pasa al siguiente) */}
       <video
         ref={navidadVideoRef}
@@ -1333,9 +1365,49 @@ export default function LandingPage({ navigate, lang }) {
       </div>
     </div>
 
+    {/* TIRA ANIMADA DE STICKERS DE OFERTAS */}
+    <div className="lp-offers-sticker-strip" aria-label="Stickers de ofertas destacadas">
+      <FlashTagSticker
+        icon="🎁"
+        title="3 MESES GRATIS"
+        subtitle="Comercios Partner + Caja"
+        variant="fire"
+        rotate={-3}
+        onClick={() => setShowDeliveryModal(true)}
+      />
+      <FlashTagSticker
+        icon="🔥"
+        title="30% OFF BOLSAS"
+        subtitle="⏳ Oferta limitada"
+        variant="gold"
+        rotate={2.5}
+        onClick={() => {
+          const msg = encodeURIComponent("¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar la oferta limitada de 30% OFF.");
+          window.open(`https://wa.me/18099090455?text=${msg}`, '_blank');
+        }}
+      />
+      <FlashTagSticker
+        icon="⚡"
+        title="TIENDA EN OFERTA"
+        subtitle="Equipos desde RD$890"
+        variant="electric"
+        rotate={-2}
+        onClick={() => navigate ? navigate('shop') : (window.location.href = '/?page=shop')}
+      />
+    </div>
+
     {/*  CARRUSEL OFICIAL DE PLANES PROFESIONALES (BÁSICO, GOLD, PLATINUM, VIP)  */}
-    <div id="planes-carrusel-section" style={{ width: '100%', background: '#F26000', padding: '16px 15px 12px', display: 'flex', justifyContent: 'center' }}>
+    <div id="planes-carrusel-section" style={{ width: '100%', background: '#F26000', padding: '26px 15px 12px', display: 'flex', justifyContent: 'center' }}>
       <div className="plans-hero-container">
+        {/* Sticker colgante de oferta sobre el carrusel de planes */}
+        <PriceDropSticker
+          label="¡SIN COMISIÓN!"
+          sub="3 MESES GRATIS"
+          rotate={-6}
+          className="lp-sticker-pos-tl"
+          onClick={() => setShowPlanModal(true)}
+        />
+
         {/* Flecha Anterior */}
         <button 
           onClick={prevPlanSlide} 
@@ -1448,6 +1520,7 @@ export default function LandingPage({ navigate, lang }) {
       }}
       style={{
         display: "block",
+        position: "relative",
         width: "100%",
         maxWidth: "1000px",
         margin: "18px 15px 6px",
@@ -1469,6 +1542,20 @@ export default function LandingPage({ navigate, lang }) {
       }}
       title="¡Entra y conoce nuestros restaurantes en Pedidos Listo!"
     >
+      <FlashTagSticker
+        icon="🛵"
+        title="¡PIDE HOY!"
+        subtitle="Delivery Express RD"
+        variant="fire"
+        compact
+        rotate={-4}
+        style={{ position: "absolute", top: "14px", left: "14px", zIndex: 3 }}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.href = 'https://listopatron.vercel.app/?page=mandame';
+        }}
+      />
       <img 
         src="./assets/banner_tienes_hambre.jpg" 
         alt="¿Tienes Hambre? ¡Entra y conoce nuestros restaurantes! Ver restaurantes - PedidosListo"
@@ -1519,6 +1606,22 @@ export default function LandingPage({ navigate, lang }) {
           display: "block",
           objectFit: "contain"
         }}
+      />
+      {/* Sticker estrella animado 30% OFF Oferta Limitada */}
+      <StarburstSticker
+        topText="OFERTA"
+        mainText="30% OFF"
+        subText="LIMITADA"
+        theme="gold"
+        size={102}
+        rotate={9}
+        style={{ position: "absolute", top: "22px", right: "22px", zIndex: 3 }}
+        onClick={(e) => {
+          e.stopPropagation();
+          const msg = encodeURIComponent("¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar la oferta limitada de 30% OFF.");
+          window.open(`https://wa.me/18099090455?text=${msg}`, '_blank');
+        }}
+        title="¡30% OFF en bolsas personalizadas · Oferta limitada!"
       />
       {/* Botón flotante para cotizar directamente */}
       <div 
@@ -1635,8 +1738,18 @@ export default function LandingPage({ navigate, lang }) {
   />
 </div>
 
-<div style={{ width: '100%', background: '#F26000', padding: '0 15px 18px', display: 'flex', justifyContent: 'center' }}>
-  <div style={{ width: '100%', maxWidth: '1000px' }}>
+<div style={{ width: '100%', background: '#F26000', padding: '24px 15px 18px', display: 'flex', justifyContent: 'center' }}>
+  <div style={{ width: '100%', maxWidth: '1000px', position: 'relative' }}>
+    <FlashTagSticker
+      icon="💥"
+      title="¡SÚPER OFERTAS!"
+      subtitle="Envío rápido RD"
+      variant="fire"
+      compact
+      rotate={-3}
+      style={{ position: 'absolute', top: '-22px', left: '18px', zIndex: 12 }}
+      onClick={() => navigate ? navigate('shop') : (window.location.href = '/?page=shop')}
+    />
     <div 
       className="store-ribbon-banner"
       onClick={() => navigate ? navigate('shop') : window.location.href = '/?page=shop'}
@@ -1783,6 +1896,15 @@ export default function LandingPage({ navigate, lang }) {
       <p style={{"fontSize": "16px", "color": "#6B7280", "maxWidth": "460px", "margin": "0 auto", "lineHeight": "1.7"}}>
         Profesionales verificados, listos para servirte en República Dominicana.
       </p>
+      <div className="lp-section-sticker-row">
+        <ComicPopSticker
+          emoji="📣"
+          bigText="¡COTIZA GRATIS HOY!"
+          smallText="Respuesta promedio en 15 min"
+          rotate={-3}
+          onClick={() => goToVercel('')}
+        />
+      </div>
     </div>
 
     <div style={{"position": "relative"}}>
@@ -1896,6 +2018,18 @@ export default function LandingPage({ navigate, lang }) {
       </div>
       <div className="hero-phone">
         <div className="phone-wrap" style={{"position": "relative"}}>
+          {/* Sticker animado sobre la esquina superior del teléfono */}
+          <StarburstSticker
+            topText="¡APP RD!"
+            mainText="GRATIS"
+            subText="iOS & ANDROID"
+            theme="gold"
+            size={90}
+            rotate={11}
+            style={{ position: "absolute", top: "-22px", right: "-24px", zIndex: 15 }}
+            onClick={() => setShowDownloadDropdown(true)}
+            title="Descargar Listo Patrón gratis en iOS y Android"
+          />
           {/*  TETRIS IZQUIERDA: LISTO  */}
           <div className="tetris-side tetris-left" id="tetrisLeft"></div>
           {/*  TETRIS DERECHA: PATRON  */}
@@ -2182,22 +2316,22 @@ export default function LandingPage({ navigate, lang }) {
 {/*  TICKER BANNER  */}
 <div className="ticker-wrap">
   <div className="ticker">
+    <span>🔥 30% OFF en Bolsas Personalizadas · Oferta Limitada</span>
+    <span>🎁 3 Meses GRATIS en PedidosListo Partner</span>
     <span>⚡ Respuesta en 15 min</span>
     <span>✅ Profesionales verificados</span>
     <span>🇩🇴 República Dominicana</span>
-    <span>🔧 +20 tipos de servicio</span>
+    <span>🛍️ Tienda Oficial desde RD$890</span>
     <span>⭐ 4.9 calificación promedio</span>
     <span>👷 +500 profesionales activos</span>
-    <span>💬 Chat directo con el profesional</span>
-    <span>📍 Tracking en tiempo real</span>
+    <span>🔥 30% OFF en Bolsas Personalizadas · Oferta Limitada</span>
+    <span>🎁 3 Meses GRATIS en PedidosListo Partner</span>
     <span>⚡ Respuesta en 15 min</span>
     <span>✅ Profesionales verificados</span>
     <span>🇩🇴 República Dominicana</span>
-    <span>🔧 +20 tipos de servicio</span>
+    <span>🛍️ Tienda Oficial desde RD$890</span>
     <span>⭐ 4.9 calificación promedio</span>
     <span>👷 +500 profesionales activos</span>
-    <span>💬 Chat directo con el profesional</span>
-    <span>📍 Tracking en tiempo real</span>
   </div>
 </div>
 
@@ -2227,7 +2361,8 @@ export default function LandingPage({ navigate, lang }) {
       </div>
 
       {/* Paso 2 */}
-      <div className="how-step-card how-step-featured">
+      <div className="how-step-card how-step-featured" style={{ position: 'relative' }}>
+        <MiniCardSticker text="⭐ VERIFICADOS" variant="gold" rotate={5} />
         <div className="how-step-number">02</div>
         <div className="how-step-icon-box">👷‍♂️</div>
         <h3 className="how-step-title">Elige al profesional ideal</h3>
@@ -2263,17 +2398,25 @@ export default function LandingPage({ navigate, lang }) {
 {/*  CATEGORIAS  */}
 <section className="cats-section" id="servicios">
   <div className="section-inner">
-    <div className="chip sr">✦ Servicios disponibles</div>
+    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px', marginBottom: '6px' }}>
+      <div className="chip sr" style={{ marginBottom: 0 }}>✦ Servicios disponibles</div>
+      <PriceDropSticker
+        label="¡COTIZA GRATIS!"
+        sub="20+ SERVICIOS"
+        rotate={3}
+        onClick={() => goToVercel('')}
+      />
+    </div>
     <h2 className="section-title sr sr-delay-1">Todo lo que necesitas<br/><span>en un solo lugar</span></h2>
     <p className="section-sub">Desde plomería hasta niñeras — el profesional que buscas está a minutos de ti.</p>
     <div className="cats-grid">
       <a href="https://listopatron.vercel.app/?search=Mantenimiento" onClick={(e) => { e.preventDefault(); goToVercel('Mantenimiento'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/MECANICO.png" alt="Mantenimiento" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Mantenimiento</span></a>
-      <a href="https://listopatron.vercel.app/?search=Limpieza" onClick={(e) => { e.preventDefault(); goToVercel('Limpieza'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/limpiesa.png" alt="Limpieza" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Limpieza</span></a>
+      <a href="https://listopatron.vercel.app/?search=Limpieza" onClick={(e) => { e.preventDefault(); goToVercel('Limpieza'); }} style={{cursor: "pointer"}} className="cat-card lp-has-mini-sticker"><MiniCardSticker text="🔥 TOP" variant="fire" rotate={8} /><span className="cat-icon"><img src="./assets/profesionales/limpiesa.png" alt="Limpieza" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Limpieza</span></a>
       <a href="https://listopatron.vercel.app/?search=Cuidado%20personal" onClick={(e) => { e.preventDefault(); goToVercel('Cuidado personal'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/masajes.png" alt="Cuidado personal" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Cuidado personal</span></a>
       <a href="https://listopatron.vercel.app/?search=Eventos" onClick={(e) => { e.preventDefault(); goToVercel('Eventos'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/organisadora de boda.png" alt="Eventos" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Eventos</span></a>
       <a href="https://listopatron.vercel.app/?search=Personalizado" onClick={(e) => { e.preventDefault(); goToVercel('Personalizado'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/Pintor.png" alt="Personalizado" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Personalizado</span></a>
-      <a href="https://listopatron.vercel.app/?search=Electricista" onClick={(e) => { e.preventDefault(); goToVercel('Electricista'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/electricista.png" alt="Electricista" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Electricista</span></a>
-      <a href="https://listopatron.vercel.app/?search=Plomero" onClick={(e) => { e.preventDefault(); goToVercel('Plomero'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/Plomero.png" alt="Plomero" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Plomero</span></a>
+      <a href="https://listopatron.vercel.app/?search=Electricista" onClick={(e) => { e.preventDefault(); goToVercel('Electricista'); }} style={{cursor: "pointer"}} className="cat-card lp-has-mini-sticker"><MiniCardSticker text="⚡ RÁPIDO" variant="gold" rotate={-7} /><span className="cat-icon"><img src="./assets/profesionales/electricista.png" alt="Electricista" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Electricista</span></a>
+      <a href="https://listopatron.vercel.app/?search=Plomero" onClick={(e) => { e.preventDefault(); goToVercel('Plomero'); }} style={{cursor: "pointer"}} className="cat-card lp-has-mini-sticker"><MiniCardSticker text="💥 OFERTA" variant="emerald" rotate={7} /><span className="cat-icon"><img src="./assets/profesionales/Plomero.png" alt="Plomero" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Plomero</span></a>
       <a href="https://listopatron.vercel.app/?search=Mecánica" onClick={(e) => { e.preventDefault(); goToVercel('Mecánica'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/MECANICO.png" alt="Mec. Motos" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Mec. Motos</span></a>
       <a href="https://listopatron.vercel.app/?search=Niñera" onClick={(e) => { e.preventDefault(); goToVercel('Niñera'); }} style={{cursor: "pointer"}} className="cat-card"><span className="cat-icon"><img src="./assets/profesionales/niñera.png" alt="Niñera" style={{"width": "48px", "height": "48px", "objectFit": "contain"}}/></span><span className="cat-name">Niñera</span></a>
       <a href="https://listopatron.vercel.app" onClick={(e) => { e.preventDefault(); goToVercel(''); }} style={{cursor: "pointer"}} className="cat-card cta-cat"><span className="cat-icon" style={{"color": "#fff", "display": "flex", "alignItems": "center", "justifyContent": "center", "width": "48px", "height": "48px", "fontSize": "24px"}}>✦</span><span className="cat-name">Ver todos</span></a>
@@ -2435,8 +2578,19 @@ export default function LandingPage({ navigate, lang }) {
   <div className="section-inner">
 
     <div style={{"textAlign": "center", "marginBottom": "28px"}}>
-      <div style={{"display": "inline-flex", "alignItems": "center", "gap": "6px", "background": "#F26000", "color": "#fff", "padding": "6px 18px", "borderRadius": "50px", "fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.5px", "textTransform": "uppercase", "marginBottom": "14px"}}>
-        📍 Cobertura
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '12px', marginBottom: '14px' }}>
+        <div style={{"display": "inline-flex", "alignItems": "center", "gap": "6px", "background": "#F26000", "color": "#fff", "padding": "6px 18px", "borderRadius": "50px", "fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.5px", "textTransform": "uppercase"}}>
+          📍 Cobertura
+        </div>
+        <FlashTagSticker
+          icon="🇩🇴"
+          title="OFERTAS EN TODO RD"
+          subtitle="32 provincias activas"
+          variant="gold"
+          compact
+          rotate={3}
+          onClick={() => goToVercel('')}
+        />
       </div>
       <h2 style={{"fontFamily": "'Fredoka One',cursive", "fontSize": "clamp(24px,4vw,42px)", "color": "#F26000", "lineHeight": "1.1", "marginBottom": "8px"}}>
         Estamos en toda <span style={{"color": "#C24D00"}}>República Dominicana</span>
@@ -3214,7 +3368,18 @@ export default function LandingPage({ navigate, lang }) {
   <div className="app-banner-bg"></div>
   <div className="app-banner-inner sr">
     <div className="app-banner-text">
-      <div className="chip" style={{"background": "rgba(242,96,0,0.1)", "color": "var(--orange)", "border": "1px solid rgba(242,96,0,0.3)"}}>📱 Disponible ahora</div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px', marginBottom: '6px' }}>
+        <div className="chip" style={{"background": "rgba(242,96,0,0.1)", "color": "var(--orange)", "border": "1px solid rgba(242,96,0,0.3)", "marginBottom": 0}}>📱 Disponible ahora</div>
+        <FlashTagSticker
+          icon="🎁"
+          title="OFERTAS EN LA APP"
+          subtitle="Descuentos exclusivos"
+          variant="electric"
+          compact
+          rotate={-3}
+          onClick={() => setShowDownloadDropdown(true)}
+        />
+      </div>
       <h3>Descarga la app <span style={{"color": "var(--orange)"}}>y empieza hoy</span></h3>
       <p>Accede a todos los profesionales de RD desde tu teléfono. Rápido, fácil y seguro.</p>
     </div>
@@ -3291,7 +3456,28 @@ export default function LandingPage({ navigate, lang }) {
     </div>
 
     <h2 style={{"fontSize": "clamp(38px,7vw,80px)", "marginBottom": "12px"}}>¿Listo, patrón? 🤝</h2>
-    <p style={{"fontSize": "18px", "marginBottom": "10px", "maxWidth": "520px", "marginLeft": "auto", "marginRight": "auto", "marginTop": "0"}}>Únete a la plataforma que está transformando los servicios a domicilio en República Dominicana.</p>
+    <p style={{"fontSize": "18px", "marginBottom": "14px", "maxWidth": "520px", "marginLeft": "auto", "marginRight": "auto", "marginTop": "0"}}>Únete a la plataforma que está transformando los servicios a domicilio en República Dominicana.</p>
+
+    <div className="lp-section-sticker-row" style={{ marginBottom: '22px' }}>
+      <FlashTagSticker
+        icon="🎁"
+        title="3 MESES GRATIS"
+        subtitle="Para nuevos profesionales"
+        variant="gold"
+        compact
+        rotate={-3}
+        onClick={() => setShowPlanModal(true)}
+      />
+      <FlashTagSticker
+        icon="💸"
+        title="0% COMISIÓN"
+        subtitle="Quédate con el 100%"
+        variant="emerald"
+        compact
+        rotate={3}
+        onClick={() => setShowPlanModal(true)}
+      />
+    </div>
 
     <div className="cta-btns" style={{"marginBottom": "10px"}}>
       <a href="https://listopatron.vercel.app" onClick={(e) => { e.preventDefault(); goToVercel(''); }} style={{cursor: "pointer"}} className="btn-white">🔍 Buscar profesional</a>
@@ -3356,7 +3542,8 @@ export default function LandingPage({ navigate, lang }) {
           <p>Paga dentro de la app con tarjeta de crédito o débito. Protección garantizada.</p>
         </div>
 
-        <div className="why-app-card reveal stagger-6">
+        <div className="why-app-card reveal stagger-6" style={{ position: 'relative', overflow: 'visible' }}>
+          <MiniCardSticker text="🔥 EXCLUSIVO" variant="fire" rotate={7} />
           <div className="why-app-icon">🎯</div>
           <h3>Ofertas exclusivas</h3>
           <p>Accede a descuentos y promociones solo disponibles para usuarios de la app.</p>

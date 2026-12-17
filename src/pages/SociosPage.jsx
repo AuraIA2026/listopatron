@@ -3,6 +3,14 @@ import React, { useEffect, useState } from 'react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../firebase';
 import './socios.css';
+import {
+  StarburstSticker,
+  FlashTagSticker,
+  PriceDropSticker,
+  ComicPopSticker,
+  MiniCardSticker,
+  FloatingOfferStickerDock,
+} from '../components/OfferStickers';
 
 const APP_URL = 'https://pedidoslisto.vercel.app';
 const IOS_URL = 'https://apps.apple.com/search?term=pedidos%20listo';
@@ -128,7 +136,18 @@ export default function SociosPage({ onNavigate }) {
         <section className="sx-hero">
           <div className="sx-wrap sx-hero-in">
             <div className="sx-hero-txt">
-              <span className="sx-pill">🎁 Promoción de apertura</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
+                <span className="sx-pill" style={{ marginBottom: 0 }}>🎁 Promoción de apertura</span>
+                <FlashTagSticker
+                  icon="🧾"
+                  title="CAJA + NCF GRATIS"
+                  subtitle="Incluido sin costo"
+                  variant="emerald"
+                  compact
+                  rotate={-3}
+                  onClick={goForm}
+                />
+              </div>
               <h1>Haz crecer tu local con <span>Pedidos Listo</span>.<br /><u>90 días</u> sin pagar nada.</h1>
               <p>Órdenes a domicilio, caja con comprobante fiscal y mensajeros a pocos minutos. Una sola pantalla pensada para el comercio dominicano.</p>
               <div className="sx-hero-cta">
@@ -151,7 +170,18 @@ export default function SociosPage({ onNavigate }) {
               )}
               <ul className="sx-checks"><li>✓ Sin porcentaje por 90 días</li><li>✓ Sin ataduras</li><li>✓ Sin aparatos que comprar</li></ul>
             </div>
-            <div className="sx-hero-art">
+            <div className="sx-hero-art" style={{ position: 'relative' }}>
+              <StarburstSticker
+                topText="¡APERTURA!"
+                mainText="90 DÍAS"
+                subText="GRATIS"
+                theme="gold"
+                size={104}
+                rotate={11}
+                style={{ position: 'absolute', top: '-26px', right: '-16px', zIndex: 10 }}
+                onClick={goForm}
+                title="¡90 días gratis en Pedidos Listo! Haz clic para inscribir tu local"
+              />
               <div className="sx-mock">
                 <div className="sx-mock-top"><b>🔔 ¡Nuevo pedido!</b><span>02:41</span></div>
                 <div className="sx-mock-row"><span>2× Chimi de res</span><b>RD$ 500</b></div>
@@ -209,11 +239,33 @@ export default function SociosPage({ onNavigate }) {
         <section className="sx-band">
           <div className="sx-wrap sx-band-in">
             <div className="sx-band-txt">
+              <div style={{ marginBottom: '14px' }}>
+                <ComicPopSticker
+                  emoji="🔥"
+                  bigText="¡0% COMISIÓN!"
+                  smallText="Por tus primeros 90 días"
+                  rotate={-4}
+                  onClick={goForm}
+                />
+              </div>
               <h2>¡Tu cocina merece más clientes!</h2>
               <p>Mientras lo piensas, otros ya están despachando. Empieza hoy y paga en 90 días.</p>
               <button className="sx-btn light" onClick={goForm}>Sumar mi negocio</button>
             </div>
-            <div className="sx-video"><video src="/unete/entrega.mp4" autoPlay muted loop playsInline /></div>
+            <div style={{ position: 'relative' }}>
+              <StarburstSticker
+                topText="¡OFERTA!"
+                mainText="3 MESES"
+                subText="0% COSTO"
+                theme="gold"
+                size={96}
+                rotate={10}
+                style={{ position: 'absolute', top: '-22px', right: '-14px', zIndex: 10 }}
+                onClick={goForm}
+                title="¡3 meses gratis sin contrato!"
+              />
+              <div className="sx-video"><video src="/unete/entrega.mp4" autoPlay muted loop playsInline /></div>
+            </div>
           </div>
         </section>
 
@@ -223,8 +275,13 @@ export default function SociosPage({ onNavigate }) {
             <h2>Una sola herramienta para todo tu local</h2>
             <p className="sx-sub">Va mucho más allá de recibir órdenes: es el centro de mando de tu negocio.</p>
             <div className="sx-grid">
-              {BENEFITS.map((b) => (
-                <article key={b.t} className="sx-card"><div className="sx-ic">{b.ic}</div><h3>{b.t}</h3><p>{b.d}</p></article>
+              {BENEFITS.map((b, idx) => (
+                <article key={b.t} className="sx-card" style={{ position: 'relative' }}>
+                  {idx === 0 && <MiniCardSticker text="🔥 GRATIS" variant="fire" rotate={7} />}
+                  {idx === 2 && <MiniCardSticker text="⚡ DGII OK" variant="emerald" rotate={-6} />}
+                  {idx === 4 && <MiniCardSticker text="🛵 EN VIVO" variant="gold" rotate={6} />}
+                  <div className="sx-ic">{b.ic}</div><h3>{b.t}</h3><p>{b.d}</p>
+                </article>
               ))}
             </div>
           </div>
@@ -354,7 +411,18 @@ export default function SociosPage({ onNavigate }) {
               <label htmlFor="sx-venta" className="sx-calc-l">Ventas a domicilio al mes: <b>RD$ {venta.toLocaleString('es-DO')}</b></label>
               <input id="sx-venta" type="range" min="20000" max="1000000" step="10000" value={venta} onChange={(e) => setVenta(+e.target.value)} />
             </div>
-            <div className="sx-calc-card">
+            <div className="sx-calc-card" style={{ position: 'relative' }}>
+              <StarburstSticker
+                topText="AHORRO"
+                mainText="100%"
+                subText="PARA TI"
+                theme="green"
+                size={94}
+                rotate={10}
+                style={{ position: 'absolute', top: '-24px', right: '-14px', zIndex: 8 }}
+                onClick={goForm}
+                title="¡Ahorra el 100% durante tus primeros 90 días!"
+              />
               <small>Te ahorras en 3 meses</small>
               <b>RD$ {Math.round(venta * 0.15 * 3).toLocaleString('es-DO')}</b>
               <span>Sin contar caja, NCF y equipos que tampoco pagas.</span>
@@ -368,8 +436,39 @@ export default function SociosPage({ onNavigate }) {
           <div className="sx-wrap">
             <h2>Claro desde el primer día</h2>
             <p className="sx-sub">Sin letras pequeñas: así funciona el costo.</p>
+            <div className="lp-section-sticker-row" style={{ marginBottom: '26px' }}>
+              <PriceDropSticker
+                label="¡SIN CONTRATOS!"
+                sub="0% POR ORDEN"
+                rotate={-3}
+                onClick={goForm}
+              />
+              <FlashTagSticker
+                icon="🔥"
+                title="30% OFF BOLSAS"
+                subtitle="⏳ Oferta limitada con tu logo"
+                variant="gold"
+                compact
+                rotate={3}
+                onClick={() => {
+                  const msg = encodeURIComponent("¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar la oferta limitada de 30% OFF.");
+                  window.open(`https://wa.me/${WA}?text=${msg}`, '_blank');
+                }}
+              />
+            </div>
             <div className="sx-plans">
-              <article className="sx-plan hot">
+              <article className="sx-plan hot" style={{ position: 'relative' }}>
+                <StarburstSticker
+                  topText="¡OFERTA!"
+                  mainText="RD$ 0"
+                  subText="90 DÍAS"
+                  theme="gold"
+                  size={92}
+                  rotate={11}
+                  style={{ position: 'absolute', top: '-22px', right: '-14px', zIndex: 8 }}
+                  onClick={goForm}
+                  title="¡RD$ 0 durante tus primeros 90 días!"
+                />
                 <span>Promoción de apertura</span>
                 <h3>Meses 1 a 3</h3>
                 <b>RD$ 0</b>
@@ -409,6 +508,17 @@ export default function SociosPage({ onNavigate }) {
         <section id="registro" className="sx-sec sx-reg">
           <div className="sx-wrap sx-reg-in">
             <div className="sx-reg-txt">
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
+                <FlashTagSticker
+                  icon="🎁"
+                  title="OFERTA DE APERTURA"
+                  subtitle="Activa hoy tus 90 días gratis"
+                  variant="fire"
+                  compact
+                  rotate={-3}
+                  onClick={goForm}
+                />
+              </div>
               <h2>Súmate a Pedidos Listo</h2>
               <p>Déjanos tus datos y nuestro equipo te escribe hoy mismo. <b>Tus primeros 90 días corren por nuestra cuenta.</b></p>
               <ul className="sx-checks dark"><li>✓ Montamos tu catálogo contigo</li><li>✓ Entrenamiento incluido</li><li>✓ Te vas cuando quieras</li></ul>
@@ -458,6 +568,16 @@ export default function SociosPage({ onNavigate }) {
           </div>
         </section>
       </main>
+
+      <FloatingOfferStickerDock
+        onOpenPartner={goForm}
+        onOpenPlans={() => { window.location.href = '/?comprar-plan=1'; }}
+        onOpenShop={() => onNavigate ? onNavigate('shop') : (window.location.href = '/?page=shop')}
+        onOpenBolsasWhatsApp={() => {
+          const msg = encodeURIComponent("¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar la oferta limitada de 30% OFF.");
+          window.open(`https://wa.me/${WA}?text=${msg}`, '_blank');
+        }}
+      />
 
       <div className={`sx-mbar ${showBar ? 'on' : ''}`}>
         <span><b>90 días gratis</b> para tu local</span>
