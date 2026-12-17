@@ -628,6 +628,7 @@
   margin: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
   gap: 12px;
   padding: 0;
   box-sizing: border-box;
@@ -635,8 +636,9 @@
 
 .lp-offers-sticker-strip .lp-flash-sticker {
   width: 100%;
+  height: 100%;
   justify-content: flex-start;
-  padding: 11px 14px;
+  padding: 10px 14px;
   border-radius: 16px;
   border-width: 2.5px;
   animation: none;
@@ -870,6 +872,82 @@
 .cat-card.lp-has-mini-sticker {
   position: relative;
   overflow: visible !important;
+}
+
+/* ============================================================
+   8. RELOJ REGRESIVO EN VIVO (6 días para oferta limitada)
+   ============================================================ */
+@keyframes lpClockBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.35; transform: scale(0.8); }
+}
+
+.lp-flash-sub-node {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 3px;
+  opacity: 1 !important;
+}
+
+.lp-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #1C1000;
+  color: #FFE600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: 'Outfit', 'Nunito', monospace, sans-serif;
+  font-size: 10.5px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+  line-height: 1.25;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.lp-countdown-pill.is-compact {
+  font-size: 10px;
+  padding: 2px 6px;
+}
+
+.lp-countdown-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #EF4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.9);
+  animation: lpClockBlink 1s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.lp-countdown-icon {
+  font-size: 10.5px;
+  line-height: 1;
+}
+
+.lp-countdown-digits {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+}
+
+.lp-countdown-digits em {
+  font-style: normal;
+  opacity: 0.65;
+}
+
+@media (max-width: 480px) {
+  .lp-countdown-pill {
+    font-size: 9px;
+    padding: 2px 5px;
+    gap: 3px;
+  }
+  .lp-countdown-dot {
+    width: 5px;
+    height: 5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

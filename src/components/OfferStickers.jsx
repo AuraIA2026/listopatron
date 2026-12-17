@@ -1,5 +1,78 @@
-import React, { useState, useId } from 'react';
+import React, { useState, useEffect, useId } from 'react';
 import './OfferStickers.css';
+
+const COUNTDOWN_STORAGE_KEY = 'lp_bolsas_offer_deadline_v1';
+const SIX_DAYS_MS = 6 * 24 * 60 * 60 * 1000;
+
+function getOrCreateDeadline(days = 6) {
+  const durationMs = days * 24 * 60 * 60 * 1000;
+  if (typeof window === 'undefined') return Date.now() + durationMs;
+  try {
+    const saved = Number(window.localStorage.getItem(COUNTDOWN_STORAGE_KEY));
+    if (saved && Number.isFinite(saved) && saved > Date.now() + 1000) {
+      return saved;
+    }
+    const next = Date.now() + durationMs;
+    window.localStorage.setItem(COUNTDOWN_STORAGE_KEY, String(next));
+    return next;
+  } catch {
+    return Date.now() + durationMs;
+  }
+}
+
+function splitRemaining(ms) {
+  const safe = Math.max(0, ms);
+  const totalSec = Math.floor(safe / 1000);
+  const d = Math.floor(totalSec / 86400);
+  const h = Math.floor((totalSec % 86400) / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return { d, h: pad(h), m: pad(m), s: pad(s) };
+}
+
+/**
+ * Reloj regresivo en vivo (por defecto 6 días) para stickers de oferta limitada
+ */
+export function OfferCountdownClock({ days = 6, compact = false }) {
+  const [deadline, setDeadline] = useState(() => getOrCreateDeadline(days));
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      const current = Date.now();
+      if (current >= deadline) {
+        const next = current + (days * 24 * 60 * 60 * 1000 || SIX_DAYS_MS);
+        try {
+          window.localStorage.setItem(COUNTDOWN_STORAGE_KEY, String(next));
+        } catch {
+          // ignore storage errors
+        }
+        setDeadline(next);
+      }
+      setNow(current);
+    }, 1000);
+    return () => clearInterval(id);
+  }, [deadline, days]);
+
+  const { d, h, m, s } = splitRemaining(deadline - now);
+
+  return (
+    <span className={`lp-countdown-pill ${compact ? 'is-compact' : ''}`} aria-live="off">
+      <span className="lp-countdown-dot" aria-hidden="true" />
+      <span className="lp-countdown-icon" aria-hidden="true">⏱</span>
+      <span className="lp-countdown-digits">
+        <span>{d}d</span>
+        <em>:</em>
+        <span>{h}h</span>
+        <em>:</em>
+        <span>{m}m</span>
+        <em>:</em>
+        <span>{s}s</span>
+      </span>
+    </span>
+  );
+}
 
 // Genera un polígono estrella dentada de N puntas (sticker clásico de oferta)
 function buildStarburstPath(points = 16, outerR = 46, innerR = 37, cx = 50, cy = 50) {
@@ -132,7 +205,11 @@ export function FlashTagSticker({
       <span className="lp-flash-icon" aria-hidden="true">{icon}</span>
       <span className="lp-flash-texts">
         <span className="lp-flash-title">{title}</span>
-        {subtitle && <span className="lp-flash-sub">{subtitle}</span>}
+        {subtitle && (
+          typeof subtitle === 'string'
+            ? <span className="lp-flash-sub">{subtitle}</span>
+            : <span className="lp-flash-sub lp-flash-sub-node">{subtitle}</span>
+        )}
       </span>
     </button>
   );
@@ -245,7 +322,8 @@ export function FloatingOfferStickerDock({
       badgeBottom: 'OFF',
       bg: 'linear-gradient(135deg, #F59E0B, #D97706)',
       title: 'Bolsas con tu Logo',
-      desc: '30% OFF · Oferta limitada en fabricación de bolsas.',
+      desc: '30% OFF · Oferta limitada',
+      hasClock: true,
       action: () => {
         setOpen(false);
         if (onOpenBolsasWhatsApp) onOpenBolsasWhatsApp();
@@ -311,6 +389,11 @@ export function FloatingOfferStickerDock({
                 <div className="lp-offer-card-info">
                   <div className="lp-offer-card-title">{item.title}</div>
                   <div className="lp-offer-card-desc">{item.desc}</div>
+                  {item.hasClock && (
+                    <div style={{ marginTop: '4px' }}>
+                      <OfferCountdownClock days={6} compact />
+                    </div>
+                  )}
                 </div>
                 <span className="lp-offer-card-go" aria-hidden="true">→</span>
               </button>

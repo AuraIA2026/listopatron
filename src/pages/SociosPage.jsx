@@ -9,6 +9,7 @@ import {
   PriceDropSticker,
   ComicPopSticker,
   MiniCardSticker,
+  OfferCountdownClock,
   FloatingOfferStickerDock,
 } from '../components/OfferStickers';
 
@@ -446,7 +447,7 @@ export default function SociosPage({ onNavigate }) {
               <FlashTagSticker
                 icon="🔥"
                 title="30% OFF BOLSAS"
-                subtitle="⏳ Oferta limitada con tu logo"
+                subtitle={<OfferCountdownClock days={6} compact />}
                 variant="gold"
                 compact
                 rotate={3}

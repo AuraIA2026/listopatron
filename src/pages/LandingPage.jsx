@@ -23,6 +23,7 @@ import {
   PriceDropSticker,
   MiniCardSticker,
   ComicPopSticker,
+  OfferCountdownClock,
   FloatingOfferStickerDock,
 } from '../components/OfferStickers';
 
@@ -1380,7 +1381,7 @@ export default function LandingPage({ navigate, lang }) {
         <FlashTagSticker
           icon="🔥"
           title="30% OFF BOLSAS"
-          subtitle="⏳ Oferta limitada"
+          subtitle={<OfferCountdownClock days={6} />}
           variant="gold"
           rotate={0}
           onClick={() => {
