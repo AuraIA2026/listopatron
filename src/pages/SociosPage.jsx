@@ -179,7 +179,7 @@ export default function SociosPage({ onNavigate }) {
                 theme="gold"
                 size={104}
                 rotate={11}
-                style={{ position: 'absolute', top: '-26px', right: '-16px', zIndex: 10 }}
+                style={{ position: 'absolute', top: '-22px', right: '4px', zIndex: 10 }}
                 onClick={goForm}
                 title="¡90 días gratis en Pedidos Listo! Haz clic para inscribir tu local"
               />
@@ -261,7 +261,7 @@ export default function SociosPage({ onNavigate }) {
                 theme="gold"
                 size={96}
                 rotate={10}
-                style={{ position: 'absolute', top: '-22px', right: '-14px', zIndex: 10 }}
+                style={{ position: 'absolute', top: '-18px', right: '6px', zIndex: 10 }}
                 onClick={goForm}
                 title="¡3 meses gratis sin contrato!"
               />
@@ -420,7 +420,7 @@ export default function SociosPage({ onNavigate }) {
                 theme="green"
                 size={94}
                 rotate={10}
-                style={{ position: 'absolute', top: '-24px', right: '-14px', zIndex: 8 }}
+                style={{ position: 'absolute', top: '-20px', right: '6px', zIndex: 8 }}
                 onClick={goForm}
                 title="¡Ahorra el 100% durante tus primeros 90 días!"
               />
@@ -466,7 +466,7 @@ export default function SociosPage({ onNavigate }) {
                   theme="gold"
                   size={92}
                   rotate={11}
-                  style={{ position: 'absolute', top: '-22px', right: '-14px', zIndex: 8 }}
+                  style={{ position: 'absolute', top: '-18px', right: '8px', zIndex: 8 }}
                   onClick={goForm}
                   title="¡RD$ 0 durante tus primeros 90 días!"
                 />

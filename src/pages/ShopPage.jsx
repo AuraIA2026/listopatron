@@ -803,6 +803,58 @@ export default function ShopPage({ onNavigate, navigate }) {
       {/* PRODUCT CATALOG CATALOG */}
       <main className="shop-main">
         <div className="shop-container">
+          {/* BARRA DE CONFIANZA DE FÁBRICA */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+              gap: '12px',
+              marginBottom: '26px',
+            }}
+          >
+            {[
+              { ic: '🏭', t: 'Directo de fábrica', s: 'Bolsas, cajas y uniformes sin intermediarios' },
+              { ic: '🎨', t: 'Personalizado con tu logo', s: 'Asesoría de diseño antes de imprimir' },
+              { ic: '🚚', t: 'Envíos a las 32 provincias', s: 'Delivery, Caribe Tours y Metro Pac' },
+              { ic: '💬', t: 'Cotización en minutos', s: 'Atención directa por WhatsApp 24/7' },
+            ].map((b) => (
+              <div
+                key={b.t}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  background: '#FFFFFF',
+                  border: '1.5px solid #FFE2CC',
+                  borderRadius: '16px',
+                  padding: '13px 15px',
+                  boxShadow: '0 4px 14px rgba(242, 96, 0, 0.06)',
+                }}
+              >
+                <span
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    borderRadius: '12px',
+                    background: '#FFF3EC',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '20px',
+                    flexShrink: 0,
+                  }}
+                  aria-hidden="true"
+                >
+                  {b.ic}
+                </span>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: '13.5px', fontWeight: '900', color: '#0F172A', lineHeight: 1.2 }}>{b.t}</div>
+                  <div style={{ fontSize: '11.5px', color: '#64748B', fontWeight: '600', marginTop: '2px', lineHeight: 1.3 }}>{b.s}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
           <div style={{ position: 'relative', marginBottom: '40px' }}>
             <StarburstSticker
               topText="¡OFERTA!"
@@ -939,7 +991,7 @@ export default function ShopPage({ onNavigate, navigate }) {
                       size={78}
                       rotate={-8}
                       countdownDays={product.offerTag === '30% OFF' ? 6 : null}
-                      style={{ position: 'absolute', top: '10px', left: product.offerTag === '30% OFF' ? '22px' : '10px', zIndex: 5 }}
+                      style={{ position: 'absolute', top: '10px', left: product.offerTag === '30% OFF' ? '28px' : '10px', zIndex: 5 }}
                       onClick={() => window.open(getQuoteWhatsAppUrl(product), '_blank', 'noopener,noreferrer')}
                       title={`Cotizar ${product.name} por WhatsApp`}
                     />
@@ -1492,33 +1544,15 @@ export default function ShopPage({ onNavigate, navigate }) {
         </div>
       )}
 
-      {/* BOTÓN FLOTANTE DE COTIZACIÓN MÚLTIPLE (ESQUINA INFERIOR DERECHA) */}
+      {/* BOTÓN FLOTANTE DE COTIZACIÓN MÚLTIPLE (ESQUINA INFERIOR DERECHA, SE ELEVA EN MÓVIL) */}
       {quoteList.length > 0 && (
         <button
           type="button"
+          className="lp-shop-quote-fab"
           onClick={() => setIsQuoteOpen(true)}
           aria-label={`Abrir mi cotización con ${quoteList.length} productos`}
-          style={{
-            position: 'fixed',
-            bottom: '24px',
-            right: '24px',
-            zIndex: 9998,
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '10px',
-            background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
-            color: '#FFFFFF',
-            border: '3px solid #FFFFFF',
-            borderRadius: '999px',
-            padding: '11px 18px',
-            fontFamily: "'Outfit', 'Nunito', sans-serif",
-            fontWeight: '900',
-            fontSize: '14px',
-            cursor: 'pointer',
-            boxShadow: '0 12px 30px rgba(18, 140, 126, 0.45)',
-          }}
         >
-          <span style={{ fontSize: '18px' }}>📋</span>
+          <span style={{ fontSize: '17px' }}>📋</span>
           <span>Mi Cotización ({quoteList.length})</span>
           <span style={{ background: '#FFFFFF', color: '#128C7E', borderRadius: '999px', padding: '2px 9px', fontSize: '11.5px', fontWeight: '900' }}>
             Enviar →

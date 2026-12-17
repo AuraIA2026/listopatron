@@ -738,7 +738,14 @@ export default function LandingPage({ navigate, lang }) {
   const [isHeroMuted, setIsHeroMuted] = useState(true);
   const heroVideoRef = useRef(null);
   const navidadVideoRef = useRef(null);
-  const [activeVideoIdx, setActiveVideoIdx] = useState(0); // 0 = navidad (primero), 1 = profesionales
+  // Temporada navideña automática (Noviembre a 6 de Enero); el resto del año muestra campaña general
+  const isNavidadSeason = (() => {
+    const now = new Date();
+    const m = now.getMonth(); // 0=Ene, 10=Nov, 11=Dic
+    const d = now.getDate();
+    return m === 10 || m === 11 || (m === 0 && d <= 6);
+  })();
+  const [activeVideoIdx, setActiveVideoIdx] = useState(isNavidadSeason ? 0 : 1); // 0 = navidad, 1 = profesionales
   const heroVideos = [
     { ref: navidadVideoRef, src: './assets/navidad_monumento.mp4', loop: true },
     { ref: heroVideoRef,  src: './assets/todos_los_profesionales.mp4', poster: './assets/todos_los_profesionales_poster.jpg', loop: true },
@@ -1215,14 +1222,18 @@ export default function LandingPage({ navigate, lang }) {
 {/*  PORTADA PRINCIPAL / VIDEO OFICIAL PROFESIONALES  */}
 <div id="intro-portada-container" style={{"width": "100%", "background": "#F26000", "paddingTop": "70px", "display": "flex", "flexDirection": "column", "alignItems": "center", "position": "relative"}}>
 
-    {/* CINTILLO FESTIVO NAVIDEÑO SUPERIOR */}
+    {/* CINTILLO SUPERIOR (Automático: Navideño en temporada / Ofertas todo el año) */}
     <div className="navidad-hero-banner">
       <div className="navidad-banner-content">
-        <span className="navidad-tree-icon">🎄</span>
+        <span className="navidad-tree-icon">{isNavidadSeason ? '🎄' : '🔥'}</span>
         <div className="navidad-banner-texts">
-          <span className="navidad-banner-tag">¡Especial Navideño Dominicano!</span>
+          <span className="navidad-banner-tag">
+            {isNavidadSeason ? '¡Especial Navideño Dominicano!' : '¡Ofertas Activas en Toda RD!'}
+          </span>
           <span className="navidad-banner-headline">
-            ¡Llegó Santa a República Dominicana! En esta Navidad, los mejores profesionales de RD llegan directo a tu hogar o negocio. 🎅✨
+            {isNavidadSeason
+              ? '¡Llegó Santa a República Dominicana! En esta Navidad, los mejores profesionales de RD llegan directo a tu hogar o negocio. 🎅✨'
+              : 'Profesionales verificados en 15 min, 90 días gratis para comercios y 30% OFF en bolsas personalizadas. 🇩🇴⚡'}
           </span>
         </div>
         <a href="#buscar-servicios" className="navidad-banner-action">
@@ -1233,15 +1244,17 @@ export default function LandingPage({ navigate, lang }) {
 
     <div style={{"position": "relative", "width": "100%", "maxWidth": "1000px", "boxShadow": "0 0 40px rgba(0,0,0,0.3)", "overflow": "hidden", "background": "#000", "borderRadius": "16px", "margin": "0 15px", "aspectRatio": "250 / 111", "minHeight": "175px"}}>
       
-      {/* Copos de nieve decorativos sutiles cayendo sobre el video */}
-      <div className="snow-overlay" aria-hidden="true">
-        <span className="snowflake" style={{ left: '10%', animationDelay: '0s', animationDuration: '6s' }}>❄</span>
-        <span className="snowflake" style={{ left: '26%', animationDelay: '2.5s', animationDuration: '8s' }}>❅</span>
-        <span className="snowflake" style={{ left: '48%', animationDelay: '1s', animationDuration: '7s' }}>❄</span>
-        <span className="snowflake" style={{ left: '68%', animationDelay: '3.2s', animationDuration: '9s' }}>❆</span>
-        <span className="snowflake" style={{ left: '84%', animationDelay: '0.8s', animationDuration: '6.5s' }}>❄</span>
-        <span className="snowflake" style={{ left: '94%', animationDelay: '2s', animationDuration: '8.5s' }}>❅</span>
-      </div>
+      {/* Copos de nieve decorativos solo durante temporada navideña */}
+      {isNavidadSeason && (
+        <div className="snow-overlay" aria-hidden="true">
+          <span className="snowflake" style={{ left: '10%', animationDelay: '0s', animationDuration: '6s' }}>❄</span>
+          <span className="snowflake" style={{ left: '26%', animationDelay: '2.5s', animationDuration: '8s' }}>❅</span>
+          <span className="snowflake" style={{ left: '48%', animationDelay: '1s', animationDuration: '7s' }}>❄</span>
+          <span className="snowflake" style={{ left: '68%', animationDelay: '3.2s', animationDuration: '9s' }}>❆</span>
+          <span className="snowflake" style={{ left: '84%', animationDelay: '0.8s', animationDuration: '6.5s' }}>❄</span>
+          <span className="snowflake" style={{ left: '94%', animationDelay: '2s', animationDuration: '8.5s' }}>❅</span>
+        </div>
+      )}
 
       {/* Sticker animado de oferta en la esquina superior izquierda del video */}
       <StarburstSticker
@@ -1545,6 +1558,7 @@ export default function LandingPage({ navigate, lang }) {
         variant="fire"
         compact
         rotate={-4}
+        className="lp-hambre-sticker"
         style={{ position: "absolute", top: "14px", left: "14px", zIndex: 3 }}
         onClick={(e) => {
           e.preventDefault();

@@ -260,7 +260,7 @@
 @media (max-width: 960px) {
   .sx-hero-in, .sx-reg-in { grid-template-columns: 1fr; }
   .sx-grid { grid-template-columns: repeat(2, 1fr); }
-  .sx nav.sx-links { display: none; }
+  .sx nav.sx-links { display: none !important; }
   .sx-nav-in .sx-btn { margin-left: auto; }
 }
 @media (max-width: 600px) {
