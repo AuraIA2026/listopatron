@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ShopCarouselRow from '../components/ShopCarouselRow';
+import { PackagingQuoteWizard, ShopFaqSection } from '../components/ShopExtras';
 import { StarburstSticker, FlashTagSticker, PriceDropSticker, MiniCardSticker, OfferCountdownClock, FloatingOfferStickerDock } from '../components/OfferStickers';
 
 const R = '/tienda/ropa/';
@@ -1154,6 +1155,9 @@ export default function ShopPage({ onNavigate, navigate }) {
               </button>
             </div>
           )}
+          {/* COTIZADOR RÁPIDO EN 3 PASOS + FAQ DE EMPAQUES Y ENVÍOS */}
+          <PackagingQuoteWizard />
+          <ShopFaqSection />
         </div>
       </main>
 

@@ -1,0 +1,381 @@
+/* ============================================================
+   COTIZADOR VISUAL EN 3 PASOS + FAQ DE EMPAQUES — TIENDA LISTO
+   ============================================================ */
+
+.lp-wiz-wrap {
+  margin: 56px 0 42px;
+  background: linear-gradient(145deg, #151326 0%, #1E1B36 55%, #110F1F 100%);
+  border-radius: 28px;
+  padding: 36px 32px;
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 107, 0, 0.45);
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.25);
+  font-family: 'Outfit', 'Nunito', system-ui, sans-serif;
+}
+
+.lp-wiz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lp-wiz-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 107, 0, 0.2);
+  border: 1px solid rgba(255, 122, 31, 0.55);
+  color: #FFB87A;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  margin-bottom: 8px;
+}
+
+.lp-wiz-head h2 {
+  margin: 0;
+  font-family: 'Fredoka One', 'Outfit', cursive, sans-serif;
+  font-size: clamp(22px, 3vw, 32px);
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.lp-wiz-head h2 span {
+  color: #FF8A2B;
+}
+
+.lp-wiz-head p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.lp-wiz-timer-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 230, 0, 0.35);
+  padding: 10px 14px;
+  border-radius: 16px;
+}
+
+.lp-wiz-timer-label {
+  font-size: 11px;
+  font-weight: 900;
+  color: #FFE600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.lp-wiz-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.lp-wiz-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lp-wiz-step-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #FFF4EB;
+  margin-bottom: 10px;
+}
+
+.lp-wiz-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #F26000;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lp-wiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 9px;
+}
+
+.lp-wiz-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lp-wiz-opt-btn:hover {
+  border-color: #FF8A2B;
+  background: rgba(255, 107, 0, 0.14);
+}
+
+.lp-wiz-opt-btn.on {
+  background: linear-gradient(135deg, #FF7A1F 0%, #F26000 100%);
+  border-color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(242, 96, 0, 0.4);
+}
+
+.lp-wiz-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.lp-wiz-inputs input,
+.lp-wiz-inputs select {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.lp-wiz-inputs input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.lp-wiz-inputs select option {
+  color: #0F172A;
+  background: #FFFFFF;
+}
+
+/* Tarjeta resumen derecha */
+.lp-wiz-summary {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  border: 2px solid #FFE2CC;
+}
+
+.lp-wiz-summary-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFF7ED;
+  color: #C2410C;
+  border: 1px solid #FDBA74;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.lp-wiz-summary h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+.lp-wiz-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px dashed #E2E8F0;
+}
+
+.lp-wiz-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.lp-wiz-summary-row span {
+  color: #64748B;
+  font-weight: 700;
+}
+
+.lp-wiz-summary-row strong {
+  color: #0F172A;
+  font-weight: 900;
+  text-align: right;
+}
+
+.lp-wiz-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #FFFFFF !important;
+  font-weight: 900;
+  font-size: 15px;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.lp-wiz-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.55);
+}
+
+.lp-wiz-note {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 11.5px;
+  color: #64748B;
+  font-weight: 600;
+}
+
+/* ============================================================
+   FAQ DE EMPAQUES, PERSONALIZACIÓN Y ENVÍOS
+   ============================================================ */
+.lp-shop-faq {
+  margin: 48px 0 28px;
+  font-family: 'Outfit', 'Nunito', system-ui, sans-serif;
+}
+
+.lp-shop-faq-head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.lp-shop-faq-head h2 {
+  margin: 0 0 8px;
+  font-family: 'Fredoka One', 'Outfit', cursive, sans-serif;
+  font-size: clamp(22px, 3vw, 34px);
+  color: #0F172A;
+}
+
+.lp-shop-faq-head h2 span {
+  color: #F26000;
+}
+
+.lp-shop-faq-head p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #64748B;
+}
+
+.lp-shop-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lp-shop-faq-item {
+  background: #FFFFFF;
+  border: 1.5px solid #FFE2CC;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lp-shop-faq-item.open {
+  border-color: #F26000;
+  box-shadow: 0 10px 24px rgba(242, 96, 0, 0.1);
+}
+
+.lp-shop-faq-q {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #0F172A;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lp-shop-faq-plus {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FFF3EC;
+  color: #F26000;
+  font-size: 18px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lp-shop-faq-item.open .lp-shop-faq-plus {
+  background: #F26000;
+  color: #FFFFFF;
+}
+
+.lp-shop-faq-a {
+  margin: 0;
+  padding: 0 18px 16px;
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .lp-wiz-grid,
+  .lp-shop-faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .lp-wiz-wrap {
+    padding: 24px 18px;
+  }
+  .lp-wiz-timer-box {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .lp-wiz-inputs {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1272,6 +1272,7 @@ export default function LandingPage({ navigate, lang }) {
         ref={heroVideoRef}
         src="./assets/todos_los_profesionales.mp4"
         poster="./assets/todos_los_profesionales_poster.jpg"
+        preload="metadata"
         muted={isHeroMuted}
         loop
         playsInline
