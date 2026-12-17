@@ -6333,3 +6333,28 @@ h2.section-title {
     right: 20px;
   }
 }
+
+/* ── 6. FIX NAVBAR EN ESCRITORIO ANCHO (Evita choque entre pills y enlaces duplicados) ── */
+.nav-links:not(.open) {
+  display: none !important;
+}
+
+.burger {
+  display: flex !important;
+}
+
+.nav-links.open {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  position: fixed !important;
+  top: 70px !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: #ffffff !important;
+  padding: 24px 5% !important;
+  gap: 16px !important;
+  box-shadow: 0 12px 32px rgba(242, 96, 0, 0.14) !important;
+  border-top: 2px solid rgba(242, 96, 0, 0.12) !important;
+  z-index: 1000 !important;
+}

@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, lazy, Suspense } from 'react'
 import LandingPage from './pages/LandingPage'
-import ShopPage from './pages/ShopPage'
-import SociosPage from './pages/SociosPage'
 import './index.css'
 import './premium.css'
+
+const ShopPage = lazy(() => import('./pages/ShopPage'))
+const SociosPage = lazy(() => import('./pages/SociosPage'))
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(() => {
@@ -64,7 +65,13 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <Suspense
+      fallback={
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#F26000', color: '#FFFFFF', fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: '18px' }}>
+          Cargando Listo Patrón…
+        </div>
+      }
+    >
       {currentPage === 'socios' ? (
         <SociosPage onNavigate={(p) => { if (p === 'home') { window.location.href = '/'; } else handleNavigate(p); }} />
       ) : currentPage === 'home' || currentPage === 'landing' ? (
@@ -72,6 +79,6 @@ export default function App() {
       ) : (
         <ShopPage onNavigate={handleNavigate} navigate={handleNavigate} />
       )}
-    </>
+    </Suspense>
   )
 }

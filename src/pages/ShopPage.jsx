@@ -540,6 +540,8 @@ export default function ShopPage({ onNavigate, navigate }) {
     return savedCart ? JSON.parse(savedCart) : [];
   });
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [zoomProduct, setZoomProduct] = useState(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
@@ -613,14 +615,34 @@ export default function ShopPage({ onNavigate, navigate }) {
     return `https://wa.me/18099090455?text=${text}`;
   };
 
-  // Reset page position on mount
+  // Reset page position on mount & support Escape key for zoom lightbox
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const filteredProducts = selectedCategory === 'all'
-    ? products
-    : products.filter(product => product.category === selectedCategory);
+  useEffect(() => {
+    if (!zoomProduct) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setZoomProduct(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomProduct]);
+
+  const normalizeText = (str = '') =>
+    str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  const normalizedQuery = normalizeText(searchTerm.trim());
+
+  const filteredProducts = products.filter((product) => {
+    const matchesCat = selectedCategory === 'all' || product.category === selectedCategory;
+    if (!matchesCat) return false;
+    if (!normalizedQuery) return true;
+    return (
+      normalizeText(product.name).includes(normalizedQuery) ||
+      normalizeText(product.description).includes(normalizedQuery)
+    );
+  });
 
   return (
     <div className="shop-page-wrapper">
@@ -733,6 +755,66 @@ export default function ShopPage({ onNavigate, navigate }) {
           </div>
           <h2 className="shop-section-title">Productos <span>Disponibles</span></h2>
           <p className="shop-section-sub">Insumos y equipos con los mejores estándares para tus servicios diarios.</p>
+
+          {/* BUSCADOR EN VIVO DE PRODUCTOS */}
+          <div style={{ maxWidth: '560px', margin: '0 auto 22px', position: 'relative' }}>
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '16px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                fontSize: '18px',
+                pointerEvents: 'none',
+              }}
+            >
+              🔍
+            </span>
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Buscar bolsas, cajas, mochilas, uniformes, pantalones…"
+              aria-label="Buscar productos en la tienda"
+              style={{
+                width: '100%',
+                padding: '13px 44px 13px 46px',
+                borderRadius: '999px',
+                border: '2px solid #FFE2CC',
+                background: '#FFFFFF',
+                fontSize: '14.5px',
+                fontWeight: '600',
+                color: '#1E293B',
+                boxShadow: '0 6px 20px rgba(242, 96, 0, 0.08)',
+                outline: 'none',
+                boxSizing: 'border-box',
+              }}
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                aria-label="Limpiar búsqueda"
+                style={{
+                  position: 'absolute',
+                  right: '12px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: '50%',
+                  border: 'none',
+                  background: '#F1F5F9',
+                  color: '#475569',
+                  fontWeight: '900',
+                  cursor: 'pointer',
+                }}
+              >
+                ✕
+              </button>
+            )}
+          </div>
           
           {/* CATEGORY FILTERS */}
           <div className="filter-pills" style={{ "marginBottom": "30px", "justifyContent": "center", "display": "flex", "flexWrap": "wrap", "gap": "8px" }}>
@@ -841,7 +923,13 @@ export default function ShopPage({ onNavigate, navigate }) {
                 )}
                 <div
                   className="product-img-wrapper"
-                  style={product.quoteOnly ? { position: 'relative', padding: 0, height: '270px', overflow: 'hidden', background: '#F8FAFC' } : { position: 'relative' }}
+                  onClick={() => setZoomProduct(product)}
+                  title="Toca para ver la foto en grande"
+                  style={
+                    product.quoteOnly
+                      ? { position: 'relative', padding: 0, height: '270px', overflow: 'hidden', background: '#F8FAFC', cursor: 'zoom-in' }
+                      : { position: 'relative', cursor: 'zoom-in' }
+                  }
                 >
                   <img
                     src={product.image}
@@ -850,6 +938,23 @@ export default function ShopPage({ onNavigate, navigate }) {
                     className="product-img"
                     style={product.quoteOnly ? { width: '100%', height: '100%', objectFit: 'cover' } : undefined}
                   />
+                  <span
+                    style={{
+                      position: 'absolute',
+                      bottom: '10px',
+                      left: '10px',
+                      background: 'rgba(15, 23, 42, 0.72)',
+                      color: '#FFFFFF',
+                      fontSize: '11px',
+                      fontWeight: '800',
+                      padding: '4px 10px',
+                      borderRadius: '999px',
+                      backdropFilter: 'blur(6px)',
+                      pointerEvents: 'none',
+                    }}
+                  >
+                    🔍 Ver grande
+                  </span>
                   <img src="./assets/logo_esquina.png" alt="Listo" className="shop-product-corner-badge" />
                 </div>
                 <div className="product-content">
@@ -946,8 +1051,155 @@ export default function ShopPage({ onNavigate, navigate }) {
               </div>
             ))}
           </div>
+          {filteredProducts.length === 0 && (
+            <div style={{ textAlign: 'center', padding: '48px 20px', background: '#FFF7ED', borderRadius: '20px', border: '1.5px solid #FED7AA', marginTop: '12px' }}>
+              <div style={{ fontSize: '40px', marginBottom: '10px' }}>🔎</div>
+              <h3 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: '900', color: '#1E293B' }}>No encontramos productos con "{searchTerm}"</h3>
+              <p style={{ margin: '0 0 16px', fontSize: '14px', color: '#64748B' }}>Prueba con otra palabra o mira todo el catálogo disponible.</p>
+              <button
+                type="button"
+                onClick={() => { setSearchTerm(''); setSelectedCategory('all'); }}
+                style={{ padding: '10px 22px', borderRadius: '999px', border: 'none', background: '#F26000', color: '#FFFFFF', fontWeight: '800', cursor: 'pointer' }}
+              >
+                Ver todos los productos
+              </button>
+            </div>
+          )}
         </div>
       </main>
+
+      {/* MODAL VISTA RÁPIDA / ZOOM DE FOTO */}
+      {zoomProduct && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomProduct.name}
+          onClick={() => setZoomProduct(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 10050,
+            background: 'rgba(13, 14, 21, 0.86)',
+            backdropFilter: 'blur(10px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '18px',
+            overflowY: 'auto',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: '#FFFFFF',
+              borderRadius: '24px',
+              maxWidth: '760px',
+              width: '100%',
+              overflow: 'hidden',
+              boxShadow: '0 28px 70px rgba(0, 0, 0, 0.55)',
+              position: 'relative',
+              margin: 'auto',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setZoomProduct(null)}
+              aria-label="Cerrar vista rápida"
+              style={{
+                position: 'absolute',
+                top: '14px',
+                right: '14px',
+                zIndex: 10,
+                width: '38px',
+                height: '38px',
+                borderRadius: '50%',
+                border: '2px solid #FFFFFF',
+                background: 'rgba(15, 23, 42, 0.78)',
+                color: '#FFFFFF',
+                fontSize: '18px',
+                fontWeight: '900',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              ✕
+            </button>
+
+            <div style={{ background: '#F8FAFC', maxHeight: '62vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+              <img
+                src={zoomProduct.image}
+                alt={zoomProduct.name}
+                style={{ width: '100%', maxHeight: '62vh', objectFit: 'contain', display: 'block' }}
+              />
+            </div>
+
+            <div style={{ padding: '22px 24px 24px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                {zoomProduct.quoteOnly ? (
+                  <span style={{ background: '#F26000', color: '#FFFFFF', fontSize: '12px', fontWeight: '900', padding: '4px 12px', borderRadius: '999px' }}>
+                    🔥 {zoomProduct.offerTag || 'OFERTA'} · {zoomProduct.offerLabel || 'Oferta Especial'}
+                  </span>
+                ) : (
+                  <span style={{ background: '#FFF7ED', color: '#C2410C', fontSize: '14px', fontWeight: '900', padding: '4px 12px', borderRadius: '999px', border: '1px solid #FDBA74' }}>
+                    RD$ {zoomProduct.price.toLocaleString()}
+                  </span>
+                )}
+                {zoomProduct.offerTag === '30% OFF' && <OfferCountdownClock days={6} compact />}
+              </div>
+
+              <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0F172A' }}>{zoomProduct.name}</h3>
+              <p style={{ margin: '0 0 18px', fontSize: '14px', color: '#475569', lineHeight: '1.55' }}>{zoomProduct.description}</p>
+
+              {zoomProduct.quoteOnly ? (
+                <a
+                  href={getQuoteWhatsAppUrl(zoomProduct)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    width: '100%',
+                    padding: '14px 18px',
+                    borderRadius: '14px',
+                    background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+                    color: '#FFFFFF',
+                    fontWeight: '900',
+                    fontSize: '15px',
+                    textDecoration: 'none',
+                    boxShadow: '0 8px 22px rgba(37, 211, 102, 0.38)',
+                    boxSizing: 'border-box',
+                  }}
+                >
+                  💬 Cotizar este producto por WhatsApp →
+                </a>
+              ) : (
+                <div style={{ display: 'flex', gap: '10px' }}>
+                  <button
+                    type="button"
+                    className="add-to-cart-btn"
+                    onClick={() => { addToCart(zoomProduct); setZoomProduct(null); }}
+                    style={{ flex: 1, padding: '12px' }}
+                  >
+                    Agregar al Carrito 🛒
+                  </button>
+                  <button
+                    type="button"
+                    className="buy-now-btn"
+                    onClick={() => { buyNow(zoomProduct); setZoomProduct(null); }}
+                    style={{ flex: 1, padding: '12px' }}
+                  >
+                    Comprar Ahora 🚀
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* SHOPPING CART SIDEBAR (DRAWER) */}
       <div className={`cart-drawer-backdrop ${isCartOpen ? 'open' : ''}`} onClick={() => setIsCartOpen(false)}>

@@ -1050,15 +1050,6 @@ export default function LandingPage({ navigate, lang }) {
     </div>
   </div>
 
-  {/*  Google Tag Manager (noscript)  */}
-  <noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
-            height="0" width="0" 
-            style={{"display": "none", "visibility": "visible"}}>
-    </iframe>
-  </noscript>
-  {/*  End Google Tag Manager (noscript)  */}
-
   {/*  SKIP LINK PARA ACCESIBILIDAD  */}
   <a href="#main-content" className="skip-link">Saltar al contenido principal</a>
 
@@ -1864,9 +1855,9 @@ export default function LandingPage({ navigate, lang }) {
         onMouseOver={(e) => { e.currentTarget.style.transform='translateY(-4px)'; e.currentTarget.style.boxShadow='0 12px 28px rgba(0,0,0,0.22)'; }}
         onMouseOut={(e) => { e.currentTarget.style.transform=''; e.currentTarget.style.boxShadow=''; }}
       >
-        <div style={{"fontSize": "28px", "marginBottom": "6px"}}>🏙️</div>
-        <div style={{"fontFamily": "'Fredoka One',cursive", "fontSize": "clamp(26px, 2.2vw, 36px)", "color": "#fff", "lineHeight": "1"}} className="stat-counter" data-target="2" data-suffix=" ciudades">0</div>
-        <div style={{"fontSize": "11px", "color": "rgba(255,255,255,0.9)", "fontWeight": "800", "marginTop": "6px", "textTransform": "uppercase", "letterSpacing": ".6px", "lineHeight": "1.25"}}>Ciudades activas</div>
+        <div style={{"fontSize": "28px", "marginBottom": "6px"}}>🇩🇴</div>
+        <div style={{"fontFamily": "'Fredoka One',cursive", "fontSize": "clamp(26px, 2.2vw, 36px)", "color": "#fff", "lineHeight": "1"}} className="stat-counter" data-target="32" data-suffix="">0</div>
+        <div style={{"fontSize": "11px", "color": "rgba(255,255,255,0.9)", "fontWeight": "800", "marginTop": "6px", "textTransform": "uppercase", "letterSpacing": ".6px", "lineHeight": "1.25"}}>Provincias en RD</div>
       </div>
 
       {/*  Stat 6  */}
@@ -3379,7 +3370,7 @@ export default function LandingPage({ navigate, lang }) {
     <div className="app-banner-btns">
 
       {/*  Google Play  */}
-      <a href="#" className="app-store-btn google">
+      <a href="https://play.google.com/store/apps/details?id=com.listopatron.app&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" onClick={() => { trackAppDownload('android') }} className="app-store-btn google">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
           <path d="M3.18 1.27C2.8 1.67 2.58 2.27 2.58 3.06v17.88c0 .79.22 1.39.6 1.79l.09.08 10.02-10.02v-.24L3.27 1.19l-.09.08z" fill="#EA4335"/>
           <path d="M16.6 15.61l-3.34-3.34v-.24l3.34-3.34.08.05 3.96 2.25c1.13.64 1.13 1.69 0 2.33l-3.96 2.25-.08.04z" fill="#FBBC04"/>
@@ -3393,7 +3384,7 @@ export default function LandingPage({ navigate, lang }) {
       </a>
 
       {/*  App Store  */}
-      <a href="#" className="app-store-btn apple">
+      <a href="https://apps.apple.com/do/app/listo-patron/id6799846724" target="_blank" rel="noopener noreferrer" onClick={() => { trackAppDownload('ios') }} className="app-store-btn apple">
         <svg width="26" height="28" viewBox="0 0 814 1000" fill="white">
           <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-37.8-155.5-118.2C46.2 687 0 582.1 0 481.3c0-183 119.1-279.6 236.7-279.6 61.4 0 112.6 40.8 149.9 40.8 35.7 0 92.3-43.2 161.9-43.2 26.1 0 108.2 2.6 168.6 79.9zm-208-175.8c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/>
         </svg>
@@ -3546,14 +3537,14 @@ export default function LandingPage({ navigate, lang }) {
       <div className="why-app-cta reveal">
         <h3>¿Listo para empezar?</h3>
         <div className="app-buttons" style={{"display": "flex", "gap": "14px", "flexWrap": "wrap", "justifyContent": "center"}}>
-          <a href="https://play.google.com/store/apps/details?id=com.listopatron.app&pcampaignid=web_share" data-platform="android" target="_blank" rel="noopener noreferrer" onClick={() => { trackAppDownload('android') }} style={{"display": "inline-flex", "alignItems": "center", "gap": "10px", "background": "#1a1a1a", "color": "#fff", "padding": "12px 22px", "borderRadius": "12px", "textDecoration": "none", "fontFamily": "'Nunito',sans-serif", "boxShadow": "0 4px 14px rgba(0,0,0,0.25)", "transition": "transform .2s,box-shadow .2s"}} onMouseOver={() => { this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.35)' }} onMouseOut={() => { this.style.transform='';this.style.boxShadow='0 4px 14px rgba(0,0,0,0.25)' }}>
+          <a href="https://play.google.com/store/apps/details?id=com.listopatron.app&pcampaignid=web_share" data-platform="android" target="_blank" rel="noopener noreferrer" onClick={() => { trackAppDownload('android') }} style={{"display": "inline-flex", "alignItems": "center", "gap": "10px", "background": "#1a1a1a", "color": "#fff", "padding": "12px 22px", "borderRadius": "12px", "textDecoration": "none", "fontFamily": "'Nunito',sans-serif", "boxShadow": "0 4px 14px rgba(0,0,0,0.25)", "transition": "transform .2s,box-shadow .2s"}} onMouseOver={(e) => { e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 8px 24px rgba(0,0,0,0.35)'; }} onMouseOut={(e) => { e.currentTarget.style.transform=''; e.currentTarget.style.boxShadow='0 4px 14px rgba(0,0,0,0.25)'; }}>
             <svg viewBox="0 0 24 24" fill="white" width="24" height="24"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
             <div style={{"lineHeight": "1.2"}}>
               <div style={{"fontSize": "11px", "opacity": ".7"}}>Descargar en</div>
               <div style={{"fontSize": "15px", "fontWeight": "800"}}>Google Play</div>
             </div>
           </a>
-          <a href="https://apps.apple.com/do/app/listo-patron/id6799846724" data-platform="ios" target="_blank" rel="noopener noreferrer" onClick={() => { trackAppDownload('ios') }} style={{"display": "inline-flex", "alignItems": "center", "gap": "10px", "background": "#1a1a1a", "color": "#fff", "padding": "12px 22px", "borderRadius": "12px", "textDecoration": "none", "fontFamily": "'Nunito',sans-serif", "boxShadow": "0 4px 14px rgba(0,0,0,0.25)", "transition": "transform .2s,box-shadow .2s"}} onMouseOver={() => { this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.35)' }} onMouseOut={() => { this.style.transform='';this.style.boxShadow='0 4px 14px rgba(0,0,0,0.25)' }}>
+          <a href="https://apps.apple.com/do/app/listo-patron/id6799846724" data-platform="ios" target="_blank" rel="noopener noreferrer" onClick={() => { trackAppDownload('ios') }} style={{"display": "inline-flex", "alignItems": "center", "gap": "10px", "background": "#1a1a1a", "color": "#fff", "padding": "12px 22px", "borderRadius": "12px", "textDecoration": "none", "fontFamily": "'Nunito',sans-serif", "boxShadow": "0 4px 14px rgba(0,0,0,0.25)", "transition": "transform .2s,box-shadow .2s"}} onMouseOver={(e) => { e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 8px 24px rgba(0,0,0,0.35)'; }} onMouseOut={(e) => { e.currentTarget.style.transform=''; e.currentTarget.style.boxShadow='0 4px 14px rgba(0,0,0,0.25)'; }}>
             <svg viewBox="0 0 24 24" fill="white" width="24" height="24"><path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M13,3.5C13.73,2.67 14.94,2.04 15.94,2C16.07,3.17 15.6,4.35 14.9,5.19C14.21,6.04 13.07,6.7 11.95,6.61C11.8,5.46 12.36,4.26 13,3.5Z"/></svg>
             <div style={{"lineHeight": "1.2"}}>
               <div style={{"fontSize": "11px", "opacity": ".7"}}>Descargar en</div>
@@ -3566,30 +3557,30 @@ export default function LandingPage({ navigate, lang }) {
             <span style={{"fontSize": "13px", "color": "#888", "fontWeight": "600"}}>Síguenos:</span>
 
             {/*  TikTok  */}
-            <a href="https://www.tiktok.com/@listopatron?_r=1&_t=ZS-94ntViURmdQ" target="_blank" title="TikTok"
+            <a href="https://www.tiktok.com/@listopatron?_r=1&_t=ZS-94ntViURmdQ" target="_blank" rel="noopener noreferrer" title="TikTok"
               style={{"width": "42px", "height": "42px", "borderRadius": "10px", "background": "#000", "display": "flex", "alignItems": "center", "justifyContent": "center", "textDecoration": "none", "boxShadow": "0 3px 10px rgba(0,0,0,0.2)", "transition": "transform .2s"}}
-              onMouseOver={() => { this.style.transform='translateY(-3px)' }} onMouseOut={() => { this.style.transform='' }}>
+              onMouseOver={(e) => { e.currentTarget.style.transform='translateY(-3px)'; }} onMouseOut={(e) => { e.currentTarget.style.transform=''; }}>
               <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
             </a>
 
             {/*  Instagram  */}
-            <a href="https://www.instagram.com/listopatronofficial?igsh=OGQ5ZDc2ODk2ZA==" target="_blank" title="Instagram"
+            <a href="https://www.instagram.com/listopatronofficial?igsh=OGQ5ZDc2ODk2ZA==" target="_blank" rel="noopener noreferrer" title="Instagram"
               style={{"width": "42px", "height": "42px", "borderRadius": "10px", "background": "linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)", "display": "flex", "alignItems": "center", "justifyContent": "center", "textDecoration": "none", "boxShadow": "0 3px 10px rgba(220,39,67,0.35)", "transition": "transform .2s"}}
-              onMouseOver={() => { this.style.transform='translateY(-3px)' }} onMouseOut={() => { this.style.transform='' }}>
+              onMouseOver={(e) => { e.currentTarget.style.transform='translateY(-3px)'; }} onMouseOut={(e) => { e.currentTarget.style.transform=''; }}>
               <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162S8.597 18.163 12 18.163s6.162-2.759 6.162-6.162S15.403 5.838 12 5.838zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
             </a>
 
             {/*  Facebook  */}
-            <a href="https://www.facebook.com/ListoPatron" target="_blank" title="Facebook"
+            <a href="https://www.facebook.com/ListoPatron" target="_blank" rel="noopener noreferrer" title="Facebook"
               style={{"width": "42px", "height": "42px", "borderRadius": "10px", "background": "#1877F2", "display": "flex", "alignItems": "center", "justifyContent": "center", "textDecoration": "none", "boxShadow": "0 3px 10px rgba(24,119,242,0.35)", "transition": "transform .2s"}}
-              onMouseOver={() => { this.style.transform='translateY(-3px)' }} onMouseOut={() => { this.style.transform='' }}>
+              onMouseOver={(e) => { e.currentTarget.style.transform='translateY(-3px)'; }} onMouseOut={(e) => { e.currentTarget.style.transform=''; }}>
               <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             </a>
 
             {/*  YouTube  */}
-            <a href="https://www.youtube.com/@listopatron" target="_blank" title="YouTube"
+            <a href="https://www.youtube.com/@listopatron" target="_blank" rel="noopener noreferrer" title="YouTube"
               style={{"width": "42px", "height": "42px", "borderRadius": "10px", "background": "#FF0000", "display": "flex", "alignItems": "center", "justifyContent": "center", "textDecoration": "none", "boxShadow": "0 3px 10px rgba(255,0,0,0.35)", "transition": "transform .2s"}}
-              onMouseOver={() => { this.style.transform='translateY(-3px)' }} onMouseOut={() => { this.style.transform='' }}>
+              onMouseOver={(e) => { e.currentTarget.style.transform='translateY(-3px)'; }} onMouseOut={(e) => { e.currentTarget.style.transform=''; }}>
               <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             </a>
           </div>
