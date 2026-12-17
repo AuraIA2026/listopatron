@@ -1610,7 +1610,7 @@ export default function LandingPage({ navigate, lang }) {
           objectFit: "contain"
         }}
       />
-      {/* Sticker estrella animado 30% OFF Oferta Limitada */}
+      {/* Sticker estrella animado 30% OFF Oferta Limitada con reloj de 6 días */}
       <StarburstSticker
         topText="OFERTA"
         mainText="30% OFF"
@@ -1618,7 +1618,8 @@ export default function LandingPage({ navigate, lang }) {
         theme="gold"
         size={102}
         rotate={9}
-        style={{ position: "absolute", top: "22px", right: "22px", zIndex: 3 }}
+        countdownDays={6}
+        style={{ position: "absolute", top: "20px", right: "28px", zIndex: 3 }}
         onClick={(e) => {
           e.stopPropagation();
           const msg = encodeURIComponent("¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar la oferta limitada de 30% OFF.");

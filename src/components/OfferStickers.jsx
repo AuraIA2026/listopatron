@@ -108,6 +108,7 @@ export function StarburstSticker({
   theme = 'red',
   size = 108,
   rotate = -10,
+  countdownDays = null,
   className = '',
   style = {},
   onClick,
@@ -122,7 +123,7 @@ export function StarburstSticker({
       type="button"
       onClick={onClick}
       title={title || `${topText} ${mainText}`}
-      className={`lp-star-sticker lp-star-theme-${theme} ${className}`}
+      className={`lp-star-sticker lp-star-theme-${theme} ${countdownDays ? 'has-countdown' : ''} ${className}`}
       style={{
         '--st-size': `${size}px`,
         '--st-rot': `${rotate}deg`,
@@ -172,6 +173,12 @@ export function StarburstSticker({
         <span className="lp-star-main">{mainText}</span>
         {subText && <span className="lp-star-sub">{subText}</span>}
       </span>
+
+      {countdownDays && (
+        <span className="lp-star-clock-anchor">
+          <OfferCountdownClock days={countdownDays} compact />
+        </span>
+      )}
     </button>
   );
 }
@@ -195,7 +202,7 @@ export function FlashTagSticker({
     <button
       type="button"
       onClick={onClick}
-      aria-label={ariaLabel || `${title} - ${subtitle}`}
+      aria-label={ariaLabel || (typeof subtitle === 'string' && subtitle ? `${title} - ${subtitle}` : title)}
       className={`lp-flash-sticker lp-flash-${variant} ${compact ? 'compact' : ''} ${className}`}
       style={{
         '--st-rot': `${rotate}deg`,

@@ -938,6 +938,33 @@
   opacity: 0.65;
 }
 
+/* Reloj pegado al pie de un StarburstSticker (estilo vinyl die-cut) */
+.lp-star-clock-anchor {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(calc(var(--st-rot, 0deg) * -0.5));
+  z-index: 6;
+  pointer-events: none;
+  margin: 0 !important;
+  display: inline-flex !important;
+}
+
+.lp-star-clock-anchor .lp-countdown-pill {
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(135deg, #1E1300 0%, #0F0A00 100%);
+  color: #FFE600 !important;
+  padding: 3px 8px;
+  font-size: 10.5px;
+}
+
+.lp-star-clock-anchor .lp-countdown-pill span,
+.lp-star-clock-anchor .lp-countdown-pill em {
+  color: #FFE600 !important;
+  margin: 0 !important;
+}
+
 @media (max-width: 480px) {
   .lp-countdown-pill {
     font-size: 9px;

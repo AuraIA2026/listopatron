@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ShopCarouselRow from '../components/ShopCarouselRow';
-import { StarburstSticker, FlashTagSticker, PriceDropSticker, MiniCardSticker, FloatingOfferStickerDock } from '../components/OfferStickers';
+import { StarburstSticker, FlashTagSticker, PriceDropSticker, MiniCardSticker, OfferCountdownClock, FloatingOfferStickerDock } from '../components/OfferStickers';
 
 const R = '/tienda/ropa/';
 const E = '/tienda/empaques/';
@@ -792,7 +792,8 @@ export default function ShopPage({ onNavigate, navigate }) {
                       theme={product.stickerTheme || 'gold'}
                       size={78}
                       rotate={-8}
-                      style={{ position: 'absolute', top: '10px', left: '10px', zIndex: 5 }}
+                      countdownDays={product.offerTag === '30% OFF' ? 6 : null}
+                      style={{ position: 'absolute', top: '10px', left: product.offerTag === '30% OFF' ? '22px' : '10px', zIndex: 5 }}
                       onClick={() => window.open(getQuoteWhatsAppUrl(product), '_blank', 'noopener,noreferrer')}
                       title={`Cotizar ${product.name} por WhatsApp`}
                     />
@@ -800,7 +801,7 @@ export default function ShopPage({ onNavigate, navigate }) {
                     <FlashTagSticker
                       icon="🔥"
                       title={product.offerTag || 'OFERTA'}
-                      subtitle={product.offerSub || 'Oferta Limitada'}
+                      subtitle={product.offerTag === '30% OFF' ? <OfferCountdownClock days={6} compact /> : (product.offerSub || 'Oferta Limitada')}
                       variant={product.stickerTheme || 'fire'}
                       compact
                       rotate={-3}

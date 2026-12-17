@@ -26,7 +26,8 @@ function ProductGridCard({ title, kicker, items, bg, accent, sticker, onPick }) 
           theme={sticker.theme}
           size={76}
           rotate={sticker.rotate}
-          style={{ position: 'absolute', top: '10px', right: '10px', zIndex: 4 }}
+          countdownDays={sticker.countdownDays || null}
+          style={{ position: 'absolute', top: '10px', right: sticker.countdownDays ? '18px' : '10px', zIndex: 4 }}
           onClick={(e) => {
             e.stopPropagation();
             if (onPick && items[0]) onPick(items[0]);
@@ -99,7 +100,7 @@ export default function ShopCarouselRow({ products = [], onPick }) {
       items: empaquesOferta,
       bg: 'linear-gradient(165deg,#dc2626,#991b1b)',
       accent: '#25D366',
-      sticker: { topText: 'OFERTA', mainText: '30% OFF', subText: 'LIMITADA', theme: 'gold', rotate: 8 },
+      sticker: { topText: 'OFERTA', mainText: '30% OFF', subText: 'LIMITADA', theme: 'gold', rotate: 8, countdownDays: 6 },
     },
     {
       title: 'Cajas y branding',
