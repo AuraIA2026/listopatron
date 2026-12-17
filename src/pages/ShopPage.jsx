@@ -681,20 +681,20 @@ export default function ShopPage({ onNavigate, navigate }) {
       <header className="shop-hero" style={{ position: 'relative' }}>
         <div className="shop-hero-overlay"></div>
         <div className="shop-hero-content">
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
+          <div className="lp-linear-sticker-row">
             <FlashTagSticker
               icon="🔥"
               title="¡OFERTAS DE TIENDA!"
               subtitle="Precios directos de fábrica"
               variant="fire"
               compact
-              rotate={-3}
+              rotate={0}
               onClick={() => setSelectedCategory('all')}
             />
             <PriceDropSticker
               label="ENVÍO RÁPIDO"
               sub="TODO RD 🇩🇴"
-              rotate={3}
+              rotate={0}
               onClick={() => setSelectedCategory('all')}
             />
           </div>

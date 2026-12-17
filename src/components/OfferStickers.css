@@ -868,6 +868,30 @@
   margin: 10px auto 18px;
 }
 
+/* Fila estrictamente lineal y recta (sin inclinación ni balanceo hacia abajo) */
+.lp-linear-sticker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.lp-linear-sticker-row .lp-flash-sticker,
+.lp-linear-sticker-row .lp-price-sticker {
+  animation: none !important;
+  transform: none !important;
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 7px 14px;
+}
+
+.lp-linear-sticker-row .lp-flash-sticker:hover,
+.lp-linear-sticker-row .lp-price-sticker:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+}
+
 /* Asegurar que cat-card permita ver el mini sticker sobresaliendo */
 .cat-card.lp-has-mini-sticker {
   position: relative;
