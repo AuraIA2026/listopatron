@@ -3,7 +3,272 @@ import ShopCarouselRow from '../components/ShopCarouselRow';
 import { StarburstSticker, FlashTagSticker, PriceDropSticker, MiniCardSticker, FloatingOfferStickerDock } from '../components/OfferStickers';
 
 const R = '/tienda/ropa/';
+const E = '/tienda/empaques/';
+const WA_NUMBER = '18099090455';
+
+const getQuoteWhatsAppUrl = (product) => {
+  const msg = `¡Hola Listo Patrón! Vi la oferta (${product.offerTag || 'Oferta Especial'}) de "${product.name}" en la tienda web y me gustaría cotizarlo para mi negocio.`;
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+};
+
 const products = [
+  // === NUEVOS PRODUCTOS PERSONALIZADOS (SOLO OFERTAS Y COTIZAR POR WHATSAPP — SIN PRECIOS) ===
+  {
+    id: 201,
+    name: 'Bolsa Kraft Vertical Personalizada para Delivery',
+    price: null,
+    quoteOnly: true,
+    offerTag: '30% OFF',
+    offerSub: 'LIMITADA',
+    offerLabel: 'Oferta Limitada · Con tu logo',
+    stickerStyle: 'starburst',
+    stickerTheme: 'gold',
+    rating: 4.9,
+    reviews: 148,
+    description: 'Bolsa de papel kraft resistente con doblez superior y estampado vertical de alto impacto para restaurantes, panaderías y comida rápida.',
+    image: E + 'bolsa_kraft_vertical.jpg',
+    badge: 'Oferta',
+    category: 'empaques',
+  },
+  {
+    id: 202,
+    name: 'Bolsa Kraft con Sello Adhesivo de Seguridad',
+    price: null,
+    quoteOnly: true,
+    offerTag: '30% OFF',
+    offerSub: 'LIMITADA',
+    offerLabel: 'Incluye sello personalizado',
+    stickerStyle: 'flash',
+    stickerTheme: 'fire',
+    rating: 4.9,
+    reviews: 112,
+    description: 'Empaque kraft profesional con etiqueta de cierre inviolable con tu marca. Ideal para delivery seguro y presentación premium.',
+    image: E + 'bolsa_kraft_sello.jpg',
+    badge: 'Oferta',
+    category: 'empaques',
+  },
+  {
+    id: 203,
+    name: 'Bolsa de Papel Gourmet con Diseño Ilustrado',
+    price: null,
+    quoteOnly: true,
+    offerTag: '30% OFF',
+    offerSub: 'HOY',
+    offerLabel: 'Diseño personalizado incluido',
+    stickerStyle: 'starburst',
+    stickerTheme: 'red',
+    rating: 5.0,
+    reviews: 94,
+    description: 'Bolsa personalizada full diseño con tu logo, ilustraciones y sello superior. Convierte cada pedido en publicidad para tu restaurante.',
+    image: E + 'bolsa_gourmet_ilustrada.jpg',
+    badge: 'Oferta',
+    category: 'empaques',
+  },
+  {
+    id: 204,
+    name: 'Bolsa Stand-Up Personalizada para Café y Granos',
+    price: null,
+    quoteOnly: true,
+    offerTag: '25% OFF',
+    offerSub: 'OFERTA',
+    offerLabel: 'Impresión full color',
+    stickerStyle: 'flash',
+    stickerTheme: 'gold',
+    rating: 4.8,
+    reviews: 76,
+    description: 'Empaque tipo bolsa con fuelle lateral y acabado mate/kraft ideal para cafeterías, marcas de café, snacks y productos artesanales.',
+    image: E + 'bolsa_cafe_standup.jpg',
+    badge: 'Oferta',
+    category: 'empaques',
+  },
+  {
+    id: 205,
+    name: 'Bolsa Kraft Doble Fuelle para Pica Pollo y Delivery',
+    price: null,
+    quoteOnly: true,
+    offerTag: '30% OFF',
+    offerSub: 'LIMITADA',
+    offerLabel: 'Más pedida por restaurantes',
+    stickerStyle: 'starburst',
+    stickerTheme: 'gold',
+    rating: 4.9,
+    reviews: 203,
+    description: 'Base ancha y papel de alto gramaje diseñado para comidas calientes, combos familiares y entregas rápidas sin romperse.',
+    image: E + 'bolsa_kraft_pollo.jpg',
+    badge: 'Oferta',
+    category: 'empaques',
+  },
+  {
+    id: 206,
+    name: 'Bolsa Kraft con Laterales Estampados a tu Medida',
+    price: null,
+    quoteOnly: true,
+    offerTag: '30% OFF',
+    offerSub: 'LIMITADA',
+    offerLabel: 'Estampado 360° con tu marca',
+    stickerStyle: 'flash',
+    stickerTheme: 'emerald',
+    rating: 4.9,
+    reviews: 89,
+    description: 'Impresión en frente, laterales y base con tus redes y WhatsApp. Máxima recordación de marca en cada entrega a domicilio.',
+    image: E + 'bolsa_kraft_estampada.jpg',
+    badge: 'Oferta',
+    category: 'empaques',
+  },
+  {
+    id: 207,
+    name: 'Bolsa Kraft Reforzada para Pollo y Comida Caliente',
+    price: null,
+    quoteOnly: true,
+    offerTag: '30% OFF',
+    offerSub: 'OFERTA',
+    offerLabel: 'Envío a toda República Dominicana',
+    stickerStyle: 'starburst',
+    stickerTheme: 'orange',
+    rating: 4.8,
+    reviews: 134,
+    description: 'Papel kraft grueso antigrasa con impresión nítida de tu logotipo. Perfecta para pica pollo, frituras, burgers y delivery diario.',
+    image: E + 'bolsa_kraft_reforzada.jpg',
+    badge: 'Oferta',
+    category: 'empaques',
+  },
+  {
+    id: 208,
+    name: 'Envase Térmico Clamshell con Faja Personalizada',
+    price: null,
+    quoteOnly: true,
+    offerTag: 'OFERTA',
+    offerSub: 'FULL COLOR',
+    offerLabel: 'Faja impresa a tu medida',
+    stickerStyle: 'starburst',
+    stickerTheme: 'red',
+    rating: 4.9,
+    reviews: 118,
+    description: 'Envase térmico resistente acompañado de faja de cartulina impresa a todo color con el logo, colores y estilo de tu marca.',
+    image: E + 'envase_faja_personalizada.jpg',
+    badge: 'Oferta',
+    category: 'cajas',
+  },
+  {
+    id: 209,
+    name: 'Caja de Hamburguesa Personalizada Full Color',
+    price: null,
+    quoteOnly: true,
+    offerTag: '25% OFF',
+    offerSub: 'LIMITADA',
+    offerLabel: 'Cartulina grado alimenticio',
+    stickerStyle: 'starburst',
+    stickerTheme: 'gold',
+    rating: 4.9,
+    reviews: 165,
+    description: 'Caja rígida con cierre seguro e impresión exterior de alta definición para hamburguesas, chimis, sandwiches y combos.',
+    image: E + 'caja_hamburguesa_full.jpg',
+    badge: 'Oferta',
+    category: 'cajas',
+  },
+  {
+    id: 210,
+    name: 'Cajas Troqueladas Personalizadas para Papas y Snacks',
+    price: null,
+    quoteOnly: true,
+    offerTag: 'OFERTA',
+    offerSub: 'FÁBRICA',
+    offerLabel: 'Precio directo de fábrica',
+    stickerStyle: 'flash',
+    stickerTheme: 'fire',
+    rating: 4.8,
+    reviews: 82,
+    description: 'Cajas verticales llamativas y resistentes para chicken fries, nuggets, alitas, papitas y combos infantiles con tu arte.',
+    image: E + 'cajas_snacks_troqueladas.jpg',
+    badge: 'Oferta',
+    category: 'cajas',
+  },
+  {
+    id: 211,
+    name: 'Combo Bolsa Blanca + Caja de Burger con Sello',
+    price: null,
+    quoteOnly: true,
+    offerTag: '30% OFF',
+    offerSub: 'COMBO',
+    offerLabel: 'Oferta Especial en Combo',
+    stickerStyle: 'starburst',
+    stickerTheme: 'red',
+    rating: 5.0,
+    reviews: 141,
+    description: 'Set combinado de bolsa blanca con sello adhesivo de seguridad y caja de hamburguesa a juego. Imagen limpia y profesional.',
+    image: E + 'combo_bolsa_caja_burger.jpg',
+    badge: 'Oferta',
+    category: 'cajas',
+  },
+  {
+    id: 212,
+    name: 'Caja de Papas Fritas con Porta-Salsa Integrado',
+    price: null,
+    quoteOnly: true,
+    offerTag: 'NUEVO',
+    offerSub: 'OFERTA',
+    offerLabel: 'Oferta de Lanzamiento',
+    stickerStyle: 'flash',
+    stickerTheme: 'electric',
+    rating: 4.9,
+    reviews: 67,
+    description: 'Innovador empaque troquelado para papas fritas con soporte desplegable integrado para vasito de salsa o dip. ¡Impresiona a tus clientes!',
+    image: E + 'caja_papas_portasalsa.jpg',
+    badge: 'Oferta',
+    category: 'cajas',
+  },
+  {
+    id: 213,
+    name: 'Camisa Uniforme de Restaurante Personalizada',
+    price: null,
+    quoteOnly: true,
+    offerTag: 'OFERTA',
+    offerSub: 'BORDADO',
+    offerLabel: 'Con el logo de tu negocio',
+    stickerStyle: 'flash',
+    stickerTheme: 'fire',
+    rating: 4.9,
+    reviews: 109,
+    description: 'Camisa estilo retro/ejecutivo para personal de cocina, caja y salón, con ribetes en contraste y bordado personalizado de tu marca.',
+    image: E + 'camisa_restaurante.jpg',
+    badge: 'Oferta',
+    category: 'uniformes_local',
+  },
+  {
+    id: 214,
+    name: 'Mochila Térmica de Delivery Personalizada',
+    price: null,
+    quoteOnly: true,
+    offerTag: '20% OFF',
+    offerSub: 'CON LOGO',
+    offerLabel: 'Térmica + bandas reflectivas',
+    stickerStyle: 'starburst',
+    stickerTheme: 'purple',
+    rating: 5.0,
+    reviews: 174,
+    description: 'Mochila térmica impermeable de gran capacidad con interior aislante, cintas reflectivas nocturnas y el logotipo de tu negocio al frente.',
+    image: E + 'mochila_delivery_termica.jpg',
+    badge: 'Oferta',
+    category: 'uniformes_local',
+  },
+  {
+    id: 215,
+    name: 'Kit Completo de Marca (Uniformes, Cajas, Bolsas y Vasos)',
+    price: null,
+    quoteOnly: true,
+    offerTag: '30% OFF',
+    offerSub: 'PACK VIP',
+    offerLabel: 'Todo tu branding en un pack',
+    stickerStyle: 'starburst',
+    stickerTheme: 'gold',
+    rating: 5.0,
+    reviews: 158,
+    description: 'Paquete integral para restaurantes y negocios: t-shirts, delantales, gorras, cajas, vasos, bolsas con asa, stickers y letrero con tu marca.',
+    image: E + 'kit_marca_completo.jpg',
+    badge: 'Oferta',
+    category: 'uniformes_local',
+  },
+  // === ROPA DE TRABAJO Y SEGURIDAD ===
   { id: 101, name: 'Pantalón de Trabajo Alta Visibilidad (Amarillo)', price: 4260, rating: 4.3, reviews: 52, description: 'Pantalón reflectante, impermeable y elástico tipo cargo Ripstop, con bolsillos porta herramientas. Ideal para exteriores y construcción.', image: R + 'pantalon_amarillo.jpg', badge: 'Más vendido', category: 'pantalones' },
   { id: 102, name: 'Pantalón Cargo Reflectante (Negro / Naranja)', price: 3950, rating: 4.5, reviews: 214, description: 'Bolsillos colgantes para herramientas, rodillas reforzadas y bandas reflectivas para trabajar seguro de día y de noche.', image: R + 'pantalon_negro_naranja.jpg', badge: 'Popular', category: 'pantalones' },
   { id: 103, name: 'Pantalón de Trabajo Multibolsillos (Gris)', price: 2890, rating: 4.4, reviews: 167, description: 'Tela resistente con costuras dobles, rodilleras y múltiples bolsillos. Perfecto para carpintería, mecánica y albañilería.', image: R + 'pantalon_gris.jpg', badge: null, category: 'pantalones' },
@@ -401,7 +666,16 @@ export default function ShopPage({ onNavigate, navigate }) {
       </nav>
 
       {/* CARRUSEL PRINCIPAL: BOLSAS Y EMPAQUES */}
-      <ShopCarouselRow products={products} onPick={addToCart} />
+      <ShopCarouselRow
+        products={products}
+        onPick={(item) => {
+          if (item?.quoteOnly) {
+            window.open(getQuoteWhatsAppUrl(item), '_blank', 'noopener,noreferrer');
+          } else {
+            addToCart(item);
+          }
+        }}
+      />
 
       {/* SHOP HERO HEADER */}
       <header className="shop-hero" style={{ position: 'relative' }}>
@@ -461,12 +735,30 @@ export default function ShopPage({ onNavigate, navigate }) {
           <p className="shop-section-sub">Insumos y equipos con los mejores estándares para tus servicios diarios.</p>
           
           {/* CATEGORY FILTERS */}
-          <div className="filter-pills" style={{ "marginBottom": "30px", "justifyContent": "center", "display": "flex", "flexWrap": "wrap" }}>
+          <div className="filter-pills" style={{ "marginBottom": "30px", "justifyContent": "center", "display": "flex", "flexWrap": "wrap", "gap": "8px" }}>
             <button 
               className={`filter-pill ${selectedCategory === 'all' ? 'active' : ''}`}
               onClick={() => setSelectedCategory('all')}
             >
-              Todos
+              Todos ({products.length})
+            </button>
+            <button 
+              className={`filter-pill ${selectedCategory === 'empaques' ? 'active' : ''}`}
+              onClick={() => setSelectedCategory('empaques')}
+            >
+              🛍️ Bolsas y Empaques
+            </button>
+            <button 
+              className={`filter-pill ${selectedCategory === 'cajas' ? 'active' : ''}`}
+              onClick={() => setSelectedCategory('cajas')}
+            >
+              📦 Cajas y Envases
+            </button>
+            <button 
+              className={`filter-pill ${selectedCategory === 'uniformes_local' ? 'active' : ''}`}
+              onClick={() => setSelectedCategory('uniformes_local')}
+            >
+              🎒 Uniformes y Delivery
             </button>
             <button 
               className={`filter-pill ${selectedCategory === 'pantalones' ? 'active' : ''}`}
@@ -491,7 +783,32 @@ export default function ShopPage({ onNavigate, navigate }) {
           <div className="products-grid">
             {filteredProducts.map((product) => (
               <div key={product.id} className="product-card" style={{ position: 'relative' }}>
-                {product.badge === 'Oferta' ? (
+                {product.quoteOnly ? (
+                  product.stickerStyle === 'starburst' ? (
+                    <StarburstSticker
+                      topText="OFERTA"
+                      mainText={product.offerTag || 'OFERTA'}
+                      subText={product.offerSub || 'HOY'}
+                      theme={product.stickerTheme || 'gold'}
+                      size={78}
+                      rotate={-8}
+                      style={{ position: 'absolute', top: '10px', left: '10px', zIndex: 5 }}
+                      onClick={() => window.open(getQuoteWhatsAppUrl(product), '_blank', 'noopener,noreferrer')}
+                      title={`Cotizar ${product.name} por WhatsApp`}
+                    />
+                  ) : (
+                    <FlashTagSticker
+                      icon="🔥"
+                      title={product.offerTag || 'OFERTA'}
+                      subtitle={product.offerSub || 'Oferta Limitada'}
+                      variant={product.stickerTheme || 'fire'}
+                      compact
+                      rotate={-3}
+                      style={{ position: 'absolute', top: '12px', left: '12px', zIndex: 5 }}
+                      onClick={() => window.open(getQuoteWhatsAppUrl(product), '_blank', 'noopener,noreferrer')}
+                    />
+                  )
+                ) : product.badge === 'Oferta' ? (
                   <StarburstSticker
                     topText="¡HOT!"
                     mainText="OFERTA"
@@ -521,8 +838,17 @@ export default function ShopPage({ onNavigate, navigate }) {
                 ) : (
                   product.badge && <span className="product-card-badge">{product.badge}</span>
                 )}
-                <div className="product-img-wrapper" style={{ position: 'relative' }}>
-                  <img src={product.image} alt={product.name} className="product-img" />
+                <div
+                  className="product-img-wrapper"
+                  style={product.quoteOnly ? { position: 'relative', padding: 0, height: '270px', overflow: 'hidden', background: '#F8FAFC' } : { position: 'relative' }}
+                >
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                    className="product-img"
+                    style={product.quoteOnly ? { width: '100%', height: '100%', objectFit: 'cover' } : undefined}
+                  />
                   <img src="./assets/logo_esquina.png" alt="Listo" className="shop-product-corner-badge" />
                 </div>
                 <div className="product-content">
@@ -535,20 +861,85 @@ export default function ShopPage({ onNavigate, navigate }) {
                   <p className="product-desc">{product.description}</p>
                   
                   <div className="product-footer" style={{ "flexDirection": "column", "gap": "10px", "alignItems": "stretch" }}>
-                    <div style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "center" }}>
-                      <div className="product-price">
-                        <span className="currency">RD$</span>
-                        <span className="amount">{product.price.toLocaleString()}</span>
-                      </div>
-                    </div>
-                    <div style={{ "display": "flex", "gap": "8px", "marginTop": "5px" }}>
-                      <button className="add-to-cart-btn" onClick={() => addToCart(product)} style={{ "flex": "1", "padding": "10px 4px", "fontSize": "12px", "whiteSpace": "nowrap" }}>
-                        Agregar 🛒
-                      </button>
-                      <button className="buy-now-btn" onClick={() => buyNow(product)}>
-                        Comprar 🚀
-                      </button>
-                    </div>
+                    {product.quoteOnly ? (
+                      <>
+                        <div style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '8px',
+                          background: 'linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)',
+                          border: '1.5px solid #FDBA74',
+                          borderRadius: '12px',
+                          padding: '8px 12px'
+                        }}>
+                          <span style={{ fontSize: '12px', fontWeight: '900', color: '#C2410C', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                            🔥 {product.offerLabel || 'Oferta Especial'}
+                          </span>
+                          <span style={{
+                            background: '#F26000',
+                            color: '#FFFFFF',
+                            fontSize: '10.5px',
+                            fontWeight: '900',
+                            padding: '3px 8px',
+                            borderRadius: '99px',
+                            whiteSpace: 'nowrap'
+                          }}>
+                            {product.offerTag || 'OFERTA'}
+                          </span>
+                        </div>
+                        <a
+                          href={getQuoteWhatsAppUrl(product)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '8px',
+                            width: '100%',
+                            padding: '12px 14px',
+                            borderRadius: '14px',
+                            background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+                            color: '#FFFFFF',
+                            fontWeight: '900',
+                            fontSize: '14px',
+                            textDecoration: 'none',
+                            boxShadow: '0 6px 18px rgba(37, 211, 102, 0.35)',
+                            transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                            boxSizing: 'border-box'
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.transform = 'translateY(-2px)';
+                            e.currentTarget.style.boxShadow = '0 10px 24px rgba(37, 211, 102, 0.48)';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.transform = 'none';
+                            e.currentTarget.style.boxShadow = '0 6px 18px rgba(37, 211, 102, 0.35)';
+                          }}
+                        >
+                          <span>💬 Cotizar por WhatsApp</span>
+                          <span>→</span>
+                        </a>
+                      </>
+                    ) : (
+                      <>
+                        <div style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "center" }}>
+                          <div className="product-price">
+                            <span className="currency">RD$</span>
+                            <span className="amount">{product.price.toLocaleString()}</span>
+                          </div>
+                        </div>
+                        <div style={{ "display": "flex", "gap": "8px", "marginTop": "5px" }}>
+                          <button className="add-to-cart-btn" onClick={() => addToCart(product)} style={{ "flex": "1", "padding": "10px 4px", "fontSize": "12px", "whiteSpace": "nowrap" }}>
+                            Agregar 🛒
+                          </button>
+                          <button className="buy-now-btn" onClick={() => buyNow(product)}>
+                            Comprar 🚀
+                          </button>
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>

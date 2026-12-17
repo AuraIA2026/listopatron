@@ -40,8 +40,15 @@ function ProductGridCard({ title, kicker, items, bg, accent, sticker, onPick }) 
           <div key={k} className={`sr-grid ${k === p ? 'on' : ''}`} aria-hidden={k !== p}>
             {pg.map((it) => (
               <button key={it.id} className="sr-item" onClick={() => onPick && onPick(it)} title={it.name}>
-                <img src={it.image} alt={it.name} loading="lazy" />
-                <span className="sr-price" style={{ background: accent }}>RD$ {it.price.toLocaleString()}</span>
+                <img
+                  src={it.image}
+                  alt={it.name}
+                  loading="lazy"
+                  style={it.quoteOnly ? { objectFit: 'cover', borderRadius: '8px' } : undefined}
+                />
+                <span className="sr-price" style={{ background: it.quoteOnly ? '#25D366' : accent }}>
+                  {it.quoteOnly ? '💬 Cotizar' : `RD$ ${it.price.toLocaleString()}`}
+                </span>
               </button>
             ))}
           </div>
@@ -65,7 +72,43 @@ export default function ShopCarouselRow({ products = [], onPick }) {
     { id: 'r3', name: 'Overol de mecánico con reflectivos', price: 2290, image: '/tienda/ropa_overol.png', category: 'ropa' },
     { id: 'r4', name: 'Guantes de trabajo antideslizantes', price: 450, image: '/tienda/ropa_guantes.png', category: 'ropa' },
   ];
+  const empaquesOferta = [
+    { id: 'eq1', name: 'Bolsa Kraft Doble Fuelle para Pica Pollo', price: null, quoteOnly: true, offerTag: '30% OFF', image: '/tienda/empaques/bolsa_kraft_pollo.jpg', category: 'empaques' },
+    { id: 'eq2', name: 'Bolsa Kraft con Laterales Estampados', price: null, quoteOnly: true, offerTag: '30% OFF', image: '/tienda/empaques/bolsa_kraft_estampada.jpg', category: 'empaques' },
+    { id: 'eq3', name: 'Bolsa Kraft Reforzada para Comida Caliente', price: null, quoteOnly: true, offerTag: '30% OFF', image: '/tienda/empaques/bolsa_kraft_reforzada.jpg', category: 'empaques' },
+    { id: 'eq4', name: 'Bolsa de Papel Gourmet con Diseño Ilustrado', price: null, quoteOnly: true, offerTag: '30% OFF', image: '/tienda/empaques/bolsa_gourmet_ilustrada.jpg', category: 'empaques' },
+    { id: 'eq5', name: 'Bolsa Kraft Vertical Personalizada', price: null, quoteOnly: true, offerTag: '30% OFF', image: '/tienda/empaques/bolsa_kraft_vertical.jpg', category: 'empaques' },
+    { id: 'eq6', name: 'Bolsa Kraft con Sello de Seguridad', price: null, quoteOnly: true, offerTag: '30% OFF', image: '/tienda/empaques/bolsa_kraft_sello.jpg', category: 'empaques' },
+    { id: 'eq7', name: 'Bolsa Stand-Up para Café y Granos', price: null, quoteOnly: true, offerTag: '25% OFF', image: '/tienda/empaques/bolsa_cafe_standup.jpg', category: 'empaques' },
+    { id: 'eq8', name: 'Mochila Térmica de Delivery Personalizada', price: null, quoteOnly: true, offerTag: '20% OFF', image: '/tienda/empaques/mochila_delivery_termica.jpg', category: 'uniformes_local' },
+  ];
+  const cajasOferta = [
+    { id: 'cj1', name: 'Caja de Hamburguesa Personalizada Full Color', price: null, quoteOnly: true, offerTag: '25% OFF', image: '/tienda/empaques/caja_hamburguesa_full.jpg', category: 'cajas' },
+    { id: 'cj2', name: 'Combo Bolsa Blanca + Caja de Burger', price: null, quoteOnly: true, offerTag: '30% OFF', image: '/tienda/empaques/combo_bolsa_caja_burger.jpg', category: 'cajas' },
+    { id: 'cj3', name: 'Envase Térmico con Faja Personalizada', price: null, quoteOnly: true, offerTag: 'OFERTA', image: '/tienda/empaques/envase_faja_personalizada.jpg', category: 'cajas' },
+    { id: 'cj4', name: 'Caja de Papas Fritas con Porta-Salsa', price: null, quoteOnly: true, offerTag: 'NUEVO', image: '/tienda/empaques/caja_papas_portasalsa.jpg', category: 'cajas' },
+    { id: 'cj5', name: 'Cajas Troqueladas para Papas y Snacks', price: null, quoteOnly: true, offerTag: 'OFERTA', image: '/tienda/empaques/cajas_snacks_troqueladas.jpg', category: 'cajas' },
+    { id: 'cj6', name: 'Kit Completo de Marca para Restaurantes', price: null, quoteOnly: true, offerTag: '30% OFF', image: '/tienda/empaques/kit_marca_completo.jpg', category: 'uniformes_local' },
+    { id: 'cj7', name: 'Camisa Uniforme de Restaurante Personalizada', price: null, quoteOnly: true, offerTag: 'OFERTA', image: '/tienda/empaques/camisa_restaurante.jpg', category: 'uniformes_local' },
+    { id: 'cj8', name: 'Mochila Térmica de Delivery Personalizada', price: null, quoteOnly: true, offerTag: '20% OFF', image: '/tienda/empaques/mochila_delivery_termica.jpg', category: 'uniformes_local' },
+  ];
   const cards = [
+    {
+      title: 'Bolsas y empaques',
+      kicker: 'Personalizados con tu logo',
+      items: empaquesOferta,
+      bg: 'linear-gradient(165deg,#dc2626,#991b1b)',
+      accent: '#25D366',
+      sticker: { topText: 'OFERTA', mainText: '30% OFF', subText: 'LIMITADA', theme: 'gold', rotate: 8 },
+    },
+    {
+      title: 'Cajas y branding',
+      kicker: 'Full color · Cotiza hoy',
+      items: cajasOferta,
+      bg: 'linear-gradient(165deg,#7c3aed,#4c1d95)',
+      accent: '#25D366',
+      sticker: { topText: '¡PROMO!', mainText: 'OFERTA', subText: 'COTIZA', theme: 'gold', rotate: -8 },
+    },
     {
       title: 'Ropa de trabajo',
       kicker: 'Uniformes para tu equipo',
