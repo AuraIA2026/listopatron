@@ -543,6 +543,16 @@ export default function ShopPage({ onNavigate, navigate }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [zoomProduct, setZoomProduct] = useState(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [quoteList, setQuoteList] = useState(() => {
+    try {
+      const saved = localStorage.getItem('listo_quote_list');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+  const [quoteBusiness, setQuoteBusiness] = useState({ name: '', city: 'Santo Domingo' });
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   
@@ -555,10 +565,63 @@ export default function ShopPage({ onNavigate, navigate }) {
     paymentMethod: 'contraentrega'
   });
 
-  // Save cart to localStorage
+  // Save cart & quote list to localStorage
   useEffect(() => {
     localStorage.setItem('listo_cart', JSON.stringify(cart));
   }, [cart]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('listo_quote_list', JSON.stringify(quoteList));
+    } catch {
+      // ignore storage errors
+    }
+  }, [quoteList]);
+
+  const getQtyOptions = (category) =>
+    category === 'uniformes_local'
+      ? ['5 uds.', '10 uds.', '25 uds.', '50+ uds.']
+      : ['500 uds.', '1,000 uds.', '3,000 uds.', '5,000 uds.'];
+
+  const isInQuoteList = (productId) => quoteList.some((q) => q.id === productId);
+
+  const toggleQuoteProduct = (product) => {
+    setQuoteList((prev) => {
+      if (prev.some((q) => q.id === product.id)) {
+        return prev.filter((q) => q.id !== product.id);
+      }
+      const defaultQty = getQtyOptions(product.category)[1];
+      return [
+        ...prev,
+        {
+          id: product.id,
+          name: product.name,
+          image: product.image,
+          offerTag: product.offerTag || 'OFERTA',
+          category: product.category,
+          qtyLabel: defaultQty,
+        },
+      ];
+    });
+  };
+
+  const updateQuoteQty = (id, qtyLabel) => {
+    setQuoteList((prev) => prev.map((q) => (q.id === id ? { ...q, qtyLabel } : q)));
+  };
+
+  const removeQuoteItem = (id) => {
+    setQuoteList((prev) => prev.filter((q) => q.id !== id));
+  };
+
+  const getMultiQuoteWhatsAppUrl = () => {
+    const lines = quoteList
+      .map((q, idx) => `${idx + 1}. *${q.name}* (${q.offerTag}) — Cantidad aprox.: *${q.qtyLabel}*`)
+      .join('\n');
+    const bizLine = quoteBusiness.name.trim() ? `\n*Negocio:* ${quoteBusiness.name.trim()}` : '';
+    const cityLine = quoteBusiness.city ? `\n*Ciudad:* ${quoteBusiness.city}` : '';
+    const msg = `¡Hola Listo Patrón! Quiero cotizar varios productos en oferta de la tienda web:${bizLine}${cityLine}\n\n*Productos seleccionados:*\n${lines}\n\n¿Me pueden enviar los precios con descuento y tiempo de entrega?`;
+    return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  };
 
   // Calculate cart metrics
   const cartItemCount = cart.reduce((total, item) => total + item.quantity, 0);
@@ -1027,6 +1090,32 @@ export default function ShopPage({ onNavigate, navigate }) {
                           <span>💬 Cotizar por WhatsApp</span>
                           <span>→</span>
                         </a>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (isInQuoteList(product.id)) {
+                              setIsQuoteOpen(true);
+                            } else {
+                              toggleQuoteProduct(product);
+                            }
+                          }}
+                          style={{
+                            width: '100%',
+                            padding: '9px 12px',
+                            borderRadius: '12px',
+                            border: isInQuoteList(product.id) ? '1.5px solid #F26000' : '1.5px dashed #CBD5E1',
+                            background: isInQuoteList(product.id) ? '#FFF7ED' : '#FFFFFF',
+                            color: isInQuoteList(product.id) ? '#C2410C' : '#334155',
+                            fontWeight: '800',
+                            fontSize: '12.5px',
+                            cursor: 'pointer',
+                            transition: 'all 0.2s ease',
+                          }}
+                        >
+                          {isInQuoteList(product.id)
+                            ? `✓ En tu cotización (${quoteList.length}) · Ver lista`
+                            : '+ Sumar a cotización múltiple'}
+                        </button>
                       </>
                     ) : (
                       <>
@@ -1395,6 +1484,161 @@ export default function ShopPage({ onNavigate, navigate }) {
             >
               Enviar Detalles a WhatsApp 💬
             </a>
+          </div>
+        </div>
+      )}
+
+      {/* BOTÓN FLOTANTE DE COTIZACIÓN MÚLTIPLE (ESQUINA INFERIOR DERECHA) */}
+      {quoteList.length > 0 && (
+        <button
+          type="button"
+          onClick={() => setIsQuoteOpen(true)}
+          aria-label={`Abrir mi cotización con ${quoteList.length} productos`}
+          style={{
+            position: 'fixed',
+            bottom: '24px',
+            right: '24px',
+            zIndex: 9998,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '10px',
+            background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+            color: '#FFFFFF',
+            border: '3px solid #FFFFFF',
+            borderRadius: '999px',
+            padding: '11px 18px',
+            fontFamily: "'Outfit', 'Nunito', sans-serif",
+            fontWeight: '900',
+            fontSize: '14px',
+            cursor: 'pointer',
+            boxShadow: '0 12px 30px rgba(18, 140, 126, 0.45)',
+          }}
+        >
+          <span style={{ fontSize: '18px' }}>📋</span>
+          <span>Mi Cotización ({quoteList.length})</span>
+          <span style={{ background: '#FFFFFF', color: '#128C7E', borderRadius: '999px', padding: '2px 9px', fontSize: '11.5px', fontWeight: '900' }}>
+            Enviar →
+          </span>
+        </button>
+      )}
+
+      {/* DRAWER COTIZADOR MULTI-PRODUCTO POR WHATSAPP */}
+      {isQuoteOpen && (
+        <div
+          className="cart-drawer-backdrop open"
+          onClick={() => setIsQuoteOpen(false)}
+          style={{ zIndex: 10040 }}
+        >
+          <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="cart-drawer-header" style={{ background: 'linear-gradient(135deg, #FF7A1F 0%, #F26000 100%)', color: '#FFFFFF' }}>
+              <h3 style={{ color: '#FFFFFF', margin: 0 }}>📋 Cotización Múltiple ({quoteList.length})</h3>
+              <button className="close-cart-btn" onClick={() => setIsQuoteOpen(false)} style={{ color: '#FFFFFF' }}>✕</button>
+            </div>
+
+            {quoteList.length === 0 ? (
+              <div className="cart-empty-state">
+                <span className="empty-cart-icon">📋</span>
+                <p>Aún no has sumado productos a tu cotización.</p>
+                <button className="shop-now-btn" onClick={() => setIsQuoteOpen(false)}>Explorar ofertas</button>
+              </div>
+            ) : (
+              <div className="cart-drawer-content">
+                <div className="cart-items-list">
+                  {quoteList.map((item) => (
+                    <div key={item.id} className="cart-item" style={{ alignItems: 'flex-start' }}>
+                      <div className="cart-item-img-wrap">
+                        <img src={item.image} alt={item.name} style={{ objectFit: 'cover' }} />
+                      </div>
+                      <div className="cart-item-info">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '6px' }}>
+                          <h4 style={{ margin: '0 0 4px' }}>{item.name}</h4>
+                          <button
+                            type="button"
+                            onClick={() => removeQuoteItem(item.id)}
+                            className="delete-item-btn"
+                            title="Quitar de cotización"
+                          >
+                            🗑️
+                          </button>
+                        </div>
+                        <span style={{ display: 'inline-block', background: '#FFF7ED', color: '#C2410C', border: '1px solid #FDBA74', borderRadius: '99px', padding: '2px 8px', fontSize: '10.5px', fontWeight: '900', marginBottom: '8px' }}>
+                          🔥 {item.offerTag}
+                        </span>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                          {getQtyOptions(item.category).map((opt) => (
+                            <button
+                              key={opt}
+                              type="button"
+                              onClick={() => updateQuoteQty(item.id, opt)}
+                              style={{
+                                padding: '4px 8px',
+                                borderRadius: '8px',
+                                border: item.qtyLabel === opt ? '1.5px solid #F26000' : '1px solid #CBD5E1',
+                                background: item.qtyLabel === opt ? '#F26000' : '#FFFFFF',
+                                color: item.qtyLabel === opt ? '#FFFFFF' : '#334155',
+                                fontSize: '11px',
+                                fontWeight: '800',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              {opt}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="cart-summary-box" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <input
+                    type="text"
+                    value={quoteBusiness.name}
+                    onChange={(e) => setQuoteBusiness({ ...quoteBusiness, name: e.target.value })}
+                    placeholder="Nombre de tu negocio (opcional)"
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1.5px solid #CBD5E1', fontSize: '13.5px', boxSizing: 'border-box' }}
+                  />
+                  <select
+                    value={quoteBusiness.city}
+                    onChange={(e) => setQuoteBusiness({ ...quoteBusiness, city: e.target.value })}
+                    aria-label="Ciudad para cotización"
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1.5px solid #CBD5E1', fontSize: '13.5px', background: '#FFFFFF', boxSizing: 'border-box' }}
+                  >
+                    <option value="Santo Domingo">📍 Santo Domingo</option>
+                    <option value="Santiago">📍 Santiago</option>
+                    <option value="Punta Cana / Bávaro">📍 Punta Cana / Bávaro</option>
+                    <option value="La Romana">📍 La Romana</option>
+                    <option value="San Cristóbal">📍 San Cristóbal</option>
+                    <option value="La Vega / Cibao">📍 La Vega / Cibao</option>
+                    <option value="Otra provincia RD">📍 Otra provincia RD</option>
+                  </select>
+
+                  <a
+                    href={getMultiQuoteWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '8px',
+                      width: '100%',
+                      padding: '13px 16px',
+                      borderRadius: '14px',
+                      background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+                      color: '#FFFFFF',
+                      fontWeight: '900',
+                      fontSize: '14.5px',
+                      textDecoration: 'none',
+                      boxShadow: '0 8px 20px rgba(37, 211, 102, 0.4)',
+                      boxSizing: 'border-box',
+                    }}
+                  >
+                    💬 Enviar Cotización por WhatsApp →
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

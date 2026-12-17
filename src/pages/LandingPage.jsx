@@ -17,6 +17,7 @@ import pro25 from '../assets/landing/extracted_25.jpeg';
 import logoMarcador from '../assets/logo_marcador.png';
 import ShopCarouselRow from '../components/ShopCarouselRow';
 import ServiceCategoryGrid from '../components/ServiceCategoryGrid';
+import TestimonialsSection from '../components/TestimonialsSection';
 import {
   StarburstSticker,
   FlashTagSticker,
@@ -3346,6 +3347,9 @@ export default function LandingPage({ navigate, lang }) {
 
   </div>
 </section>
+
+{/*  TESTIMONIOS Y RESEÑAS VERIFICADAS  */}
+<TestimonialsSection />
 
 {/*  APP DOWNLOAD BANNER  */}
 <div className="app-banner">
