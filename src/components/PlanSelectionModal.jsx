@@ -558,10 +558,15 @@ export default function PlanSelectionModal({
     const volumeRank = { low: 0, mid: 1, high: 2, unlimited: 3 }[recJobs] ?? 1;
     const effectiveIdx = Math.min(volumeRank, ratingRank);
     const plan = plans[effectiveIdx] || plans[0];
-    const estimatedContracts = effectiveIdx === 3 ? 16 : plan.numContracts;
-    const estimatedMonthlyIncome = estimatedContracts * 2500;
+    const incomePotentialByPlan = {
+      standard: 'más de RD$25,000 al mes',
+      gold: 'más de RD$100,000 al mes',
+      platinum: 'más de RD$190,000 al mes',
+      vip: 'ingresos ilimitados al mes (sin límite)'
+    };
+    const incomeLabel = incomePotentialByPlan[plan.id] || 'más de RD$25,000 al mes';
     const cappedByRating = volumeRank > ratingRank;
-    return { plan, estimatedContracts, estimatedMonthlyIncome, cappedByRating };
+    return { plan, incomeLabel, cappedByRating };
   };
 
   const handleSelectPlanCard = (p) => {
@@ -993,7 +998,15 @@ export default function PlanSelectionModal({
                           ✨ Tu plan ideal hoy: {rec.plan.emoji} {rec.plan.name} ({rec.plan.price}/mes)
                         </div>
                         <div style={{ fontSize: '12.5px', color: '#1E293B', fontWeight: '600', marginTop: '3px', lineHeight: 1.4 }}>
-                          Con {rec.plan.contracts} puedes generar aprox. <strong>RD${rec.estimatedMonthlyIncome.toLocaleString()}+/mes</strong> — con <strong>1 solo trabajo</strong> cubres tu plan completo.
+                          {rec.plan.id === 'vip' ? (
+                            <>
+                              Con contratos ilimitados puedes generar <strong>{rec.incomeLabel}</strong> — con <strong>1 solo trabajo</strong> cubres tu plan completo.
+                            </>
+                          ) : (
+                            <>
+                              Con {rec.plan.contracts} puedes generar <strong>{rec.incomeLabel}</strong> — con <strong>1 solo trabajo</strong> cubres tu plan completo.
+                            </>
+                          )}
                           {rec.cappedByRating && (
                             <span style={{ display: 'block', color: '#64748B', fontSize: '11.5px', marginTop: '2px' }}>
                               💡 Al subir tu calificación con buenas reseñas, desbloqueas automáticamente los niveles superiores.
