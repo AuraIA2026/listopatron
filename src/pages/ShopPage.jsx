@@ -14,13 +14,31 @@ const getQuoteWhatsAppUrl = (product) => {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 };
 
-const getShareWhatsAppUrl = (product) => {
+const getShareText = (product) => {
   const productUrl = `https://listopatron.com.do/?page=shop&item=${product.id}`;
   const offerNote = product.quoteOnly
     ? `🔥 ${product.offerTag || 'OFERTA'} (${product.offerLabel || 'Oferta Especial'})`
     : `RD$ ${product.price.toLocaleString()}`;
-  const msg = `Mira este producto en la Tienda de Listo Patrón 👇\n*${product.name}*\n${offerNote}\n${productUrl}`;
-  return `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  return {
+    url: productUrl,
+    text: `Mira este producto en la Tienda de Listo Patrón 👇\n*${product.name}*\n${offerNote}\n${productUrl}`,
+    plainText: `Mira este producto en la Tienda de Listo Patrón: ${product.name} (${offerNote}) ${productUrl}`,
+  };
+};
+
+const getShareWhatsAppUrl = (product) => {
+  const { text } = getShareText(product);
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+};
+
+const getShareFacebookUrl = (product) => {
+  const { url, plainText } = getShareText(product);
+  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(plainText)}`;
+};
+
+const getShareHellouUrl = (product) => {
+  const { url, plainText } = getShareText(product);
+  return `https://hellou-three.vercel.app/?text=${encodeURIComponent(plainText)}&url=${encodeURIComponent(url)}&title=${encodeURIComponent(product.name)}`;
 };
 
 const products = [
@@ -554,6 +572,8 @@ export default function ShopPage({ onNavigate, navigate }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [zoomProduct, setZoomProduct] = useState(null);
+  const [shareProduct, setShareProduct] = useState(null);
+  const [shareNotice, setShareNotice] = useState('');
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [quoteList, setQuoteList] = useState(() => {
     try {
@@ -712,13 +732,33 @@ export default function ShopPage({ onNavigate, navigate }) {
   }, []);
 
   useEffect(() => {
-    if (!zoomProduct) return;
+    if (!zoomProduct && !shareProduct) return;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setZoomProduct(null);
+      if (e.key === 'Escape') {
+        if (shareProduct) setShareProduct(null);
+        else setZoomProduct(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [zoomProduct]);
+  }, [zoomProduct, shareProduct]);
+
+  const openShareModal = (product) => {
+    setShareNotice('');
+    setShareProduct(product);
+  };
+
+  const copyToClipboard = async (text) => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // fallback ignored
+    }
+    return false;
+  };
 
   const normalizeText = (str = '') =>
     str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -1198,12 +1238,10 @@ export default function ShopPage({ onNavigate, navigate }) {
                               ? `✓ En lista (${quoteList.length})`
                               : '+ Sumar a cotización'}
                           </button>
-                          <a
-                            href={getShareWhatsAppUrl(product)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => trackEvent('compartir_producto', { product_id: product.id, product_name: product.name })}
-                            title={`Compartir ${product.name} por WhatsApp`}
+                          <button
+                            type="button"
+                            onClick={() => openShareModal(product)}
+                            title={`Compartir ${product.name} en WhatsApp, Facebook o Hellou`}
                             style={{
                               display: 'inline-flex',
                               alignItems: 'center',
@@ -1216,13 +1254,13 @@ export default function ShopPage({ onNavigate, navigate }) {
                               color: '#0F172A',
                               fontWeight: '800',
                               fontSize: '12px',
-                              textDecoration: 'none',
+                              cursor: 'pointer',
                               whiteSpace: 'nowrap',
                               transition: 'all 0.2s ease',
                             }}
                           >
                             📤 Compartir
-                          </a>
+                          </button>
                         </div>
                       </>
                     ) : (
@@ -1378,11 +1416,9 @@ export default function ShopPage({ onNavigate, navigate }) {
                   >
                     💬 Cotizar por WhatsApp →
                   </a>
-                  <a
-                    href={getShareWhatsAppUrl(zoomProduct)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('compartir_producto', { source: 'zoom_modal', product_id: zoomProduct.id, product_name: zoomProduct.name })}
+                  <button
+                    type="button"
+                    onClick={() => openShareModal(zoomProduct)}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -1395,15 +1431,15 @@ export default function ShopPage({ onNavigate, navigate }) {
                       color: '#0F172A',
                       fontWeight: '900',
                       fontSize: '14px',
-                      textDecoration: 'none',
+                      cursor: 'pointer',
                       whiteSpace: 'nowrap',
                     }}
                   >
                     📤 Compartir
-                  </a>
+                  </button>
                 </div>
               ) : (
-                <div style={{ display: 'flex', gap: '10px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
                   <button
                     type="button"
                     className="add-to-cart-btn"
@@ -1420,9 +1456,221 @@ export default function ShopPage({ onNavigate, navigate }) {
                   >
                     Comprar Ahora 🚀
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => openShareModal(zoomProduct)}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '6px',
+                      padding: '12px 16px',
+                      borderRadius: '12px',
+                      border: '1.5px solid #CBD5E1',
+                      background: '#F8FAFC',
+                      color: '#0F172A',
+                      fontWeight: '900',
+                      fontSize: '13.5px',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    📤 Compartir
+                  </button>
                 </div>
               )}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL COMPARTIR PRODUCTO (WHATSAPP, FACEBOOK, HELLOU Y ENLACE) */}
+      {shareProduct && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Compartir ${shareProduct.name}`}
+          onClick={() => setShareProduct(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 10060,
+            background: 'rgba(13, 14, 21, 0.82)',
+            backdropFilter: 'blur(10px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '18px',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: '#FFFFFF',
+              borderRadius: '24px',
+              maxWidth: '430px',
+              width: '100%',
+              padding: '22px',
+              boxShadow: '0 26px 64px rgba(0, 0, 0, 0.48)',
+              position: 'relative',
+              fontFamily: "'Outfit', 'Nunito', sans-serif",
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '900', color: '#0F172A' }}>
+                📤 Compartir producto
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShareProduct(null)}
+                aria-label="Cerrar compartir"
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  border: 'none',
+                  background: '#F1F5F9',
+                  color: '#475569',
+                  fontSize: '15px',
+                  fontWeight: '900',
+                  cursor: 'pointer',
+                }}
+              >
+                ✕
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', background: '#FFF7ED', border: '1.5px solid #FED7AA', borderRadius: '16px', padding: '10px 12px', marginBottom: '16px' }}>
+              <img
+                src={shareProduct.image}
+                alt={shareProduct.name}
+                style={{ width: '56px', height: '56px', borderRadius: '12px', objectFit: 'cover', flexShrink: 0, background: '#FFFFFF' }}
+              />
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: '13.5px', fontWeight: '900', color: '#0F172A', lineHeight: 1.25 }}>{shareProduct.name}</div>
+                <div style={{ fontSize: '11.5px', fontWeight: '800', color: '#C2410C', marginTop: '3px' }}>
+                  {shareProduct.quoteOnly ? `🔥 ${shareProduct.offerTag || 'OFERTA'} · Cotizar` : `RD$ ${shareProduct.price.toLocaleString()}`}
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {/* 1. WhatsApp */}
+              <a
+                href={getShareWhatsAppUrl(shareProduct)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('compartir_producto', { channel: 'whatsapp', product_id: shareProduct.id, product_name: shareProduct.name })}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '9px',
+                  padding: '13px 16px',
+                  borderRadius: '14px',
+                  background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+                  color: '#FFFFFF',
+                  fontWeight: '900',
+                  fontSize: '14.5px',
+                  textDecoration: 'none',
+                  boxShadow: '0 6px 16px rgba(37, 211, 102, 0.32)',
+                }}
+              >
+                <span>💬</span>
+                <span>Compartir por WhatsApp</span>
+              </a>
+
+              {/* 2. Facebook */}
+              <a
+                href={getShareFacebookUrl(shareProduct)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('compartir_producto', { channel: 'facebook', product_id: shareProduct.id, product_name: shareProduct.name })}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '9px',
+                  padding: '13px 16px',
+                  borderRadius: '14px',
+                  background: 'linear-gradient(135deg, #1877F2 0%, #0D5BD6 100%)',
+                  color: '#FFFFFF',
+                  fontWeight: '900',
+                  fontSize: '14.5px',
+                  textDecoration: 'none',
+                  boxShadow: '0 6px 16px rgba(24, 119, 242, 0.32)',
+                }}
+              >
+                <svg viewBox="0 0 24 24" fill="white" width="18" height="18" aria-hidden="true">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+                <span>Compartir en Facebook</span>
+              </a>
+
+              {/* 3. Hellou (Tu app nueva) */}
+              <a
+                href={getShareHellouUrl(shareProduct)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={async () => {
+                  const { plainText } = getShareText(shareProduct);
+                  await copyToClipboard(plainText);
+                  setShareNotice('✨ Texto y enlace copiados — ¡listos para publicar en Hellou!');
+                  trackEvent('compartir_producto', { channel: 'hellou', product_id: shareProduct.id, product_name: shareProduct.name });
+                }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '9px',
+                  padding: '13px 16px',
+                  borderRadius: '14px',
+                  background: 'linear-gradient(135deg, #FF2A5F 0%, #FF6B00 55%, #FFB800 100%)',
+                  color: '#FFFFFF',
+                  fontWeight: '900',
+                  fontSize: '14.5px',
+                  textDecoration: 'none',
+                  boxShadow: '0 6px 18px rgba(255, 75, 43, 0.36)',
+                }}
+              >
+                <span>✨</span>
+                <span>Compartir en Hellou</span>
+              </a>
+
+              {/* 4. Copiar enlace directo */}
+              <button
+                type="button"
+                onClick={async () => {
+                  const { url } = getShareText(shareProduct);
+                  const ok = await copyToClipboard(url);
+                  setShareNotice(ok ? '✅ ¡Enlace directo copiado al portapapeles!' : `Enlace: ${url}`);
+                  trackEvent('compartir_producto', { channel: 'copy_link', product_id: shareProduct.id, product_name: shareProduct.name });
+                }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '11px 16px',
+                  borderRadius: '14px',
+                  border: '1.5px solid #CBD5E1',
+                  background: '#F8FAFC',
+                  color: '#1E293B',
+                  fontWeight: '800',
+                  fontSize: '13.5px',
+                  cursor: 'pointer',
+                }}
+              >
+                <span>🔗</span>
+                <span>Copiar enlace del producto</span>
+              </button>
+            </div>
+
+            {shareNotice && (
+              <div style={{ marginTop: '12px', textAlign: 'center', fontSize: '12.5px', fontWeight: '800', color: '#047857', background: '#ECFDF5', border: '1px solid #A7F3D0', borderRadius: '10px', padding: '8px 10px' }}>
+                {shareNotice}
+              </div>
+            )}
           </div>
         </div>
       )}
