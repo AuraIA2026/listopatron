@@ -573,7 +573,37 @@ export default function ShopPage({ onNavigate, navigate }) {
   });
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+  const isBagProduct = (product) => {
+    if (!product) return false;
+    const text = `${product.name || ''} ${product.description || ''}`.toLowerCase();
+    return product.category === 'empaques' || text.includes('bolsa') || text.includes('funda');
+  };
+
+  const openBagCustomizerForProduct = (product) => {
+    const text = `${product?.name || ''} ${product?.description || ''}`.toLowerCase();
+    const isFoldStyle = text.includes('doblez') || text.includes('sello') || text.includes('stand-up') || text.includes('plegada');
+    const bagColorId = text.includes('blanca') || text.includes('blanco')
+      ? 'white'
+      : text.includes('negra') || text.includes('negro')
+        ? 'black'
+        : text.includes('roja') || text.includes('rojo')
+          ? 'red'
+          : 'kraft';
+    trackEvent('personalizar_desde_bolsa', { product_id: product?.id, product_name: product?.name });
+    setCustomizerPreset({
+      bagColorId,
+      bagStyle: isFoldStyle ? 'fold' : 'handles',
+      sourceLabel: product?.name || 'Bolsa',
+      ts: Date.now(),
+    });
+    setZoomProduct(null);
+    setTimeout(() => {
+      document.getElementById('personalizar-bolsa')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  };
+
   const [zoomProduct, setZoomProduct] = useState(null);
+  const [customizerPreset, setCustomizerPreset] = useState(null);
   const [shareProduct, setShareProduct] = useState(null);
   const [shareNotice, setShareNotice] = useState('');
   const [showCatalogModal, setShowCatalogModal] = useState(false);
@@ -1274,6 +1304,41 @@ export default function ShopPage({ onNavigate, navigate }) {
                             {product.offerTag || 'OFERTA'}
                           </span>
                         </div>
+                        {isBagProduct(product) && (
+                          <button
+                            type="button"
+                            onClick={() => openBagCustomizerForProduct(product)}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              gap: '8px',
+                              width: '100%',
+                              padding: '11px 14px',
+                              borderRadius: '14px',
+                              background: 'linear-gradient(135deg, #111318 0%, #1E2430 100%)',
+                              border: '2px solid #F26000',
+                              color: '#FFFFFF',
+                              fontWeight: '900',
+                              fontSize: '13.5px',
+                              cursor: 'pointer',
+                              boxShadow: '0 6px 16px rgba(242, 96, 0, 0.28)',
+                              transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                              boxSizing: 'border-box'
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.transform = 'translateY(-2px)';
+                              e.currentTarget.style.boxShadow = '0 10px 22px rgba(242, 96, 0, 0.42)';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.transform = 'none';
+                              e.currentTarget.style.boxShadow = '0 6px 16px rgba(242, 96, 0, 0.28)';
+                            }}
+                          >
+                            <span>🎨 Personalizar Bolsa</span>
+                            <span>→</span>
+                          </button>
+                        )}
                         <a
                           href={getQuoteWhatsAppUrl(product)}
                           target="_blank"
@@ -1398,7 +1463,7 @@ export default function ShopPage({ onNavigate, navigate }) {
             </div>
           )}
           {/* ESTUDIO INTERACTIVO: PERSONALIZA TU BOLSA (FRENTE · LADO · ATRÁS) */}
-          <BagCustomizerStudio />
+          <BagCustomizerStudio preset={customizerPreset} />
 
           {/* COTIZADOR RÁPIDO EN 3 PASOS + FAQ DE EMPAQUES Y ENVÍOS */}
           <PackagingQuoteWizard />
@@ -1491,52 +1556,79 @@ export default function ShopPage({ onNavigate, navigate }) {
               <p style={{ margin: '0 0 18px', fontSize: '14px', color: '#475569', lineHeight: '1.55' }}>{zoomProduct.description}</p>
 
               {zoomProduct.quoteOnly ? (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                  <a
-                    href={getQuoteWhatsAppUrl(zoomProduct)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('cotizar_whatsapp', { source: 'zoom_modal', product_id: zoomProduct.id, product_name: zoomProduct.name })}
-                    style={{
-                      flex: '1 1 220px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      padding: '14px 18px',
-                      borderRadius: '14px',
-                      background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
-                      color: '#FFFFFF',
-                      fontWeight: '900',
-                      fontSize: '15px',
-                      textDecoration: 'none',
-                      boxShadow: '0 8px 22px rgba(37, 211, 102, 0.38)',
-                      boxSizing: 'border-box',
-                    }}
-                  >
-                    💬 Cotizar por WhatsApp →
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => openShareModal(zoomProduct)}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '6px',
-                      padding: '14px 18px',
-                      borderRadius: '14px',
-                      border: '1.5px solid #CBD5E1',
-                      background: '#F8FAFC',
-                      color: '#0F172A',
-                      fontWeight: '900',
-                      fontSize: '14px',
-                      cursor: 'pointer',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    📤 Compartir
-                  </button>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  {isBagProduct(zoomProduct) && (
+                    <button
+                      type="button"
+                      onClick={() => openBagCustomizerForProduct(zoomProduct)}
+                      style={{
+                        width: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px',
+                        padding: '13px 18px',
+                        borderRadius: '14px',
+                        background: 'linear-gradient(135deg, #111318 0%, #1E2430 100%)',
+                        border: '2px solid #F26000',
+                        color: '#FFFFFF',
+                        fontWeight: '900',
+                        fontSize: '15px',
+                        cursor: 'pointer',
+                        boxShadow: '0 8px 20px rgba(242, 96, 0, 0.32)',
+                        boxSizing: 'border-box',
+                      }}
+                    >
+                      🎨 Personalizar esta Bolsa (3 Caras) →
+                    </button>
+                  )}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                    <a
+                      href={getQuoteWhatsAppUrl(zoomProduct)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent('cotizar_whatsapp', { source: 'zoom_modal', product_id: zoomProduct.id, product_name: zoomProduct.name })}
+                      style={{
+                        flex: '1 1 220px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px',
+                        padding: '14px 18px',
+                        borderRadius: '14px',
+                        background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+                        color: '#FFFFFF',
+                        fontWeight: '900',
+                        fontSize: '15px',
+                        textDecoration: 'none',
+                        boxShadow: '0 8px 22px rgba(37, 211, 102, 0.38)',
+                        boxSizing: 'border-box',
+                      }}
+                    >
+                      💬 Cotizar por WhatsApp →
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => openShareModal(zoomProduct)}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '6px',
+                        padding: '14px 18px',
+                        borderRadius: '14px',
+                        border: '1.5px solid #CBD5E1',
+                        background: '#F8FAFC',
+                        color: '#0F172A',
+                        fontWeight: '900',
+                        fontSize: '14px',
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      📤 Compartir
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>

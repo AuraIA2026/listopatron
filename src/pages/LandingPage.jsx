@@ -1642,28 +1642,64 @@ export default function LandingPage({ navigate, lang }) {
         title="¡30% OFF en bolsas personalizadas · Oferta limitada!"
       />
       {/* Botón flotante para cotizar directamente */}
-      <div 
+      <div
         style={{
           position: "absolute",
           bottom: "14px",
           right: "14px",
-          background: "#F26000",
-          color: "#ffffff",
-          fontWeight: "800",
-          fontSize: "clamp(11px, 1.8vw, 14px)",
-          padding: "8px 18px",
-          borderRadius: "50px",
-          boxShadow: "0 4px 14px rgba(0,0,0,0.45)",
           display: "flex",
-          alignItems: "center",
+          flexDirection: "column",
+          alignItems: "flex-end",
           gap: "8px",
-          border: "2px solid #ffffff",
-          letterSpacing: "0.4px",
           zIndex: 2
         }}
       >
-        <span>💬 Cotizar por WhatsApp</span>
-        <span>→</span>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            trackEvent('personalizar_desde_banner_portada', { source: 'landing_bolsas_banner' });
+            window.location.href = '/?page=shop&customizer=1';
+          }}
+          style={{
+            background: "linear-gradient(135deg, #111318 0%, #1E2430 100%)",
+            color: "#ffffff",
+            fontWeight: "900",
+            fontSize: "clamp(11px, 1.8vw, 13.5px)",
+            padding: "8px 18px",
+            borderRadius: "50px",
+            boxShadow: "0 4px 16px rgba(0,0,0,0.48)",
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            border: "2px solid #F26000",
+            letterSpacing: "0.4px",
+            cursor: "pointer"
+          }}
+        >
+          <span>🎨 Personalizar Bolsa</span>
+          <span>→</span>
+        </button>
+
+        <div
+          style={{
+            background: "#F26000",
+            color: "#ffffff",
+            fontWeight: "800",
+            fontSize: "clamp(11px, 1.8vw, 14px)",
+            padding: "8px 18px",
+            borderRadius: "50px",
+            boxShadow: "0 4px 14px rgba(0,0,0,0.45)",
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            border: "2px solid #ffffff",
+            letterSpacing: "0.4px"
+          }}
+        >
+          <span>💬 Cotizar por WhatsApp</span>
+          <span>→</span>
+        </div>
       </div>
     </div>
 </div>

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { trackEvent } from '../utils/analytics';
 import './BagCustomizerStudio.css';
 
@@ -32,7 +32,7 @@ const FONT_STYLES = [
 const BAG_SIZES = ['Pequeña (Postres / Café)', 'Mediana (Restaurante / Delivery)', 'Grande (Combos / Boutique)'];
 const QUANTITIES = ['100 bolsas', '250 bolsas', '500 bolsas', '1,000+ bolsas'];
 
-export default function BagCustomizerStudio() {
+export default function BagCustomizerStudio({ preset }) {
   const fileInputRef = useRef(null);
 
   const [viewMode, setViewMode] = useState('all'); // 'all' | 'front' | 'side' | 'back'
@@ -59,6 +59,21 @@ export default function BagCustomizerStudio() {
 
   const [statusNotice, setStatusNotice] = useState('');
   const [exporting, setExporting] = useState(false);
+
+  useEffect(() => {
+    if (!preset) return;
+    if (preset.bagColorId) {
+      const targetColor = BAG_COLORS.find((c) => c.id === preset.bagColorId);
+      if (targetColor) {
+        setBagColorId(targetColor.id);
+        setInkColor(targetColor.defaultInk);
+      }
+    }
+    if (preset.bagStyle) {
+      setBagStyle(preset.bagStyle);
+    }
+    setViewMode('all');
+  }, [preset]);
 
   const activeBag = BAG_COLORS.find((c) => c.id === bagColorId) || BAG_COLORS[0];
   const activeFont = FONT_STYLES.find((f) => f.id === fontStyleId) || FONT_STYLES[0];

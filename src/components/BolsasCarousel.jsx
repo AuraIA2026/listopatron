@@ -65,7 +65,23 @@ export default function BolsasCarousel() {
       <div className="bcv-dots">
         {SLIDES.map((s, k) => <button key={k} className={k === i ? 'on' : ''} onClick={() => go(k)} aria-label={`Ir a la imagen ${k + 1}`} />)}
       </div>
-      <a id="bc-pedir" className="bcv-btn" href={PEDIR} target="_blank" rel="noreferrer">Haz tu pedido →</a>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
+        <button
+          type="button"
+          className="bcv-btn bcv-btn-customize"
+          onClick={() => {
+            const el = document.getElementById('personalizar-bolsa');
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              window.location.href = '/?page=shop&customizer=1';
+            }
+          }}
+        >
+          🎨 Personalizar Bolsa →
+        </button>
+        <a id="bc-pedir" className="bcv-btn" href={PEDIR} target="_blank" rel="noreferrer">💬 Haz tu pedido →</a>
+      </div>
     </section>
   );
 }
@@ -97,7 +113,8 @@ const CSS = `
 .bcv-dots { display: flex; justify-content: center; gap: 6px; }
 .bcv-dots button { width: 8px; height: 8px; border-radius: 99px; border: 0; background: rgba(255,255,255,.55); cursor: pointer; transition: all .3s; padding: 0; }
 .bcv-dots button.on { width: 26px; background: #fff; }
-.bcv-btn { display: block; text-align: center; background: #fff; color: #FF6000 !important; font-weight: 900; padding: 12px; border-radius: 99px; text-decoration: none; font-size: 15px; transition: transform .15s, box-shadow .2s; }
+.bcv-btn { display: block; width: 100%; box-sizing: border-box; text-align: center; background: #fff; color: #FF6000 !important; font-weight: 900; padding: 10px 12px; border-radius: 99px; border: none; cursor: pointer; text-decoration: none; font-size: 14px; transition: transform .15s, box-shadow .2s; }
+.bcv-btn-customize { background: #111318; color: #ffffff !important; border: 1.5px solid rgba(255,255,255,0.75); }
 .bcv-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.25); }
 @keyframes bcvPulse { 50% { transform: scale(1.05); } }
 `;
