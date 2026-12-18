@@ -554,10 +554,8 @@ export default function PlanSelectionModal({
   };
 
   const getRecommendedPlanInfo = () => {
-    const ratingRank = { r0: 0, r40: 1, r45: 2, r48: 3 }[recRating] ?? 0;
     const volumeRank = { low: 0, mid: 1, high: 2, unlimited: 3 }[recJobs] ?? 1;
-    const effectiveIdx = Math.min(volumeRank, ratingRank);
-    const plan = plans[effectiveIdx] || plans[0];
+    const plan = plans[volumeRank] || plans[0];
     const incomePotentialByPlan = {
       standard: 'más de RD$25,000 al mes',
       gold: 'más de RD$100,000 al mes',
@@ -565,8 +563,19 @@ export default function PlanSelectionModal({
       vip: 'ingresos ilimitados al mes (sin límite)'
     };
     const incomeLabel = incomePotentialByPlan[plan.id] || 'más de RD$25,000 al mes';
-    const cappedByRating = volumeRank > ratingRank;
-    return { plan, incomeLabel, cappedByRating };
+    return { plan, incomeLabel };
+  };
+
+  const handleSelectRecJobs = (jobId) => {
+    setRecJobs(jobId);
+    const matchingRating = { low: 'r0', mid: 'r40', high: 'r45', unlimited: 'r48' }[jobId] || 'r40';
+    setRecRating(matchingRating);
+  };
+
+  const handleSelectRecRating = (ratingId) => {
+    setRecRating(ratingId);
+    const matchingJobs = { r0: 'low', r40: 'mid', r45: 'high', r48: 'unlimited' }[ratingId] || 'mid';
+    setRecJobs(matchingJobs);
   };
 
   const handleSelectPlanCard = (p) => {
@@ -934,7 +943,7 @@ export default function PlanSelectionModal({
                             <button
                               key={opt.id}
                               type="button"
-                              onClick={() => setRecJobs(opt.id)}
+                              onClick={() => handleSelectRecJobs(opt.id)}
                               style={{
                                 padding: '6px 11px',
                                 borderRadius: '999px',
@@ -961,7 +970,7 @@ export default function PlanSelectionModal({
                             <button
                               key={opt.id}
                               type="button"
-                              onClick={() => setRecRating(opt.id)}
+                              onClick={() => handleSelectRecRating(opt.id)}
                               style={{
                                 padding: '6px 11px',
                                 borderRadius: '999px',
@@ -1006,11 +1015,6 @@ export default function PlanSelectionModal({
                             <>
                               Con {rec.plan.contracts} puedes generar <strong>{rec.incomeLabel}</strong> — con <strong>1 solo trabajo</strong> cubres tu plan completo.
                             </>
-                          )}
-                          {rec.cappedByRating && (
-                            <span style={{ display: 'block', color: '#64748B', fontSize: '11.5px', marginTop: '2px' }}>
-                              💡 Al subir tu calificación con buenas reseñas, desbloqueas automáticamente los niveles superiores.
-                            </span>
                           )}
                         </div>
                       </div>
