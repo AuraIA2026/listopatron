@@ -20,7 +20,7 @@ import ServiceCategoryGrid from '../components/ServiceCategoryGrid';
 import TestimonialsSection from '../components/TestimonialsSection';
 import SocialProofToast from '../components/SocialProofToast';
 import WhatsAppQuickMenu from '../components/WhatsAppQuickMenu';
-import { HeroPartnerFlyer, HeroBolsasFlyer } from '../components/HeroSideFlyers';
+import { HeroLeftSkyscraper, HeroRightSkyscraper, HeroMobileFlyersGrid } from '../components/HeroSideFlyers';
 import { trackEvent } from '../utils/analytics';
 import {
   StarburstSticker,
@@ -1213,14 +1213,16 @@ export default function LandingPage({ navigate, lang }) {
 </nav>
 
 
-{/*  PORTADA PRINCIPAL / VIDEO OFICIAL PROFESIONALES  */}
-<div id="intro-portada-container" style={{"width": "100%", "background": "#F26000", "paddingTop": "70px", "display": "flex", "flexDirection": "column", "alignItems": "center", "position": "relative"}}>
+{/*  PORTADA PRINCIPAL CON RASCACIELOS LATERALES CUADRADOS (DESDE CINTILLO HASTA BANNER TIENDA)  */}
+<div style={{ width: '100%', background: '#F26000', paddingTop: '70px' }}>
+  <div className="lp-hero-flank-layout">
+    <HeroLeftSkyscraper
+      onOpenPartner={() => setShowDeliveryModal(true)}
+      onOpenPlans={() => setShowPlanModal(true)}
+    />
 
-    {/* BLOQUE PRINCIPAL: FLYER COMERCIOS PARTNER | CINTILLO + VIDEO | FLYER BOLSAS DE PAPEL */}
-    <div className="lp-hero-flank-layout">
-      <HeroPartnerFlyer onOpenPartner={() => setShowDeliveryModal(true)} />
-
-      <div className="lp-hero-center-col">
+    <div className="lp-hero-center-col">
+      <div id="intro-portada-container" style={{"width": "100%", "background": "#F26000", "paddingTop": "0px", "display": "flex", "flexDirection": "column", "alignItems": "center", "position": "relative"}}>
         {/* CINTILLO SUPERIOR (Automático: Navideño en temporada / Ofertas todo el año) */}
         <div className="navidad-hero-banner">
           <div className="navidad-banner-content">
@@ -1370,14 +1372,6 @@ export default function LandingPage({ navigate, lang }) {
            />
          </a>
       </div>
-        </div>
-      </div>
-
-      <HeroBolsasFlyer
-        onCustomize={() => {
-          window.location.href = '/?page=shop&customizer=1';
-        }}
-      />
     </div>
 
     {/* TIRA ALINEADA Y ANIMADA DE STICKERS DE OFERTAS */}
@@ -1422,14 +1416,12 @@ export default function LandingPage({ navigate, lang }) {
     </div>
 
     {/* FLYERS VERTICALES EN MÓVIL Y TABLET */}
-    <div className="lp-hero-flyers-mobile-row">
-      <HeroPartnerFlyer onOpenPartner={() => setShowDeliveryModal(true)} />
-      <HeroBolsasFlyer
-        onCustomize={() => {
-          window.location.href = '/?page=shop&customizer=1';
-        }}
-      />
-    </div>
+    <HeroMobileFlyersGrid
+      onOpenPartner={() => setShowDeliveryModal(true)}
+      onCustomize={() => {
+        window.location.href = '/?page=shop&customizer=1';
+      }}
+    />
 
     {/*  CARRUSEL OFICIAL DE PLANES PROFESIONALES (BÁSICO, GOLD, PLATINUM, VIP)  */}
     <div id="planes-carrusel-section" style={{ width: '100%', background: '#F26000', padding: '14px 15px 12px', display: 'flex', justifyContent: 'center' }}>
@@ -1802,7 +1794,7 @@ export default function LandingPage({ navigate, lang }) {
   />
 </div>
 
-<div style={{ width: '100%', background: '#F26000', padding: '24px 15px 18px', display: 'flex', justifyContent: 'center' }}>
+<div className="store-ribbon-outer">
   <div style={{ width: '100%', maxWidth: '1000px', position: 'relative' }}>
     <FlashTagSticker
       icon="💥"
@@ -1834,6 +1826,16 @@ export default function LandingPage({ navigate, lang }) {
         🛒 Visitar Tienda ›
       </button>
     </div>
+  </div>
+</div>
+    </div>
+
+    <HeroRightSkyscraper
+      onCustomize={() => {
+        window.location.href = '/?page=shop&customizer=1';
+      }}
+      onOpenShop={() => (navigate ? navigate('shop') : (window.location.href = '/?page=shop'))}
+    />
   </div>
 </div>
 
