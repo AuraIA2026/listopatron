@@ -79,6 +79,8 @@ export default function SociosPage({ onNavigate }) {
   const [docs, setDocs] = useState(true);
   const [tryOpen, setTry] = useState(false);
   const [venta, setVenta] = useState(150000);
+  const [compRate, setCompRate] = useState(25); // 25% o 30% de apps tradicionales
+  const [shareNote, setShareNote] = useState('');
   const [scr, setScr] = useState('ordenes');
   const [showBar, setShowBar] = useState(false);
 
@@ -403,14 +405,115 @@ export default function SociosPage({ onNavigate }) {
           </div>
         </section>
 
-        {/* CALCULADORA */}
+        {/* CALCULADORA DE AHORRO VS APPS TRADICIONALES (25% - 30%) + COMPARTIR */}
         <section id="ahorro" className="sx-sec alt">
           <div className="sx-wrap sx-calc">
             <div>
-              <h2>¿Cuánto te quedas en 90 días?</h2>
-              <p className="sx-calc-p">Mueve la barra con lo que vendes a domicilio cada mes y mira lo que no pagas durante la promoción.</p>
+              <h2>¿Cuánto te ahorras frente a otras apps?</h2>
+              <p className="sx-calc-p">
+                Mueve la barra con tus ventas a domicilio al mes y compara <b>Pedidos Listo (0% comisión por 90 días)</b> contra las apps tradicionales que cobran 25%–30%.
+              </p>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
+                {[25, 30].map((rate) => (
+                  <button
+                    key={rate}
+                    type="button"
+                    onClick={() => setCompRate(rate)}
+                    style={{
+                      padding: '7px 14px',
+                      borderRadius: '999px',
+                      fontSize: '12.5px',
+                      fontWeight: '800',
+                      cursor: 'pointer',
+                      border: compRate === rate ? '2px solid #F26000' : '1.5px solid #CBD5E1',
+                      background: compRate === rate ? '#FFF7ED' : '#FFFFFF',
+                      color: compRate === rate ? '#C2410C' : '#334155',
+                    }}
+                  >
+                    Comparar vs. App del {rate}% comisión
+                  </button>
+                ))}
+              </div>
+
               <label htmlFor="sx-venta" className="sx-calc-l">Ventas a domicilio al mes: <b>RD$ {venta.toLocaleString('es-DO')}</b></label>
               <input id="sx-venta" type="range" min="20000" max="1000000" step="10000" value={venta} onChange={(e) => setVenta(+e.target.value)} />
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginTop: '14px' }}>
+                <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '14px', padding: '10px 12px' }}>
+                  <div style={{ fontSize: '11px', fontWeight: '800', color: '#991B1B' }}>Otras apps ({compRate}% × 3 meses)</div>
+                  <div style={{ fontSize: '17px', fontWeight: '900', color: '#DC2626', marginTop: '2px' }}>
+                    -RD$ {Math.round(venta * (compRate / 100) * 3).toLocaleString('es-DO')}
+                  </div>
+                </div>
+                <div style={{ background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: '14px', padding: '10px 12px' }}>
+                  <div style={{ fontSize: '11px', fontWeight: '800', color: '#166534' }}>Pedidos Listo (90 días gratis)</div>
+                  <div style={{ fontSize: '17px', fontWeight: '900', color: '#15803D', marginTop: '2px' }}>
+                    RD$ 0 en comisiones
+                  </div>
+                </div>
+              </div>
+
+              {/* BARRA PARA COMPARTIR ESTA OFERTA */}
+              <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px dashed #CBD5E1' }}>
+                <div style={{ fontSize: '12px', fontWeight: '800', color: '#475569', marginBottom: '8px' }}>
+                  📣 Recomienda esta oferta a otro dueño de negocio:
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+                  {(() => {
+                    const sociosUrl = 'https://listopatron.com.do/?page=socios';
+                    const saved3m = Math.round(venta * (compRate / 100) * 3).toLocaleString('es-DO');
+                    const shareText = `🏪 Mira Pedidos Listo de Listo Patrón: 90 días con 0% comisión + Caja POS con NCF gratis para restaurantes y comercios en RD (te ahorras RD$ ${saved3m} en 3 meses). Regístrate aquí: ${sociosUrl}`;
+                    return (
+                      <>
+                        <a
+                          href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            background: '#25D366', color: '#FFFFFF', textDecoration: 'none',
+                            padding: '8px 13px', borderRadius: '10px', fontSize: '12px', fontWeight: '800',
+                            display: 'inline-flex', alignItems: 'center', gap: '6px'
+                          }}
+                        >
+                          💬 WhatsApp
+                        </a>
+                        <a
+                          href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(sociosUrl)}&quote=${encodeURIComponent(shareText)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            background: '#1877F2', color: '#FFFFFF', textDecoration: 'none',
+                            padding: '8px 13px', borderRadius: '10px', fontSize: '12px', fontWeight: '800',
+                            display: 'inline-flex', alignItems: 'center', gap: '6px'
+                          }}
+                        >
+                          f Facebook
+                        </a>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try { if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(shareText); } catch {}
+                            setShareNote('✓ Texto copiado — pégalo en Hellou App.');
+                            setTimeout(() => setShareNote(''), 3000);
+                            window.open('https://hellou-three.vercel.app/', '_blank', 'noopener,noreferrer');
+                          }}
+                          style={{
+                            background: 'linear-gradient(135deg, #16181F 0%, #090A0E 100%)',
+                            color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.18)',
+                            padding: '7px 13px', borderRadius: '10px', fontSize: '12px', fontWeight: '800',
+                            cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '7px'
+                          }}
+                        >
+                          <img src="./assets/hellou_logo.png" alt="Hellou App" style={{ width: '16px', height: '16px', objectFit: 'contain' }} />
+                          <span>Hellou App</span>
+                        </button>
+                      </>
+                    );
+                  })()}
+                </div>
+                {shareNote && <div style={{ fontSize: '11.5px', fontWeight: '800', color: '#15803D', marginTop: '6px' }}>{shareNote}</div>}
+              </div>
             </div>
             <div className="sx-calc-card" style={{ position: 'relative' }}>
               <StarburstSticker
@@ -424,9 +527,12 @@ export default function SociosPage({ onNavigate }) {
                 onClick={goForm}
                 title="¡Ahorra el 100% durante tus primeros 90 días!"
               />
-              <small>Te ahorras en 3 meses</small>
-              <b>RD$ {Math.round(venta * 0.15 * 3).toLocaleString('es-DO')}</b>
-              <span>Sin contar caja, NCF y equipos que tampoco pagas.</span>
+              <small>Te ahorras en 3 meses vs. {compRate}%</small>
+              <b>RD$ {Math.round(venta * (compRate / 100) * 3).toLocaleString('es-DO')}</b>
+              <span>
+                Y en 1 año (combinando 90 días al 0% + 15% después) ahorras aprox.{' '}
+                <strong>RD$ {Math.round(venta * (compRate / 100) * 3 + venta * ((compRate - 15) / 100) * 9).toLocaleString('es-DO')}/año</strong>.
+              </span>
               <button className="sx-btn big block" onClick={goForm}>Quiero ese ahorro</button>
             </div>
           </div>

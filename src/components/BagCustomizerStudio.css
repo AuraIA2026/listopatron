@@ -92,6 +92,167 @@
   gap: 6px;
 }
 
+.lp-customizer-product-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+}
+
+.lp-customizer-prod-btn {
+  flex: 1 1 130px;
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 9px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.18s ease;
+}
+
+.lp-customizer-prod-btn:hover {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.lp-customizer-prod-btn.active {
+  background: linear-gradient(135deg, #111318 0%, #1e2430 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.25);
+}
+
+/* ── CAJA DE DELIVERY (TAPA + FRENTE) ── */
+.lp-bag-stage-canvas.mode-duo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lp-box-lid {
+  width: 100%;
+  max-width: 245px;
+  height: 235px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  box-shadow:
+    0 20px 30px -12px rgba(15, 23, 42, 0.34),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.14);
+}
+
+.lp-box-lid-crease {
+  position: absolute;
+  inset: 10px;
+  border: 1.5px dashed rgba(0, 0, 0, 0.18);
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lp-box-front {
+  width: 100%;
+  max-width: 245px;
+  height: 155px;
+  margin-top: 40px;
+  border-radius: 10px 10px 14px 14px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px;
+  box-shadow:
+    0 20px 28px -12px rgba(15, 23, 42, 0.34),
+    inset 0 18px 0 rgba(0, 0, 0, 0.14),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.12);
+}
+
+.lp-box-tab-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 0 0 10px 10px;
+  z-index: 3;
+}
+
+/* ── VASO PERSONALIZADO (FRENTE + ATRÁS) ── */
+.lp-cup-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 196px;
+}
+
+.lp-cup-lid {
+  width: 100%;
+  height: 22px;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+  position: relative;
+  z-index: 4;
+}
+
+.lp-cup-lid::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 14%;
+  right: 14%;
+  height: 9px;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: 8px 8px 0 0;
+  border: 1px solid #cbd5e1;
+  border-bottom: none;
+}
+
+.lp-cup-body {
+  width: 90%;
+  height: 256px;
+  clip-path: polygon(0% 0%, 100% 0%, 84% 100%, 16% 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 18px 24px;
+  box-shadow: inset 0 -14px 20px rgba(0, 0, 0, 0.16);
+  margin-top: -2px;
+}
+
+.lp-cup-sleeve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22%;
+  bottom: 22%;
+  background: rgba(0, 0, 0, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .lp-bag-view-pill {
   border: 1.5px solid #cbd5e1;
   background: #ffffff;

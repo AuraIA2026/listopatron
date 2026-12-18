@@ -35,6 +35,7 @@ const QUANTITIES = ['100 bolsas', '250 bolsas', '500 bolsas', '1,000+ bolsas'];
 export default function BagCustomizerStudio({ preset }) {
   const fileInputRef = useRef(null);
 
+  const [productType, setProductType] = useState('bag'); // 'bag' | 'box' | 'cup'
   const [viewMode, setViewMode] = useState('all'); // 'all' | 'front' | 'side' | 'back'
   const [bagColorId, setBagColorId] = useState('kraft');
   const [bagStyle, setBagStyle] = useState('handles'); // 'handles' | 'fold'
@@ -72,6 +73,7 @@ export default function BagCustomizerStudio({ preset }) {
     if (preset.bagStyle) {
       setBagStyle(preset.bagStyle);
     }
+    setProductType(preset.productType || 'bag');
     setViewMode('all');
   }, [preset]);
 
@@ -103,18 +105,30 @@ export default function BagCustomizerStudio({ preset }) {
   };
 
   const buildWhatsAppMessage = () => {
-    const styleLabel = bagStyle === 'handles' ? 'Con Asas' : 'Sin Asas (Plegada)';
+    const productNameLabel =
+      productType === 'box'
+        ? 'Caja de Delivery / Burger Personalizada'
+        : productType === 'cup'
+          ? 'Vaso Personalizado con Tapa'
+          : `Bolsa Personalizada (${bagStyle === 'handles' ? 'Con Asas' : 'Sin Asas / Plegada'})`;
+    const facesLabel =
+      productType === 'box'
+        ? 'Tapa Superior y Frente'
+        : productType === 'cup'
+          ? 'Frente y Parte Trasera del Vaso'
+          : 'Frente, Lado y Parte de Atrás';
+
     const lines = [
-      '¡Hola Listo Patrón! 🎨 Terminé de personalizar mi bolsa en la herramienta de la web (30% OFF) y quiero cotizarla:',
+      `¡Hola Listo Patrón! 🎨 Terminé de personalizar mi *${productNameLabel}* en la herramienta de la web y quiero cotizarla:`,
       '',
-      `*Color de bolsa:* ${activeBag.name}`,
-      `*Tipo:* ${styleLabel}`,
+      `*Producto:* ${productNameLabel}`,
+      `*Color:* ${activeBag.name}`,
       `*Tamaño:* ${bagSize}`,
       `*Cantidad estimada:* ${quantity}`,
       `*Color de impresión:* ${INK_COLORS.find((i) => i.id === inkColor)?.label || inkColor}`,
       `*Logo subido:* ${logoDataUrl ? `Sí (${logoFileName || 'Logo del cliente'})` : 'Solo texto / diseño asistido'}`,
       '',
-      '*Datos incluidos en la bolsa (Frente, Lado y Parte de Atrás):*',
+      `*Datos incluidos (${facesLabel}):*`,
       `• Marca: ${brandName || 'Sin nombre'}`,
       slogan ? `• Eslogan: ${slogan}` : null,
       businessPhone ? `• Tel/WhatsApp: ${businessPhone}` : null,
@@ -122,7 +136,7 @@ export default function BagCustomizerStudio({ preset }) {
       address ? `• Dirección: ${address}` : null,
       backMessage ? `• Mensaje atrás: ${backMessage}` : null,
       '',
-      'Adjunto la imagen de mi diseño (Frente · Lado · Atrás) para cotización rápida. 🙌',
+      'Adjunto la imagen de mi diseño para cotización rápida. 🙌',
     ].filter(Boolean);
     return lines.join('\n');
   };
@@ -154,7 +168,13 @@ export default function BagCustomizerStudio({ preset }) {
 
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '900 28px "Segoe UI", sans-serif';
-      ctx.fillText('Listo Patrón — Diseño Personalizado de Bolsa (3 Caras)', 38, 44);
+      const canvasHeading =
+        productType === 'box'
+          ? 'Listo Patrón — Diseño de Caja Delivery Personalizada'
+          : productType === 'cup'
+            ? 'Listo Patrón — Diseño de Vaso Personalizado'
+            : 'Listo Patrón — Diseño Personalizado de Bolsa (3 Caras)';
+      ctx.fillText(canvasHeading, 38, 44);
       ctx.fillStyle = '#CBD5E1';
       ctx.font = '600 16px "Segoe UI", sans-serif';
       ctx.fillText(
@@ -478,10 +498,10 @@ export default function BagCustomizerStudio({ preset }) {
       {/* HEADER */}
       <div className="lp-bag-studio-header">
         <div className="lp-bag-studio-title-wrap">
-          <span className="lp-bag-studio-eyebrow">🎨 Personalizador Estilo Estudio · 3 Caras en Vivo</span>
-          <h2 className="lp-bag-studio-title">Personaliza Tu Bolsa Antes de Pedirla</h2>
+          <span className="lp-bag-studio-eyebrow">🎨 Estudio de Personalización en Vivo · Bolsas · Cajas · Vasos</span>
+          <h2 className="lp-bag-studio-title">Personaliza Tu Empaque Antes de Pedirlo</h2>
           <p className="lp-bag-studio-sub">
-            Sube tu logo, agrega los datos de tu negocio y mira en vivo el <strong>Frente</strong>, el <strong>Lado</strong> y la <strong>Parte de Atrás</strong>. Al terminar, compártelo directo por WhatsApp.
+            Sube tu logo una sola vez y míralo al instante en <strong>Bolsa (3 Caras)</strong>, <strong>Caja de Delivery</strong> o <strong>Vaso Personalizado</strong>. Al terminar, compártelo directo por WhatsApp.
           </p>
         </div>
         <div
@@ -503,32 +523,60 @@ export default function BagCustomizerStudio({ preset }) {
 
       {/* BODY: PREVIEW + CONTROLES */}
       <div className="lp-bag-studio-body">
-        {/* IZQUIERDA: 3 CARAS DE LA BOLSA */}
+        {/* IZQUIERDA: SELECTOR DE EMPAQUE + VISTAS EN VIVO */}
         <div className="lp-bag-stage-col">
-          <div className="lp-bag-view-tabs">
-            <div className="lp-bag-view-pills">
-              {[
-                { id: 'all', label: '👁️ Las 3 Caras' },
-                { id: 'front', label: '1. Frente' },
-                { id: 'side', label: '2. Lado' },
-                { id: 'back', label: '3. Parte de Atrás' },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setViewMode(tab.id)}
-                  className={`lp-bag-view-pill ${viewMode === tab.id ? 'active' : ''}`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-            <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#64748B' }}>
-              Haz clic en cualquier bolsa para acercarla
-            </span>
+          {/* SELECTOR DE PRODUCTO: BOLSA / CAJA / VASO */}
+          <div className="lp-customizer-product-switcher" role="tablist" aria-label="Tipo de empaque a personalizar">
+            {[
+              { id: 'bag', icon: '🛍️', label: 'Bolsa (3 Caras)' },
+              { id: 'box', icon: '📦', label: 'Caja Delivery' },
+              { id: 'cup', icon: '🥤', label: 'Vaso Personalizado' },
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={productType === item.id}
+                onClick={() => {
+                  setProductType(item.id);
+                  setViewMode('all');
+                  trackEvent('cambiar_tipo_personalizador', { productType: item.id });
+                }}
+                className={`lp-customizer-prod-btn ${productType === item.id ? 'active' : ''}`}
+              >
+                <span>{item.icon}</span>
+                <span>{item.label}</span>
+              </button>
+            ))}
           </div>
 
-          <div className={`lp-bag-stage-canvas ${viewMode === 'all' ? 'mode-all' : 'mode-single'}`}>
+          {productType === 'bag' && (
+            <div className="lp-bag-view-tabs">
+              <div className="lp-bag-view-pills">
+                {[
+                  { id: 'all', label: '👁️ Las 3 Caras' },
+                  { id: 'front', label: '1. Frente' },
+                  { id: 'side', label: '2. Lado' },
+                  { id: 'back', label: '3. Parte de Atrás' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setViewMode(tab.id)}
+                    className={`lp-bag-view-pill ${viewMode === tab.id ? 'active' : ''}`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+              <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#64748B' }}>
+                Haz clic en cualquier bolsa para acercarla
+              </span>
+            </div>
+          )}
+
+          {productType === 'bag' && (
+            <div className={`lp-bag-stage-canvas ${viewMode === 'all' ? 'mode-all' : 'mode-single'}`}>
             {/* 1. CARA FRONTAL */}
             {showFront && (
               <div
@@ -655,7 +703,105 @@ export default function BagCustomizerStudio({ preset }) {
                 <span className="lp-bag-slot-label">3 · Parte de Atrás</span>
               </div>
             )}
-          </div>
+            </div>
+          )}
+
+          {/* MODO 2: CAJA DE DELIVERY / BURGER (TAPA + FRENTE) */}
+          {productType === 'box' && (
+            <div className="lp-bag-stage-canvas mode-duo">
+              <div className="lp-bag-mockup-slot" style={{ cursor: 'default' }}>
+                <div className="lp-box-lid" style={bagSurfaceStyle}>
+                  <div className="lp-bag-paper-texture" />
+                  <div className="lp-box-lid-crease" />
+                  <div className="lp-bag-print-zone">
+                    {logoDataUrl ? (
+                      <img
+                        src={logoDataUrl}
+                        alt="Logo tapa caja"
+                        className="lp-bag-logo-img"
+                        style={{ width: `${Math.min(72, logoScale)}%`, maxHeight: '100px', ...logoBlendStyle }}
+                      />
+                    ) : (
+                      <div className="lp-bag-logo-placeholder">⬆️ TU LOGO EN LA TAPA</div>
+                    )}
+                    {brandName && <div className="lp-bag-brand-text" style={{ fontSize: '17px' }}>{brandName}</div>}
+                    {slogan && <div className="lp-bag-slogan-text">{slogan}</div>}
+                  </div>
+                </div>
+                <div className="lp-bag-shadow-floor" />
+                <span className="lp-bag-slot-label">1 · Tapa Superior</span>
+              </div>
+
+              <div className="lp-bag-mockup-slot" style={{ cursor: 'default' }}>
+                <div className="lp-box-front" style={bagSurfaceStyle}>
+                  <div className="lp-bag-paper-texture" />
+                  <div className="lp-box-tab-notch" />
+                  <div className="lp-bag-print-zone" style={{ marginTop: '10px' }}>
+                    {brandName && <div className="lp-bag-brand-text" style={{ fontSize: '15px' }}>{brandName}</div>}
+                    {backMessage && <div className="lp-bag-slogan-text" style={{ fontStyle: 'italic' }}>“{backMessage}”</div>}
+                    <div className="lp-bag-back-details">
+                      {businessPhone && <div>📞 {businessPhone}</div>}
+                      {socialHandle && <div>📱 {socialHandle}</div>}
+                      {address && <div>📍 {address}</div>}
+                    </div>
+                  </div>
+                </div>
+                <div className="lp-bag-shadow-floor" />
+                <span className="lp-bag-slot-label side-tag">2 · Frente y Datos</span>
+              </div>
+            </div>
+          )}
+
+          {/* MODO 3: VASO PERSONALIZADO (FRENTE + ATRÁS) */}
+          {productType === 'cup' && (
+            <div className="lp-bag-stage-canvas mode-duo">
+              <div className="lp-bag-mockup-slot" style={{ cursor: 'default' }}>
+                <div className="lp-cup-wrap">
+                  <div className="lp-cup-lid" />
+                  <div className="lp-cup-body" style={bagSurfaceStyle}>
+                    <div className="lp-bag-paper-texture" />
+                    <div className="lp-cup-sleeve" />
+                    <div className="lp-bag-print-zone">
+                      {logoDataUrl ? (
+                        <img
+                          src={logoDataUrl}
+                          alt="Logo vaso frente"
+                          className="lp-bag-logo-img"
+                          style={{ width: `${Math.min(72, logoScale)}%`, maxHeight: '86px', ...logoBlendStyle }}
+                        />
+                      ) : (
+                        <div className="lp-bag-logo-placeholder">⬆️ TU LOGO</div>
+                      )}
+                      {brandName && <div className="lp-bag-brand-text" style={{ fontSize: '14.5px' }}>{brandName}</div>}
+                      {slogan && <div className="lp-bag-slogan-text" style={{ fontSize: '9.5px' }}>{slogan}</div>}
+                    </div>
+                  </div>
+                  <div className="lp-bag-shadow-floor" style={{ width: '60%' }} />
+                </div>
+                <span className="lp-bag-slot-label">1 · Frente del Vaso</span>
+              </div>
+
+              <div className="lp-bag-mockup-slot" style={{ cursor: 'default' }}>
+                <div className="lp-cup-wrap">
+                  <div className="lp-cup-lid" />
+                  <div className="lp-cup-body" style={bagSurfaceStyle}>
+                    <div className="lp-bag-paper-texture" />
+                    <div className="lp-cup-sleeve" />
+                    <div className="lp-bag-print-zone">
+                      {backMessage && <div className="lp-bag-slogan-text" style={{ fontStyle: 'italic' }}>“{backMessage}”</div>}
+                      <div className="lp-bag-back-details">
+                        {businessPhone && <div>📞 {businessPhone}</div>}
+                        {socialHandle && <div>📱 {socialHandle}</div>}
+                        {address && <div>📍 {address}</div>}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="lp-bag-shadow-floor" style={{ width: '60%' }} />
+                </div>
+                <span className="lp-bag-slot-label side-tag">2 · Parte Trasera</span>
+              </div>
+            </div>
+          )}
 
           {/* Resumen rápido debajo de las 3 bolsas */}
           <div
