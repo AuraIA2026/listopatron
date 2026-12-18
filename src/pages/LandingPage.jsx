@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './LandingPage.css';
 import useLandingLogic from '../useLandingLogic';
-import PlanSelectionModal from '../components/PlanSelectionModal';
+import PlanSelectionModal, { PLANS_CATALOG, PlanHoverPreviewPanel } from '../components/PlanSelectionModal';
 import { collection, addDoc, doc, onSnapshot } from 'firebase/firestore';
 import { db, auth } from '../firebase';
 import ad15 from '../assets/landing/extracted_15.png';
@@ -736,6 +736,7 @@ export default function LandingPage({ navigate, lang }) {
   useLandingLogic();
   const [showPlanModal, setShowPlanModal] = useState(false);
   const [selectedPlanInitial, setSelectedPlanInitial] = useState(null);
+  const [hoveredSectionPlan, setHoveredSectionPlan] = useState(null);
   const [showDeliveryModal, setShowDeliveryModal] = useState(false);
   const [isHeroMuted, setIsHeroMuted] = useState(true);
   const heroVideoRef = useRef(null);
@@ -3113,12 +3114,19 @@ export default function LandingPage({ navigate, lang }) {
         <div style={{"fontSize": "13px", "color": "var(--gray)", "marginTop": "2px"}}>Haz clic en cualquiera de los planes para pagar con Pasarela AZUL o Transferencia Bancaria al instante.</div>
       </div>
     </div>
-    <div className="planes-wrap" style={{"gridTemplateColumns": "repeat(auto-fit,minmax(220px,1fr))", "maxWidth": "1100px"}}>
+    <div className="planes-wrap" style={{"display": "block", "maxWidth": "980px", "margin": "0 auto"}} onMouseLeave={() => setHoveredSectionPlan(null)}>
     {/*  styles extracted  */}
-    <div className="planes-wrap" style={{"gridTemplateColumns": "repeat(auto-fit,minmax(220px,1fr))", "maxWidth": "960px", "margin": "0 auto", "gap": "12px", "display": "grid"}}>
+    <div className="lp-plans-modal-grid" style={{"maxWidth": "960px", "margin": "0 auto"}}>
 
       {/*  PLAN 1: BÁSICO / ESTÁNDAR  */}
-      <a onClick={() => openPlanModalWithPlan('standard')} style={{cursor: "pointer"}} className="plan-3d-wrap plan-3d-standard">
+      <a
+        onClick={() => openPlanModalWithPlan('standard')}
+        onMouseEnter={() => setHoveredSectionPlan(PLANS_CATALOG[0])}
+        onFocus={() => setHoveredSectionPlan(PLANS_CATALOG[0])}
+        tabIndex={0}
+        style={{cursor: "pointer", width: "100%"}}
+        className="plan-3d-wrap plan-3d-standard"
+      >
         <div className="plan-3d-blur" style={{"position": "absolute", "bottom": "-7px", "left": "7px", "right": "-2px", "height": "100%", "borderRadius": "18px", "opacity": "0.28", "filter": "blur(5px)", "zIndex": "0"}}></div>
         <div className="plan-3d-inner">
           <div className="plan-3d-shine-top"></div>
@@ -3128,12 +3136,19 @@ export default function LandingPage({ navigate, lang }) {
           <p style={{"fontSize": "12px", "fontWeight": "800", "color": "white", "margin": "6px 0 0", "textShadow": "0 1px 4px rgba(0,0,0,0.4)", "textAlign": "center", "lineHeight": "1.2"}}>Plan Básico</p>
           <p style={{"fontSize": "10px", "color": "rgba(255,255,255,0.85)", "margin": "0", "fontWeight": "600"}}>⭐ 0-3.9 | 3 contratos</p>
           <div className="plan-3d-price-box"><p style={{"fontSize": "13px", "fontWeight": "900", "color": "white", "margin": "0", "textShadow": "0 1px 4px rgba(0,0,0,0.5)"}}>RD$500</p></div>
-          <p style={{"fontSize": "8px", "color": "rgba(255,255,255,0.6)", "margin": "4px 0 0", "letterSpacing": "0.5px"}}>TAP PARA VER →</p>
+          <p style={{"fontSize": "8px", "color": "rgba(255,255,255,0.75)", "margin": "4px 0 0", "letterSpacing": "0.5px", "fontWeight": "800"}}>{hoveredSectionPlan?.id === 'standard' ? 'VIENDO INFO ↓ · ELEGIR →' : 'ELEGIR PLAN →'}</p>
         </div>
       </a>
 
       {/*  PLAN 2: GOLD  */}
-      <a onClick={() => openPlanModalWithPlan('gold')} style={{cursor: "pointer"}} className="plan-3d-wrap plan-3d-gold">
+      <a
+        onClick={() => openPlanModalWithPlan('gold')}
+        onMouseEnter={() => setHoveredSectionPlan(PLANS_CATALOG[1])}
+        onFocus={() => setHoveredSectionPlan(PLANS_CATALOG[1])}
+        tabIndex={0}
+        style={{cursor: "pointer", width: "100%"}}
+        className="plan-3d-wrap plan-3d-gold"
+      >
         <div className="plan-3d-blur" style={{"position": "absolute", "bottom": "-7px", "left": "7px", "right": "-2px", "height": "100%", "borderRadius": "18px", "opacity": "0.28", "filter": "blur(5px)", "zIndex": "0"}}></div>
         <div className="plan-3d-inner">
           <div className="plan-3d-shine-top"></div>
@@ -3143,12 +3158,19 @@ export default function LandingPage({ navigate, lang }) {
           <p style={{"fontSize": "12px", "fontWeight": "800", "color": "white", "margin": "6px 0 0", "textShadow": "0 1px 4px rgba(0,0,0,0.4)", "textAlign": "center", "lineHeight": "1.2"}}>Plan Gold</p>
           <p style={{"fontSize": "10px", "color": "rgba(255,255,255,0.85)", "margin": "0", "fontWeight": "600"}}>⭐ 4.0-4.7 | 8 contratos</p>
           <div className="plan-3d-price-box"><p style={{"fontSize": "13px", "fontWeight": "900", "color": "white", "margin": "0", "textShadow": "0 1px 4px rgba(0,0,0,0.5)"}}>RD$1,000</p></div>
-          <p style={{"fontSize": "8px", "color": "rgba(255,255,255,0.6)", "margin": "4px 0 0", "letterSpacing": "0.5px"}}>TAP PARA VER →</p>
+          <p style={{"fontSize": "8px", "color": "rgba(255,255,255,0.75)", "margin": "4px 0 0", "letterSpacing": "0.5px", "fontWeight": "800"}}>{hoveredSectionPlan?.id === 'gold' ? 'VIENDO INFO ↓ · ELEGIR →' : 'ELEGIR PLAN →'}</p>
         </div>
       </a>
 
       {/*  PLAN 3: PLATINUM  */}
-      <a onClick={() => openPlanModalWithPlan('platinum')} style={{cursor: "pointer"}} className="plan-3d-wrap plan-3d-platinum">
+      <a
+        onClick={() => openPlanModalWithPlan('platinum')}
+        onMouseEnter={() => setHoveredSectionPlan(PLANS_CATALOG[2])}
+        onFocus={() => setHoveredSectionPlan(PLANS_CATALOG[2])}
+        tabIndex={0}
+        style={{cursor: "pointer", width: "100%"}}
+        className="plan-3d-wrap plan-3d-platinum"
+      >
         <div className="plan-3d-blur" style={{"position": "absolute", "bottom": "-7px", "left": "7px", "right": "-2px", "height": "100%", "borderRadius": "18px", "opacity": "0.28", "filter": "blur(5px)", "zIndex": "0"}}></div>
         <div className="plan-3d-inner">
           <div className="plan-3d-shine-top"></div>
@@ -3156,14 +3178,21 @@ export default function LandingPage({ navigate, lang }) {
           <div className="plan-3d-num">3</div>
           <div style={{"marginTop": "12px", "position": "relative"}}><span className="plan-3d-emoji">🥈</span></div>
           <p style={{"fontSize": "12px", "fontWeight": "800", "color": "white", "margin": "6px 0 0", "textShadow": "0 1px 4px rgba(0,0,0,0.4)", "textAlign": "center", "lineHeight": "1.2"}}>Plan Platinum</p>
-          <p style={{"fontSize": "10px", "color": "rgba(255,255,255,0.85)", "margin": "0", "fontWeight": "600"}}>⭐ 4.5-4.7 | 15 contratos</p>
+          <p style={{"fontSize": "10px", "color": "rgba(255,255,255,0.85)", "margin": "0", "fontWeight": "600"}}>⭐ 4.5-4.7 | 12 contratos</p>
           <div className="plan-3d-price-box"><p style={{"fontSize": "13px", "fontWeight": "900", "color": "white", "margin": "0", "textShadow": "0 1px 4px rgba(0,0,0,0.5)"}}>RD$1,500</p></div>
-          <p style={{"fontSize": "8px", "color": "rgba(255,255,255,0.6)", "margin": "4px 0 0", "letterSpacing": "0.5px"}}>TAP PARA VER →</p>
+          <p style={{"fontSize": "8px", "color": "rgba(255,255,255,0.75)", "margin": "4px 0 0", "letterSpacing": "0.5px", "fontWeight": "800"}}>{hoveredSectionPlan?.id === 'platinum' ? 'VIENDO INFO ↓ · ELEGIR →' : 'ELEGIR PLAN →'}</p>
         </div>
       </a>
 
       {/*  PLAN 4: VIP  */}
-      <a onClick={() => openPlanModalWithPlan('vip')} style={{cursor: "pointer"}} className="plan-3d-wrap plan-3d-vip">
+      <a
+        onClick={() => openPlanModalWithPlan('vip')}
+        onMouseEnter={() => setHoveredSectionPlan(PLANS_CATALOG[3])}
+        onFocus={() => setHoveredSectionPlan(PLANS_CATALOG[3])}
+        tabIndex={0}
+        style={{cursor: "pointer", width: "100%"}}
+        className="plan-3d-wrap plan-3d-vip"
+      >
         <div className="plan-3d-blur" style={{"position": "absolute", "bottom": "-7px", "left": "7px", "right": "-2px", "height": "100%", "borderRadius": "18px", "opacity": "0.28", "filter": "blur(5px)", "zIndex": "0"}}></div>
         <div className="plan-3d-inner">
           <div className="plan-3d-shine-top"></div>
@@ -3177,10 +3206,15 @@ export default function LandingPage({ navigate, lang }) {
           <p style={{"fontSize": "12px", "fontWeight": "800", "color": "white", "margin": "6px 0 0", "textShadow": "0 1px 4px rgba(0,0,0,0.4)", "textAlign": "center", "lineHeight": "1.2"}}>Plan VIP</p>
           <p style={{"fontSize": "10px", "color": "rgba(255,255,255,0.85)", "margin": "0", "fontWeight": "600"}}>⭐ 4.8-5.0 | ∞ contratos</p>
           <div className="plan-3d-price-box"><p style={{"fontSize": "13px", "fontWeight": "900", "color": "white", "margin": "0", "textShadow": "0 1px 4px rgba(0,0,0,0.5)"}}>RD$2,500/mes</p></div>
-          <p style={{"fontSize": "8px", "color": "rgba(255,255,255,0.6)", "margin": "4px 0 0", "letterSpacing": "0.5px"}}>TAP PARA VER →</p>
+          <p style={{"fontSize": "8px", "color": "rgba(255,255,255,0.75)", "margin": "4px 0 0", "letterSpacing": "0.5px", "fontWeight": "800"}}>{hoveredSectionPlan?.id === 'vip' ? 'VIENDO INFO ↓ · ELEGIR →' : 'ELEGIR PLAN →'}</p>
         </div>
       </a>
       </div>
+
+      <PlanHoverPreviewPanel
+        plan={hoveredSectionPlan}
+        onSelect={(p) => openPlanModalWithPlan(p.id)}
+      />
 
     </div>
 

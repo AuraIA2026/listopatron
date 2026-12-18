@@ -30,6 +30,363 @@ const compressImage = (file) => new Promise((resolve, reject) => {
   reader.readAsDataURL(file);
 });
 
+// Catálogo compartido de planes profesionales de Listo Patrón
+export const PLANS_CATALOG = [
+  {
+    num: 1,
+    id: 'standard',
+    azulLink: 'https://pagos.azul.com.do/19b49e0e',
+    badge: 'BÁSICO',
+    name: 'Plan Estándar',
+    stars: '⭐ 0-3.9',
+    contracts: '3 contratos',
+    numContracts: 3,
+    price: 'RD$500',
+    priceNum: 500,
+    emoji: '🔹',
+    class3d: 'plan-3d-standard',
+    color: '#16a34a',
+    lightBg: '#F0FDF4',
+    borderColor: '#86EFAC',
+    bg: 'linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%)',
+    cardGradient: 'linear-gradient(135deg, #15803D 0%, #166534 100%)',
+    benefits: [
+      '3 contratos al mes incluidos en la aplicación.',
+      'Ideal para profesionales que realizan servicios ocasionales.',
+      'Visibilidad básica en los listados de búsqueda.',
+      'Calificaciones y comentarios de clientes habilitados.',
+      'Soporte técnico estándar a través de la aplicación.'
+    ]
+  },
+  {
+    num: 2,
+    id: 'gold',
+    azulLink: 'https://pagos.azul.com.do/c3c95573',
+    badge: 'POPULAR',
+    name: 'Plan Gold',
+    stars: '⭐ 4.0-4.7',
+    contracts: '8 contratos',
+    numContracts: 8,
+    price: 'RD$1,000',
+    priceNum: 1000,
+    emoji: '🥇',
+    class3d: 'plan-3d-gold',
+    color: '#B8860B',
+    lightBg: '#FFFBEB',
+    borderColor: '#FCD34D',
+    bg: 'linear-gradient(135deg, #D4A017 0%, #B8780A 100%)',
+    cardGradient: 'linear-gradient(135deg, #B45309 0%, #92400E 100%)',
+    benefits: [
+      '8 contratos al mes incluidos (¡Más del doble que el plan estándar!).',
+      'Destacado popular en los listados de búsqueda.',
+      'Posicionamiento mejorado en los resultados de búsqueda.',
+      'Acceso prioritario a nuevas solicitudes en tu área de cobertura.',
+      'Soporte directo y personalizado a través de WhatsApp.'
+    ]
+  },
+  {
+    num: 3,
+    id: 'platinum',
+    azulLink: 'https://pagos.azul.com.do/58c2d25f',
+    badge: 'ACTIVO',
+    name: 'Plan Platinum',
+    stars: '⭐ 4.5-4.7',
+    contracts: '12 contratos',
+    numContracts: 12,
+    price: 'RD$1,500',
+    priceNum: 1500,
+    emoji: '🥈',
+    class3d: 'plan-3d-platinum',
+    color: '#475569',
+    lightBg: '#F8FAFC',
+    borderColor: '#CBD5E1',
+    bg: 'linear-gradient(135deg, #64748B 0%, #475569 100%)',
+    cardGradient: 'linear-gradient(135deg, #334155 0%, #1E293B 100%)',
+    benefits: [
+      '12 contratos al mes incluidos (¡Ideal para profesionales muy activos!).',
+      'Insignia de "Profesional Recomendado" visible en tu perfil.',
+      'Posicionamiento de búsqueda prioritario sobre Estándar y Gold.',
+      'Notificaciones de solicitudes en tiempo real con 5 segundos de ventaja.',
+      'Soporte VIP y asesoría personalizada de Listo Patrón.'
+    ]
+  },
+  {
+    num: 4,
+    id: 'vip',
+    azulLink: 'https://pagos.azul.com.do/9e926de9',
+    badge: 'ÉLITE',
+    name: 'Plan VIP',
+    stars: '⭐ 4.8-5.0',
+    contracts: '∞ contratos',
+    numContracts: 999,
+    price: 'RD$2,500',
+    priceNum: 2500,
+    emoji: '💎',
+    class3d: 'plan-3d-vip',
+    color: '#F26000',
+    lightBg: '#FFF7ED',
+    borderColor: '#FDBA74',
+    isVip: true,
+    bg: 'linear-gradient(135deg, #F26000 0%, #EA580C 100%)',
+    cardGradient: 'linear-gradient(135deg, #C2410C 0%, #9A3412 100%)',
+    benefits: [
+      'Contratos ILIMITADOS (Aplica a todos los trabajos que quieras sin restricciones).',
+      'Insignia de "Élite VIP" en tu perfil y máxima exposición en la app.',
+      'Primeros resultados de búsqueda garantizados siempre.',
+      'Alertas instantáneas y prioritarias de todas las solicitudes publicadas.',
+      'Soporte telefónico dedicado 24/7 y asistencia de cuenta premium.'
+    ]
+  }
+];
+
+export function PlanHoverPreviewPanel({ plan, onSelect }) {
+  return (
+    <div style={{ marginTop: '20px' }}>
+      <style>{`
+        @keyframes lpPlanHoverReveal {
+          from { opacity: 0; transform: translateY(6px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .lp-plan-hover-benefits {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px 18px;
+        }
+        .lp-plan-hover-header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+        .lp-plans-modal-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 14px;
+          justify-items: center;
+        }
+        @media (max-width: 840px) {
+          .lp-plans-modal-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .lp-plan-hover-benefits {
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (max-width: 480px) {
+          .lp-plans-modal-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
+
+      {!plan ? (
+        <div
+          style={{
+            background: '#F8FAFC',
+            border: '1.5px dashed #CBD5E1',
+            borderRadius: '18px',
+            padding: '14px 18px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '10px',
+            textAlign: 'center',
+            color: '#475569',
+            fontSize: '13.5px',
+            fontWeight: '700'
+          }}
+        >
+          <span style={{ fontSize: '18px' }}>👆</span>
+          <span>
+            Pasa el cursor sobre cualquiera de los planes para ver toda su información y beneficios antes de elegir.
+          </span>
+        </div>
+      ) : (
+        <div
+          key={plan.id}
+          role="region"
+          aria-live="polite"
+          aria-label={`Detalles del ${plan.name}`}
+          style={{
+            background: plan.lightBg || '#F8FAFC',
+            border: `2px solid ${plan.borderColor || plan.color}`,
+            borderRadius: '22px',
+            padding: '18px 20px',
+            boxShadow: `0 12px 28px -10px ${plan.color}38`,
+            animation: 'lpPlanHoverReveal 0.22s ease-out both',
+            textAlign: 'left'
+          }}
+        >
+          {/* Encabezado con nombre, insignia, datos clave y botón rápido */}
+          <div
+            className="lp-plan-hover-header"
+            style={{
+              paddingBottom: '14px',
+              marginBottom: '14px',
+              borderBottom: `1px solid ${plan.borderColor || '#E2E8F0'}`
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <div
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '14px',
+                  background: plan.bg,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '22px',
+                  boxShadow: `0 6px 14px ${plan.color}40`,
+                  flexShrink: 0
+                }}
+              >
+                {plan.emoji}
+              </div>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '900', color: '#0F172A', lineHeight: 1.2 }}>
+                    {plan.name}
+                  </h3>
+                  <span
+                    style={{
+                      background: plan.color,
+                      color: '#FFFFFF',
+                      fontSize: '10px',
+                      fontWeight: '900',
+                      letterSpacing: '0.6px',
+                      padding: '3px 9px',
+                      borderRadius: '999px'
+                    }}
+                  >
+                    {plan.badge}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginTop: '5px' }}>
+                  <span
+                    style={{
+                      background: '#FFFFFF',
+                      border: `1px solid ${plan.borderColor || '#E2E8F0'}`,
+                      borderRadius: '999px',
+                      padding: '2px 10px',
+                      fontSize: '12px',
+                      fontWeight: '800',
+                      color: '#334155'
+                    }}
+                  >
+                    {plan.stars}
+                  </span>
+                  <span
+                    style={{
+                      background: '#FFFFFF',
+                      border: `1px solid ${plan.borderColor || '#E2E8F0'}`,
+                      borderRadius: '999px',
+                      padding: '2px 10px',
+                      fontSize: '12px',
+                      fontWeight: '800',
+                      color: '#334155'
+                    }}
+                  >
+                    📋 {plan.contracts} / mes
+                  </span>
+                  <span
+                    style={{
+                      background: plan.color,
+                      color: '#FFFFFF',
+                      borderRadius: '999px',
+                      padding: '2px 11px',
+                      fontSize: '12px',
+                      fontWeight: '900'
+                    }}
+                  >
+                    {plan.price} / mes
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {onSelect && (
+              <button
+                type="button"
+                onClick={() => onSelect(plan)}
+                style={{
+                  background: plan.bg,
+                  color: '#FFFFFF',
+                  border: 'none',
+                  borderRadius: '14px',
+                  padding: '10px 18px',
+                  fontSize: '13px',
+                  fontWeight: '900',
+                  cursor: 'pointer',
+                  boxShadow: `0 6px 16px ${plan.color}40`,
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                Elegir {plan.name} →
+              </button>
+            )}
+          </div>
+
+          {/* Lista completa de beneficios */}
+          <div style={{ fontSize: '11.5px', fontWeight: '900', color: plan.color, textTransform: 'uppercase', letterSpacing: '0.7px', marginBottom: '10px' }}>
+            ✓ Todo lo que incluye este plan:
+          </div>
+          <div className="lp-plan-hover-benefits">
+            {plan.benefits.map((b, idx) => (
+              <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '9px' }}>
+                <span
+                  style={{
+                    width: '20px',
+                    height: '20px',
+                    borderRadius: '50%',
+                    background: plan.color,
+                    color: '#FFFFFF',
+                    fontSize: '11px',
+                    fontWeight: '900',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                    marginTop: '1px'
+                  }}
+                >
+                  ✓
+                </span>
+                <span style={{ fontSize: '13px', color: '#1E293B', fontWeight: '600', lineHeight: '1.42' }}>
+                  {b}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Pie de confianza */}
+          <div
+            style={{
+              marginTop: '14px',
+              paddingTop: '10px',
+              borderTop: `1px dashed ${plan.borderColor || '#CBD5E1'}`,
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '8px',
+              fontSize: '12px',
+              color: '#475569',
+              fontWeight: '700'
+            }}
+          >
+            <span>🔒 Acepta Pasarela AZUL (Visa / MasterCard) y Transferencia Bancaria</span>
+            <span style={{ color: plan.color, fontWeight: '900' }}>
+              Haz clic en el cuadro para continuar →
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function PlanSelectionModal({ 
   isOpen, 
   onClose, 
@@ -37,8 +394,6 @@ export default function PlanSelectionModal({
   proInfo: propProInfo,
   initialPlanId 
 }) {
-  if (!isOpen) return null;
-
   // Extraer parámetros dinámicos de URL, propProInfo o localStorage
   const parseUserData = () => {
     let urlParams = {};
@@ -92,6 +447,7 @@ export default function PlanSelectionModal({
 
   const [step, setStep] = useState(parsed.plan ? (parsed.step === 'checkout' ? 'checkout' : 'benefits') : 'list');
   const [selectedPlan, setSelectedPlan] = useState(null);
+  const [hoveredPlan, setHoveredPlan] = useState(null);
   const [activeTab, setActiveTab] = useState('card'); // 'card' | 'transfer'
   const [submitting, setSubmitting] = useState(false);
 
@@ -125,105 +481,7 @@ export default function PlanSelectionModal({
     vip: 'https://pagos.azul.com.do/9e926de9'
   };
 
-  const plans = [
-    {
-      num: 1,
-      id: 'standard',
-      azulLink: 'https://pagos.azul.com.do/19b49e0e',
-      badge: 'BÁSICO',
-      name: 'Plan Estándar',
-      stars: '⭐ 0-3.9',
-      contracts: '3 contratos',
-      numContracts: 3,
-      price: 'RD$500',
-      priceNum: 500,
-      emoji: '🔹',
-      class3d: 'plan-3d-standard',
-      color: '#16a34a',
-      bg: 'linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%)',
-      cardGradient: 'linear-gradient(135deg, #15803D 0%, #166534 100%)',
-      benefits: [
-        '3 contratos al mes incluidos en la aplicación.',
-        'Ideal para profesionales que realizan servicios ocasionales.',
-        'Visibilidad básica en los listados de búsqueda.',
-        'Calificaciones y comentarios de clientes habilitados.',
-        'Soporte técnico estándar a través de la aplicación.'
-      ]
-    },
-    {
-      num: 2,
-      id: 'gold',
-      azulLink: 'https://pagos.azul.com.do/c3c95573',
-      badge: 'POPULAR',
-      name: 'Plan Gold',
-      stars: '⭐ 4.0-4.7',
-      contracts: '8 contratos',
-      numContracts: 8,
-      price: 'RD$1,000',
-      priceNum: 1000,
-      emoji: '🥇',
-      class3d: 'plan-3d-gold',
-      color: '#B8860B',
-      bg: 'linear-gradient(135deg, #D4A017 0%, #B8780A 100%)',
-      cardGradient: 'linear-gradient(135deg, #B45309 0%, #92400E 100%)',
-      benefits: [
-        '8 contratos al mes incluidos (¡Más del doble que el plan estándar!).',
-        'Destacado popular en los listados de búsqueda.',
-        'Posicionamiento mejorado en los resultados de búsqueda.',
-        'Acceso prioritario a nuevas solicitudes en tu área de cobertura.',
-        'Soporte directo y personalizado a través de WhatsApp.'
-      ]
-    },
-    {
-      num: 3,
-      id: 'platinum',
-      azulLink: 'https://pagos.azul.com.do/58c2d25f',
-      badge: 'ACTIVO',
-      name: 'Plan Platinum',
-      stars: '⭐ 4.5-4.7',
-      contracts: '12 contratos',
-      numContracts: 12,
-      price: 'RD$1,500',
-      priceNum: 1500,
-      emoji: '🥈',
-      class3d: 'plan-3d-platinum',
-      color: '#64748B',
-      bg: 'linear-gradient(135deg, #64748B 0%, #475569 100%)',
-      cardGradient: 'linear-gradient(135deg, #334155 0%, #1E293B 100%)',
-      benefits: [
-        '12 contratos al mes incluidos (¡Ideal para profesionales muy activos!).',
-        'Insignia de "Profesional Recomendado" visible en tu perfil.',
-        'Posicionamiento de búsqueda prioritario sobre Estándar y Gold.',
-        'Notificaciones de solicitudes en tiempo real con 5 segundos de ventaja.',
-        'Soporte VIP y asesoría personalizada de Listo Patrón.'
-      ]
-    },
-    {
-      num: 4,
-      id: 'vip',
-      azulLink: 'https://pagos.azul.com.do/9e926de9',
-      badge: 'ÉLITE',
-      name: 'Plan VIP',
-      stars: '⭐ 4.8-5.0',
-      contracts: '∞ contratos',
-      numContracts: 999,
-      price: 'RD$2,500',
-      priceNum: 2500,
-      emoji: '💎',
-      class3d: 'plan-3d-vip',
-      color: '#F26000',
-      isVip: true,
-      bg: 'linear-gradient(135deg, #F26000 0%, #EA580C 100%)',
-      cardGradient: 'linear-gradient(135deg, #C2410C 0%, #9A3412 100%)',
-      benefits: [
-        'Contratos ILIMITADOS (Aplica a todos los trabajos que quieras sin restricciones).',
-        'Insignia de "Élite VIP" en tu perfil y máxima exposición en la app.',
-        'Primeros resultados de búsqueda garantizados siempre.',
-        'Alertas instantáneas y prioritarias de todas las solicitudes publicadas.',
-        'Soporte telefónico dedicado 24/7 y asistencia de cuenta premium.'
-      ]
-    }
-  ];
+  const plans = PLANS_CATALOG;
 
   // Al abrir o cambiar initialPlanId o parámetros de URL
   useEffect(() => {
@@ -281,6 +539,7 @@ export default function PlanSelectionModal({
     }
 
     setSelectedPlan(null);
+    setHoveredPlan(null);
     setStep('list');
   }, [isOpen, initialPlanId, propProInfo]);
 
@@ -291,6 +550,7 @@ export default function PlanSelectionModal({
   };
 
   const handleSelectPlanCard = (p) => {
+    setHoveredPlan(null);
     setSelectedPlan(p);
     setStep('benefits');
   };
@@ -429,68 +689,92 @@ export default function PlanSelectionModal({
   };
 
   // Renderizar la tarjeta 3D exacta que coincide con las capturas
-  const render3DCard = (p, isButton = true) => (
-    <div
-      key={p.num}
-      onClick={isButton ? () => handleSelectPlanCard(p) : undefined}
-      className={`plan-3d-wrap ${p.class3d}`}
-      style={{
-        cursor: isButton ? 'pointer' : 'default',
-        width: '100%',
-        maxWidth: isButton ? '240px' : '250px',
-        margin: isButton ? '0' : '0 auto',
-        boxShadow: p.isVip ? '0 0 0 2px #F26000, 0 10px 25px rgba(242,96,0,0.45)' : undefined,
-        borderRadius: '20px'
-      }}
-    >
-      <div className="plan-3d-blur" style={{
-        position: "absolute", bottom: "-7px", left: "7px", right: "-2px", height: "100%",
-        borderRadius: "18px", opacity: "0.28", filter: "blur(5px)", zIndex: "0"
-      }}></div>
-      <div className="plan-3d-inner" style={{ padding: '20px 12px 16px', minHeight: '172px' }}>
-        <div className="plan-3d-shine-top"></div>
-        <div className="plan-3d-badge">{p.badge}</div>
-        <div className="plan-3d-num">{p.num}</div>
-        
-        <div style={{ marginTop: "12px", position: "relative" }}>
-          <span className="plan-3d-emoji">{p.emoji}</span>
-          {p.isVip && (
-            <>
-              <span style={{ position: "absolute", top: "-8px", right: "-13px", fontSize: "13px", animation: "twinkle 0.8s ease-in-out infinite alternate" }}>✨</span>
-              <span style={{ position: "absolute", bottom: "-5px", left: "-11px", fontSize: "11px", animation: "twinkle 1.2s ease-in-out infinite alternate" }}>⭐</span>
-            </>
+  const render3DCard = (p, isButton = true) => {
+    const isHovered = isButton && hoveredPlan?.id === p.id;
+    return (
+      <div
+        key={p.num}
+        role={isButton ? 'button' : undefined}
+        tabIndex={isButton ? 0 : undefined}
+        aria-expanded={isButton ? isHovered : undefined}
+        onClick={isButton ? () => handleSelectPlanCard(p) : undefined}
+        onMouseEnter={isButton ? () => setHoveredPlan(p) : undefined}
+        onFocus={isButton ? () => setHoveredPlan(p) : undefined}
+        onKeyDown={isButton ? (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleSelectPlanCard(p);
+          }
+        } : undefined}
+        className={`plan-3d-wrap ${p.class3d}`}
+        style={{
+          cursor: isButton ? 'pointer' : 'default',
+          width: '100%',
+          maxWidth: isButton ? '240px' : '250px',
+          margin: isButton ? '0' : '0 auto',
+          boxShadow: isHovered
+            ? `0 0 0 3px ${p.color}, 0 14px 30px ${p.color}55`
+            : p.isVip
+              ? '0 0 0 2px #F26000, 0 10px 25px rgba(242,96,0,0.45)'
+              : undefined,
+          borderRadius: '20px',
+          outline: 'none'
+        }}
+      >
+        <div className="plan-3d-blur" style={{
+          position: "absolute", bottom: "-7px", left: "7px", right: "-2px", height: "100%",
+          borderRadius: "18px", opacity: "0.28", filter: "blur(5px)", zIndex: "0"
+        }}></div>
+        <div className="plan-3d-inner" style={{ padding: '20px 12px 16px', minHeight: '172px' }}>
+          <div className="plan-3d-shine-top"></div>
+          <div className="plan-3d-badge">{p.badge}</div>
+          <div className="plan-3d-num">{p.num}</div>
+          
+          <div style={{ marginTop: "12px", position: "relative" }}>
+            <span className="plan-3d-emoji">{p.emoji}</span>
+            {p.isVip && (
+              <>
+                <span style={{ position: "absolute", top: "-8px", right: "-13px", fontSize: "13px", animation: "twinkle 0.8s ease-in-out infinite alternate" }}>✨</span>
+                <span style={{ position: "absolute", bottom: "-5px", left: "-11px", fontSize: "11px", animation: "twinkle 1.2s ease-in-out infinite alternate" }}>⭐</span>
+              </>
+            )}
+          </div>
+
+          <p style={{
+            fontSize: "14px", fontWeight: "900", color: "white", margin: "7px 0 0",
+            textShadow: "0 1px 4px rgba(0,0,0,0.4)", textAlign: "center", lineHeight: "1.2",
+            fontFamily: "'Outfit', 'Fredoka One', sans-serif, system-ui"
+          }}>
+            {p.name}
+          </p>
+
+          <p style={{ fontSize: "10.5px", color: "rgba(255,255,255,0.88)", margin: "2px 0 0", fontWeight: "700" }}>
+            {p.stars} | {p.contracts}
+          </p>
+
+          <div className="plan-3d-price-box" style={{ margin: '8px 0 0', padding: '4px 12px' }}>
+            <p style={{ fontSize: "14px", fontWeight: "900", color: "white", margin: "0", textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
+              {p.price}
+            </p>
+          </div>
+
+          {isButton && (
+            <p style={{
+              fontSize: "9px",
+              color: isHovered ? "#FFFFFF" : "rgba(255,255,255,0.85)",
+              margin: "7px 0 0",
+              fontWeight: "900",
+              letterSpacing: "0.5px"
+            }}>
+              {isHovered ? 'VIENDO INFO ↓ · ELEGIR →' : 'ELEGIR PLAN →'}
+            </p>
           )}
         </div>
-
-        <p style={{
-          fontSize: "14px", fontWeight: "900", color: "white", margin: "7px 0 0",
-          textShadow: "0 1px 4px rgba(0,0,0,0.4)", textAlign: "center", lineHeight: "1.2",
-          fontFamily: "'Outfit', 'Fredoka One', sans-serif, system-ui"
-        }}>
-          {p.name}
-        </p>
-
-        <p style={{ fontSize: "10.5px", color: "rgba(255,255,255,0.88)", margin: "2px 0 0", fontWeight: "700" }}>
-          {p.stars} | {p.contracts}
-        </p>
-
-        <div className="plan-3d-price-box" style={{ margin: '8px 0 0', padding: '4px 12px' }}>
-          <p style={{ fontSize: "14px", fontWeight: "900", color: "white", margin: "0", textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
-            {p.price}
-          </p>
-        </div>
-
-        {isButton && (
-          <p style={{
-            fontSize: "9px", color: "rgba(255,255,255,0.85)", margin: "7px 0 0",
-            fontWeight: "900", letterSpacing: "0.5px"
-          }}>
-            ELEGIR PLAN →
-          </p>
-        )}
       </div>
-    </div>
-  );
+    );
+  };
+
+  if (!isOpen) return null;
 
   return (
     <div style={{
@@ -528,22 +812,24 @@ export default function PlanSelectionModal({
         {/* ============================================================== */}
         {step === 'list' && (
           <div>
-            <div style={{ textAlign: 'center', marginBottom: '26px' }}>
+            <div style={{ textAlign: 'center', marginBottom: '22px' }}>
               <h2 style={{ fontSize: '26px', fontWeight: '900', color: '#1E293B', margin: '0 0 6px', letterSpacing: '-0.3px' }}>
                 Adquirir Plan Profesional
               </h2>
               <p style={{ fontSize: '14px', color: '#64748B', margin: 0, fontWeight: '500' }}>
-                Selecciona el plan que se adapte a tus necesidades para habilitar tu cuenta Listo Patrón.
+                Pasa el cursor sobre un plan para ver todos sus beneficios y haz clic para elegirlo.
               </p>
             </div>
 
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-              gap: '14px',
-              justifyItems: 'center'
-            }}>
-              {plans.map(p => render3DCard(p, true))}
+            <div onMouseLeave={() => setHoveredPlan(null)}>
+              <div className="lp-plans-modal-grid">
+                {plans.map(p => render3DCard(p, true))}
+              </div>
+
+              <PlanHoverPreviewPanel
+                plan={hoveredPlan}
+                onSelect={(p) => handleSelectPlanCard(p)}
+              />
             </div>
           </div>
         )}
