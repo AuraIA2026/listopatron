@@ -1607,7 +1607,7 @@ export default function ShopPage({ onNavigate, navigate }) {
                 <span>Compartir en Facebook</span>
               </a>
 
-              {/* 3. Hellou (Tu app nueva) */}
+              {/* 3. Hellou (Tu app nueva — Negro con logo oficial) */}
               <a
                 href={getShareHellouUrl(shareProduct)}
                 target="_blank"
@@ -1622,18 +1622,23 @@ export default function ShopPage({ onNavigate, navigate }) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '9px',
-                  padding: '13px 16px',
+                  gap: '10px',
+                  padding: '12px 16px',
                   borderRadius: '14px',
-                  background: 'linear-gradient(135deg, #FF2A5F 0%, #FF6B00 55%, #FFB800 100%)',
+                  background: 'linear-gradient(135deg, #16181F 0%, #090A0E 100%)',
+                  border: '1.5px solid rgba(255, 255, 255, 0.14)',
                   color: '#FFFFFF',
                   fontWeight: '900',
                   fontSize: '14.5px',
                   textDecoration: 'none',
-                  boxShadow: '0 6px 18px rgba(255, 75, 43, 0.36)',
+                  boxShadow: '0 8px 20px rgba(0, 0, 0, 0.35)',
                 }}
               >
-                <span>✨</span>
+                <img
+                  src="/assets/hellou_logo.png"
+                  alt="Hellou"
+                  style={{ height: '26px', width: 'auto', display: 'block', objectFit: 'contain' }}
+                />
                 <span>Compartir en Hellou</span>
               </a>
 
