@@ -560,7 +560,7 @@ export default function PlanSelectionModal({
       standard: 'más de RD$25,000 al mes',
       gold: 'más de RD$100,000 al mes',
       platinum: 'más de RD$190,000 al mes',
-      vip: 'ingresos ilimitados al mes (sin límite)'
+      vip: 'indefinidos al mes (sin límite)'
     };
     const incomeLabel = incomePotentialByPlan[plan.id] || 'más de RD$25,000 al mes';
     return { plan, incomeLabel };
@@ -894,7 +894,7 @@ export default function PlanSelectionModal({
                   { id: 'low', label: '1 – 3 trabajos' },
                   { id: 'mid', label: '4 – 8 trabajos' },
                   { id: 'high', label: '9 – 12 trabajos' },
-                  { id: 'unlimited', label: '12+ (Sin límite)' }
+                  { id: 'unlimited', label: 'Indefinido (VIP)' }
                 ];
                 const ratingOptions = [
                   { id: 'r0', label: 'Nuevo / 0 - 3.9 ⭐' },
@@ -1009,7 +1009,7 @@ export default function PlanSelectionModal({
                         <div style={{ fontSize: '12.5px', color: '#1E293B', fontWeight: '600', marginTop: '3px', lineHeight: 1.4 }}>
                           {rec.plan.id === 'vip' ? (
                             <>
-                              Con contratos ilimitados puedes generar <strong>{rec.incomeLabel}</strong> — con <strong>1 solo trabajo</strong> cubres tu plan completo.
+                              Con el Plan VIP tus ingresos son <strong>indefinidos al mes (sin límite)</strong> — con <strong>1 solo trabajo</strong> cubres tu plan completo.
                             </>
                           ) : (
                             <>
