@@ -448,6 +448,9 @@ export default function PlanSelectionModal({
   const [step, setStep] = useState(parsed.plan ? (parsed.step === 'checkout' ? 'checkout' : 'benefits') : 'list');
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [hoveredPlan, setHoveredPlan] = useState(null);
+  const [showRecommender, setShowRecommender] = useState(false);
+  const [recJobs, setRecJobs] = useState('mid');
+  const [recRating, setRecRating] = useState('r40');
   const [activeTab, setActiveTab] = useState('card'); // 'card' | 'transfer'
   const [submitting, setSubmitting] = useState(false);
 
@@ -540,6 +543,7 @@ export default function PlanSelectionModal({
 
     setSelectedPlan(null);
     setHoveredPlan(null);
+    setShowRecommender(false);
     setStep('list');
   }, [isOpen, initialPlanId, propProInfo]);
 
@@ -547,6 +551,17 @@ export default function PlanSelectionModal({
     navigator.clipboard.writeText(num);
     setCopiedIdx(idx);
     setTimeout(() => setCopiedIdx(null), 1800);
+  };
+
+  const getRecommendedPlanInfo = () => {
+    const ratingRank = { r0: 0, r40: 1, r45: 2, r48: 3 }[recRating] ?? 0;
+    const volumeRank = { low: 0, mid: 1, high: 2, unlimited: 3 }[recJobs] ?? 1;
+    const effectiveIdx = Math.min(volumeRank, ratingRank);
+    const plan = plans[effectiveIdx] || plans[0];
+    const estimatedContracts = effectiveIdx === 3 ? 16 : plan.numContracts;
+    const estimatedMonthlyIncome = estimatedContracts * 2500;
+    const cappedByRating = volumeRank > ratingRank;
+    return { plan, estimatedContracts, estimatedMonthlyIncome, cappedByRating };
   };
 
   const handleSelectPlanCard = (p) => {
@@ -831,6 +846,184 @@ export default function PlanSelectionModal({
                 onSelect={(p) => handleSelectPlanCard(p)}
               />
             </div>
+
+            {/* RECOMENDADOR INTERACTIVO: ¿CUÁL PLAN ME CONVIENE? */}
+            <div style={{ marginTop: '14px' }}>
+              {!showRecommender ? (
+                <div style={{ textAlign: 'center' }}>
+                  <button
+                    type="button"
+                    onClick={() => setShowRecommender(true)}
+                    style={{
+                      background: 'linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)',
+                      color: '#C2410C',
+                      border: '1.5px solid #FDBA74',
+                      borderRadius: '999px',
+                      padding: '9px 18px',
+                      fontSize: '13px',
+                      fontWeight: '800',
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      boxShadow: '0 4px 12px rgba(242, 96, 0, 0.12)',
+                      transition: 'transform 0.15s ease'
+                    }}
+                  >
+                    <span>🎯</span>
+                    <span>¿No sabes cuál plan elegir? Calcúlalo en 2 clics →</span>
+                  </button>
+                </div>
+              ) : (() => {
+                const rec = getRecommendedPlanInfo();
+                const jobOptions = [
+                  { id: 'low', label: '1 – 3 trabajos' },
+                  { id: 'mid', label: '4 – 8 trabajos' },
+                  { id: 'high', label: '9 – 12 trabajos' },
+                  { id: 'unlimited', label: '12+ (Sin límite)' }
+                ];
+                const ratingOptions = [
+                  { id: 'r0', label: 'Nuevo / 0 - 3.9 ⭐' },
+                  { id: 'r40', label: '4.0 - 4.4 ⭐' },
+                  { id: 'r45', label: '4.5 - 4.7 ⭐' },
+                  { id: 'r48', label: '4.8 - 5.0 ⭐' }
+                ];
+                return (
+                  <div
+                    style={{
+                      background: '#F8FAFC',
+                      border: '1.5px solid #E2E8F0',
+                      borderRadius: '20px',
+                      padding: '16px 18px',
+                      animation: 'lpPlanHoverReveal 0.22s ease-out both'
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', gap: '8px', flexWrap: 'wrap' }}>
+                      <div style={{ fontSize: '14px', fontWeight: '900', color: '#0F172A', display: 'flex', alignItems: 'center', gap: '7px' }}>
+                        <span>🎯</span>
+                        <span>Asistente: ¿Cuál plan me conviene?</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowRecommender(false)}
+                        style={{
+                          background: 'transparent',
+                          border: 'none',
+                          color: '#64748B',
+                          fontSize: '12px',
+                          fontWeight: '800',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Ocultar ✕
+                      </button>
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', marginBottom: '14px' }}>
+                      <div>
+                        <div style={{ fontSize: '11.5px', fontWeight: '800', color: '#475569', marginBottom: '6px' }}>
+                          1. ¿Cuántos trabajos buscas al mes?
+                        </div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                          {jobOptions.map((opt) => (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => setRecJobs(opt.id)}
+                              style={{
+                                padding: '6px 11px',
+                                borderRadius: '999px',
+                                fontSize: '12px',
+                                fontWeight: '800',
+                                cursor: 'pointer',
+                                border: recJobs === opt.id ? '1.5px solid #F26000' : '1px solid #CBD5E1',
+                                background: recJobs === opt.id ? '#FFF7ED' : '#FFFFFF',
+                                color: recJobs === opt.id ? '#C2410C' : '#334155'
+                              }}
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <div style={{ fontSize: '11.5px', fontWeight: '800', color: '#475569', marginBottom: '6px' }}>
+                          2. ¿Cuál es tu calificación actual?
+                        </div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                          {ratingOptions.map((opt) => (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => setRecRating(opt.id)}
+                              style={{
+                                padding: '6px 11px',
+                                borderRadius: '999px',
+                                fontSize: '12px',
+                                fontWeight: '800',
+                                cursor: 'pointer',
+                                border: recRating === opt.id ? '1.5px solid #F26000' : '1px solid #CBD5E1',
+                                background: recRating === opt.id ? '#FFF7ED' : '#FFFFFF',
+                                color: recRating === opt.id ? '#C2410C' : '#334155'
+                              }}
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      style={{
+                        background: rec.plan.lightBg,
+                        border: `1.5px solid ${rec.plan.borderColor}`,
+                        borderRadius: '16px',
+                        padding: '12px 16px',
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '12px'
+                      }}
+                    >
+                      <div style={{ flex: '1 1 280px' }}>
+                        <div style={{ fontSize: '12px', fontWeight: '900', color: rec.plan.color, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                          ✨ Tu plan ideal hoy: {rec.plan.emoji} {rec.plan.name} ({rec.plan.price}/mes)
+                        </div>
+                        <div style={{ fontSize: '12.5px', color: '#1E293B', fontWeight: '600', marginTop: '3px', lineHeight: 1.4 }}>
+                          Con {rec.plan.contracts} puedes generar aprox. <strong>RD${rec.estimatedMonthlyIncome.toLocaleString()}+/mes</strong> — con <strong>1 solo trabajo</strong> cubres tu plan completo.
+                          {rec.cappedByRating && (
+                            <span style={{ display: 'block', color: '#64748B', fontSize: '11.5px', marginTop: '2px' }}>
+                              💡 Al subir tu calificación con buenas reseñas, desbloqueas automáticamente los niveles superiores.
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectPlanCard(rec.plan)}
+                        style={{
+                          background: rec.plan.bg,
+                          color: '#FFFFFF',
+                          border: 'none',
+                          borderRadius: '12px',
+                          padding: '10px 16px',
+                          fontSize: '13px',
+                          fontWeight: '900',
+                          cursor: 'pointer',
+                          whiteSpace: 'nowrap',
+                          boxShadow: `0 6px 14px ${rec.plan.color}40`
+                        }}
+                      >
+                        Elegir {rec.plan.name} →
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
           </div>
         )}
 
@@ -838,14 +1031,14 @@ export default function PlanSelectionModal({
         {/* PASO 2: BENEFICIOS INCLUIDOS DEL PLAN SELECCIONADO            */}
         {/* ============================================================== */}
         {step === 'benefits' && selectedPlan && (
-          <div>
+          <div style={{ paddingBottom: '6px' }}>
             {/* Tarjeta Visual 3D del Plan Seleccionado en el Encabezado */}
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
               {render3DCard(selectedPlan, false)}
             </div>
 
-            <div style={{ textAlign: 'center', marginBottom: '14px' }}>
-              <h3 style={{ fontSize: '22px', fontWeight: '900', color: '#0F172A', margin: '0' }}>
+            <div style={{ textAlign: 'center', marginBottom: '10px' }}>
+              <h3 style={{ fontSize: '20px', fontWeight: '900', color: '#0F172A', margin: '0' }}>
                 Beneficios Incluidos
               </h3>
             </div>
@@ -854,11 +1047,11 @@ export default function PlanSelectionModal({
             <div style={{
               background: '#F8FAFC',
               border: '1.5px solid #E2E8F0',
-              borderRadius: '20px',
-              padding: '18px 20px',
-              marginBottom: '20px'
+              borderRadius: '18px',
+              padding: '14px 16px',
+              marginBottom: '14px'
             }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {selectedPlan.benefits.map((b, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                     <span style={{ color: '#059669', fontSize: '17px', fontWeight: '900', lineHeight: '1.2' }}>✓</span>

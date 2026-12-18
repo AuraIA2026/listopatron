@@ -5243,6 +5243,65 @@ h2.section-title {
   gap: 4px;
 }
 
+/* Ajuste progresivo en laptops (1120px - 1400px) para evitar solapamiento entre los 5 botones y el botón App */
+@media (max-width: 1400px) and (min-width: 901px) {
+  nav {
+    padding: 0 18px !important;
+    gap: 10px;
+  }
+  .nav-left-group {
+    gap: 8px;
+  }
+  .nav-header-buttons {
+    gap: 7px;
+    padding: 0 6px;
+  }
+  .nav-header-buttons .nav-action-btn {
+    padding: 3px 5px 3px 11px;
+    gap: 6px;
+  }
+  .btn-brand-label {
+    font-size: 13px;
+  }
+  .btn-tag-pill {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+  .nav-right-group {
+    gap: 10px;
+  }
+  .nav-btn-direct {
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+  }
+}
+
+@media (max-width: 1140px) and (min-width: 901px) {
+  nav {
+    padding: 0 12px !important;
+    gap: 6px;
+  }
+  .nav-header-buttons {
+    gap: 5px;
+    padding: 0 4px;
+  }
+  .nav-header-buttons .nav-action-btn {
+    padding: 2.5px 4px 2.5px 9px;
+    gap: 4px;
+  }
+  .btn-brand-label {
+    font-size: 11.5px;
+  }
+  .btn-tag-pill {
+    font-size: 10px;
+    padding: 3.5px 8px;
+  }
+  .nav-btn-direct {
+    padding: 7px 11px !important;
+    font-size: 12px !important;
+  }
+}
+
 @media (max-width: 900px) {
   nav {
     padding: 0 8px !important;

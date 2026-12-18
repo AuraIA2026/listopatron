@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ShopCarouselRow from '../components/ShopCarouselRow';
 import { PackagingQuoteWizard, ShopFaqSection } from '../components/ShopExtras';
+import ShopCatalogPdfModal from '../components/ShopCatalogPdfModal';
 import SocialProofToast from '../components/SocialProofToast';
 import { trackEvent } from '../utils/analytics';
 import { StarburstSticker, FlashTagSticker, PriceDropSticker, MiniCardSticker, OfferCountdownClock, FloatingOfferStickerDock } from '../components/OfferStickers';
@@ -574,6 +575,7 @@ export default function ShopPage({ onNavigate, navigate }) {
   const [zoomProduct, setZoomProduct] = useState(null);
   const [shareProduct, setShareProduct] = useState(null);
   const [shareNotice, setShareNotice] = useState('');
+  const [showCatalogModal, setShowCatalogModal] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [quoteList, setQuoteList] = useState(() => {
     try {
@@ -893,6 +895,27 @@ export default function ShopPage({ onNavigate, navigate }) {
               }}
             >
               ⚡ Armar Cotización en 3 Pasos ↓
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                trackEvent('abrir_catalogo_pdf', { source: 'shop_hero' });
+                setShowCatalogModal(true);
+              }}
+              style={{
+                padding: '11px 20px',
+                borderRadius: '999px',
+                border: '1.5px solid rgba(255,255,255,0.45)',
+                background: 'rgba(15, 23, 42, 0.78)',
+                color: '#FFFFFF',
+                fontWeight: '900',
+                fontSize: '13.5px',
+                cursor: 'pointer',
+                backdropFilter: 'blur(6px)',
+                boxShadow: '0 6px 16px rgba(0, 0, 0, 0.3)',
+              }}
+            >
+              📄 Catálogo PDF / Compartir
             </button>
             <button
               type="button"
@@ -2063,6 +2086,13 @@ export default function ShopPage({ onNavigate, navigate }) {
           </div>
         </div>
       )}
+
+      {/* MODAL CATÁLOGO DESCARGABLE PDF / COMPARTIR */}
+      <ShopCatalogPdfModal
+        isOpen={showCatalogModal}
+        onClose={() => setShowCatalogModal(false)}
+        products={products}
+      />
 
       {/* PRUEBA SOCIAL DISCRETA EN LA TIENDA */}
       <SocialProofToast context="shop" />
