@@ -1636,10 +1636,10 @@ export default function ShopPage({ onNavigate, navigate }) {
               >
                 <img
                   src="/assets/hellou_logo.png"
-                  alt="Hellou"
+                  alt="Hellou App"
                   style={{ height: '26px', width: 'auto', display: 'block', objectFit: 'contain' }}
                 />
-                <span>Compartir en Hellou</span>
+                <span>Compartir en Hellou App</span>
               </a>
 
               {/* 4. Copiar enlace directo */}
