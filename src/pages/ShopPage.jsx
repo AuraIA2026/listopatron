@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import ShopCarouselRow from '../components/ShopCarouselRow';
 import { PackagingQuoteWizard, ShopFaqSection } from '../components/ShopExtras';
+import SocialProofToast from '../components/SocialProofToast';
+import { trackEvent } from '../utils/analytics';
 import { StarburstSticker, FlashTagSticker, PriceDropSticker, MiniCardSticker, OfferCountdownClock, FloatingOfferStickerDock } from '../components/OfferStickers';
 
 const R = '/tienda/ropa/';
@@ -10,6 +12,15 @@ const WA_NUMBER = '18099090455';
 const getQuoteWhatsAppUrl = (product) => {
   const msg = `¡Hola Listo Patrón! Vi la oferta (${product.offerTag || 'Oferta Especial'}) de "${product.name}" en la tienda web y me gustaría cotizarlo para mi negocio.`;
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+};
+
+const getShareWhatsAppUrl = (product) => {
+  const productUrl = `https://listopatron.com.do/?page=shop&item=${product.id}`;
+  const offerNote = product.quoteOnly
+    ? `🔥 ${product.offerTag || 'OFERTA'} (${product.offerLabel || 'Oferta Especial'})`
+    : `RD$ ${product.price.toLocaleString()}`;
+  const msg = `Mira este producto en la Tienda de Listo Patrón 👇\n*${product.name}*\n${offerNote}\n${productUrl}`;
+  return `https://wa.me/?text=${encodeURIComponent(msg)}`;
 };
 
 const products = [
@@ -679,9 +690,25 @@ export default function ShopPage({ onNavigate, navigate }) {
     return `https://wa.me/18099090455?text=${text}`;
   };
 
-  // Reset page position on mount & support Escape key for zoom lightbox
+  // Reset page position on mount & support deep links (?cat=... & ?item=...)
   useEffect(() => {
     window.scrollTo(0, 0);
+    if (typeof window !== 'undefined') {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const cat = params.get('cat');
+        if (cat && ['empaques', 'cajas', 'uniformes_local', 'pantalones', 'proteccion', 'seguridad'].includes(cat)) {
+          setSelectedCategory(cat);
+        }
+        const itemId = Number(params.get('item'));
+        if (itemId) {
+          const found = products.find((p) => p.id === itemId);
+          if (found) setZoomProduct(found);
+        }
+      } catch {
+        // ignore URL parse issues
+      }
+    }
   }, []);
 
   useEffect(() => {
@@ -1114,6 +1141,7 @@ export default function ShopPage({ onNavigate, navigate }) {
                           href={getQuoteWhatsAppUrl(product)}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => trackEvent('cotizar_whatsapp', { product_id: product.id, product_name: product.name, offer: product.offerTag || 'OFERTA' })}
                           style={{
                             display: 'flex',
                             alignItems: 'center',
@@ -1143,32 +1171,59 @@ export default function ShopPage({ onNavigate, navigate }) {
                           <span>💬 Cotizar por WhatsApp</span>
                           <span>→</span>
                         </a>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (isInQuoteList(product.id)) {
-                              setIsQuoteOpen(true);
-                            } else {
-                              toggleQuoteProduct(product);
-                            }
-                          }}
-                          style={{
-                            width: '100%',
-                            padding: '9px 12px',
-                            borderRadius: '12px',
-                            border: isInQuoteList(product.id) ? '1.5px solid #F26000' : '1.5px dashed #CBD5E1',
-                            background: isInQuoteList(product.id) ? '#FFF7ED' : '#FFFFFF',
-                            color: isInQuoteList(product.id) ? '#C2410C' : '#334155',
-                            fontWeight: '800',
-                            fontSize: '12.5px',
-                            cursor: 'pointer',
-                            transition: 'all 0.2s ease',
-                          }}
-                        >
-                          {isInQuoteList(product.id)
-                            ? `✓ En tu cotización (${quoteList.length}) · Ver lista`
-                            : '+ Sumar a cotización múltiple'}
-                        </button>
+                        <div style={{ display: 'flex', gap: '8px' }}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (isInQuoteList(product.id)) {
+                                setIsQuoteOpen(true);
+                              } else {
+                                toggleQuoteProduct(product);
+                              }
+                            }}
+                            style={{
+                              flex: 1,
+                              padding: '9px 10px',
+                              borderRadius: '12px',
+                              border: isInQuoteList(product.id) ? '1.5px solid #F26000' : '1.5px dashed #CBD5E1',
+                              background: isInQuoteList(product.id) ? '#FFF7ED' : '#FFFFFF',
+                              color: isInQuoteList(product.id) ? '#C2410C' : '#334155',
+                              fontWeight: '800',
+                              fontSize: '12px',
+                              cursor: 'pointer',
+                              transition: 'all 0.2s ease',
+                            }}
+                          >
+                            {isInQuoteList(product.id)
+                              ? `✓ En lista (${quoteList.length})`
+                              : '+ Sumar a cotización'}
+                          </button>
+                          <a
+                            href={getShareWhatsAppUrl(product)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => trackEvent('compartir_producto', { product_id: product.id, product_name: product.name })}
+                            title={`Compartir ${product.name} por WhatsApp`}
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              gap: '5px',
+                              padding: '9px 12px',
+                              borderRadius: '12px',
+                              border: '1.5px solid #E2E8F0',
+                              background: '#F8FAFC',
+                              color: '#0F172A',
+                              fontWeight: '800',
+                              fontSize: '12px',
+                              textDecoration: 'none',
+                              whiteSpace: 'nowrap',
+                              transition: 'all 0.2s ease',
+                            }}
+                          >
+                            📤 Compartir
+                          </a>
+                        </div>
                       </>
                     ) : (
                       <>
@@ -1298,29 +1353,55 @@ export default function ShopPage({ onNavigate, navigate }) {
               <p style={{ margin: '0 0 18px', fontSize: '14px', color: '#475569', lineHeight: '1.55' }}>{zoomProduct.description}</p>
 
               {zoomProduct.quoteOnly ? (
-                <a
-                  href={getQuoteWhatsAppUrl(zoomProduct)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    width: '100%',
-                    padding: '14px 18px',
-                    borderRadius: '14px',
-                    background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
-                    color: '#FFFFFF',
-                    fontWeight: '900',
-                    fontSize: '15px',
-                    textDecoration: 'none',
-                    boxShadow: '0 8px 22px rgba(37, 211, 102, 0.38)',
-                    boxSizing: 'border-box',
-                  }}
-                >
-                  💬 Cotizar este producto por WhatsApp →
-                </a>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                  <a
+                    href={getQuoteWhatsAppUrl(zoomProduct)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('cotizar_whatsapp', { source: 'zoom_modal', product_id: zoomProduct.id, product_name: zoomProduct.name })}
+                    style={{
+                      flex: '1 1 220px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '8px',
+                      padding: '14px 18px',
+                      borderRadius: '14px',
+                      background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+                      color: '#FFFFFF',
+                      fontWeight: '900',
+                      fontSize: '15px',
+                      textDecoration: 'none',
+                      boxShadow: '0 8px 22px rgba(37, 211, 102, 0.38)',
+                      boxSizing: 'border-box',
+                    }}
+                  >
+                    💬 Cotizar por WhatsApp →
+                  </a>
+                  <a
+                    href={getShareWhatsAppUrl(zoomProduct)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('compartir_producto', { source: 'zoom_modal', product_id: zoomProduct.id, product_name: zoomProduct.name })}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '6px',
+                      padding: '14px 18px',
+                      borderRadius: '14px',
+                      border: '1.5px solid #CBD5E1',
+                      background: '#F8FAFC',
+                      color: '#0F172A',
+                      fontWeight: '900',
+                      fontSize: '14px',
+                      textDecoration: 'none',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    📤 Compartir
+                  </a>
+                </div>
               ) : (
                 <div style={{ display: 'flex', gap: '10px' }}>
                   <button
@@ -1655,6 +1736,7 @@ export default function ShopPage({ onNavigate, navigate }) {
                     href={getMultiQuoteWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('cotizar_multiple_whatsapp', { items_count: quoteList.length, city: quoteBusiness.city })}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -1680,6 +1762,9 @@ export default function ShopPage({ onNavigate, navigate }) {
           </div>
         </div>
       )}
+
+      {/* PRUEBA SOCIAL DISCRETA EN LA TIENDA */}
+      <SocialProofToast context="shop" />
 
       {/* FOOTER */}
       <FloatingOfferStickerDock

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { OfferCountdownClock } from './OfferStickers';
+import { trackEvent } from '../utils/analytics';
 import './ShopExtras.css';
 
 const WA_NUMBER = '18099090455';
@@ -196,6 +197,7 @@ export function PackagingQuoteWizard() {
             href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('cotizar_whatsapp', { source: 'quote_wizard', product: selectedType.label, qty: selectedQty.label, city })}
             className="lp-wiz-cta"
           >
             💬 Recibir Cotización por WhatsApp →

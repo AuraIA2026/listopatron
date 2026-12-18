@@ -18,6 +18,8 @@ import logoMarcador from '../assets/logo_marcador.png';
 import ShopCarouselRow from '../components/ShopCarouselRow';
 import ServiceCategoryGrid from '../components/ServiceCategoryGrid';
 import TestimonialsSection from '../components/TestimonialsSection';
+import SocialProofToast from '../components/SocialProofToast';
+import { trackEvent } from '../utils/analytics';
 import {
   StarburstSticker,
   FlashTagSticker,
@@ -1079,12 +1081,16 @@ export default function LandingPage({ navigate, lang }) {
     </div>
   </a>
 
+  {/*  PRUEBA SOCIAL DISCRETA EN RD  */}
+  <SocialProofToast context="home" />
+
   {/*  STICKER FLOTANTE INTERACTIVO DE OFERTAS  */}
   <FloatingOfferStickerDock
-    onOpenPlans={() => setShowPlanModal(true)}
-    onOpenPartner={() => setShowDeliveryModal(true)}
+    onOpenPlans={() => { trackEvent('ver_planes', { source: 'floating_dock' }); setShowPlanModal(true); }}
+    onOpenPartner={() => { trackEvent('inscribir_comercio', { source: 'floating_dock' }); setShowDeliveryModal(true); }}
     onOpenShop={() => navigate ? navigate('shop') : (window.location.href = '/?page=shop')}
     onOpenBolsasWhatsApp={() => {
+      trackEvent('cotizar_whatsapp', { source: 'floating_dock', product: 'Bolsas 30% OFF' });
       const msg = encodeURIComponent("¡Hola Listo Patrón! Quiero fabricar bolsas con mi logo y aprovechar la oferta limitada de 30% OFF.");
       window.open(`https://wa.me/18099090455?text=${msg}`, '_blank');
     }}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react'
 import LandingPage from './pages/LandingPage'
+import { initAnalytics } from './utils/analytics'
 import './index.css'
 import './premium.css'
 
@@ -52,6 +53,7 @@ export default function App() {
   };
 
   useEffect(() => {
+    initAnalytics();
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search);
       if (params.get('page') === 'shop' || window.location.hash.includes('shop')) {
