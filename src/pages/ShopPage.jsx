@@ -743,6 +743,18 @@ export default function ShopPage({ onNavigate, navigate }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [zoomProduct, shareProduct]);
 
+  const handleSelectCategory = (cat) => {
+    setSelectedCategory(cat);
+    if (typeof window !== 'undefined' && window.history && window.history.replaceState) {
+      try {
+        const cleanPath = window.location.pathname.includes('index.html') ? window.location.pathname : '/';
+        const nextUrl = cat === 'all' ? `${cleanPath}?page=shop` : `${cleanPath}?page=shop&cat=${encodeURIComponent(cat)}`;
+        window.history.replaceState({}, '', nextUrl);
+      } catch {
+        // ignore history error
+      }
+    }
+  };
   const openShareModal = (product) => {
     setShareNotice('');
     setShareProduct(product);
@@ -863,7 +875,43 @@ export default function ShopPage({ onNavigate, navigate }) {
               <span className="shop-hero-brand-name">Listo<span className="shop-hero-brand-accent">Patrón</span></span>
             </div>
           </h1>
-          <p className="shop-hero-desc">Herramientas y accesorios de seguridad industrial con envíos rápidos a todo el país. Especialmente seleccionados para los profesionales de Listo Patrón.</p>
+          <p className="shop-hero-desc">Bolsas personalizadas, cajas full color, mochilas de delivery, uniformes y equipos de seguridad con envíos rápidos a toda República Dominicana.</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px', marginTop: '18px' }}>
+            <button
+              type="button"
+              onClick={() => document.getElementById('cotizador-rapido')?.scrollIntoView({ behavior: 'smooth' })}
+              style={{
+                padding: '11px 22px',
+                borderRadius: '999px',
+                border: '2px solid rgba(255,255,255,0.35)',
+                background: 'linear-gradient(135deg, #FF7A1F 0%, #F26000 100%)',
+                color: '#FFFFFF',
+                fontWeight: '900',
+                fontSize: '13.5px',
+                cursor: 'pointer',
+                boxShadow: '0 8px 20px rgba(242, 96, 0, 0.4)',
+              }}
+            >
+              ⚡ Armar Cotización en 3 Pasos ↓
+            </button>
+            <button
+              type="button"
+              onClick={() => document.getElementById('faq-tienda')?.scrollIntoView({ behavior: 'smooth' })}
+              style={{
+                padding: '11px 20px',
+                borderRadius: '999px',
+                border: '1.5px solid rgba(255,255,255,0.35)',
+                background: 'rgba(255,255,255,0.1)',
+                color: '#FFFFFF',
+                fontWeight: '800',
+                fontSize: '13.5px',
+                cursor: 'pointer',
+                backdropFilter: 'blur(6px)',
+              }}
+            >
+              ❓ Dudas y Envíos ↓
+            </button>
+          </div>
         </div>
       </header>
 
@@ -1003,43 +1051,43 @@ export default function ShopPage({ onNavigate, navigate }) {
           <div className="filter-pills" style={{ "marginBottom": "30px", "justifyContent": "center", "display": "flex", "flexWrap": "wrap", "gap": "8px" }}>
             <button 
               className={`filter-pill ${selectedCategory === 'all' ? 'active' : ''}`}
-              onClick={() => setSelectedCategory('all')}
+              onClick={() => handleSelectCategory('all')}
             >
               Todos ({products.length})
             </button>
             <button 
               className={`filter-pill ${selectedCategory === 'empaques' ? 'active' : ''}`}
-              onClick={() => setSelectedCategory('empaques')}
+              onClick={() => handleSelectCategory('empaques')}
             >
               🛍️ Bolsas y Empaques
             </button>
             <button 
               className={`filter-pill ${selectedCategory === 'cajas' ? 'active' : ''}`}
-              onClick={() => setSelectedCategory('cajas')}
+              onClick={() => handleSelectCategory('cajas')}
             >
               📦 Cajas y Envases
             </button>
             <button 
               className={`filter-pill ${selectedCategory === 'uniformes_local' ? 'active' : ''}`}
-              onClick={() => setSelectedCategory('uniformes_local')}
+              onClick={() => handleSelectCategory('uniformes_local')}
             >
               🎒 Uniformes y Delivery
             </button>
             <button 
               className={`filter-pill ${selectedCategory === 'pantalones' ? 'active' : ''}`}
-              onClick={() => setSelectedCategory('pantalones')}
+              onClick={() => handleSelectCategory('pantalones')}
             >
               👖 Pantalones de Trabajo
             </button>
             <button 
               className={`filter-pill ${selectedCategory === 'proteccion' ? 'active' : ''}`}
-              onClick={() => setSelectedCategory('proteccion')}
+              onClick={() => handleSelectCategory('proteccion')}
             >
               🛡️ Trajes y Protección
             </button>
             <button 
               className={`filter-pill ${selectedCategory === 'seguridad' ? 'active' : ''}`}
-              onClick={() => setSelectedCategory('seguridad')}
+              onClick={() => handleSelectCategory('seguridad')}
             >
               🧯 Equipos de Seguridad
             </button>
