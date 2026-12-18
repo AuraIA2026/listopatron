@@ -20,6 +20,7 @@ import ServiceCategoryGrid from '../components/ServiceCategoryGrid';
 import TestimonialsSection from '../components/TestimonialsSection';
 import SocialProofToast from '../components/SocialProofToast';
 import WhatsAppQuickMenu from '../components/WhatsAppQuickMenu';
+import { HeroPartnerFlyer, HeroBolsasFlyer } from '../components/HeroSideFlyers';
 import { trackEvent } from '../utils/analytics';
 import {
   StarburstSticker,
@@ -1215,27 +1216,32 @@ export default function LandingPage({ navigate, lang }) {
 {/*  PORTADA PRINCIPAL / VIDEO OFICIAL PROFESIONALES  */}
 <div id="intro-portada-container" style={{"width": "100%", "background": "#F26000", "paddingTop": "70px", "display": "flex", "flexDirection": "column", "alignItems": "center", "position": "relative"}}>
 
-    {/* CINTILLO SUPERIOR (Automático: Navideño en temporada / Ofertas todo el año) */}
-    <div className="navidad-hero-banner">
-      <div className="navidad-banner-content">
-        <span className="navidad-tree-icon">{isNavidadSeason ? '🎄' : '🔥'}</span>
-        <div className="navidad-banner-texts">
-          <span className="navidad-banner-tag">
-            {isNavidadSeason ? '¡Especial Navideño Dominicano!' : '¡Ofertas Activas en Toda RD!'}
-          </span>
-          <span className="navidad-banner-headline">
-            {isNavidadSeason
-              ? '¡Llegó Santa a República Dominicana! En esta Navidad, los mejores profesionales de RD llegan directo a tu hogar o negocio. 🎅✨'
-              : 'Profesionales verificados en 15 min, 90 días gratis para comercios y 30% OFF en bolsas personalizadas. 🇩🇴⚡'}
-          </span>
-        </div>
-        <a href="#buscar-servicios" className="navidad-banner-action">
-          🔍 Buscar Servicios
-        </a>
-      </div>
-    </div>
+    {/* BLOQUE PRINCIPAL: FLYER COMERCIOS PARTNER | CINTILLO + VIDEO | FLYER BOLSAS DE PAPEL */}
+    <div className="lp-hero-flank-layout">
+      <HeroPartnerFlyer onOpenPartner={() => setShowDeliveryModal(true)} />
 
-    <div style={{"position": "relative", "width": "100%", "maxWidth": "1000px", "boxShadow": "0 0 40px rgba(0,0,0,0.3)", "overflow": "hidden", "background": "#000", "borderRadius": "16px", "margin": "0 15px", "aspectRatio": "250 / 111", "minHeight": "175px"}}>
+      <div className="lp-hero-center-col">
+        {/* CINTILLO SUPERIOR (Automático: Navideño en temporada / Ofertas todo el año) */}
+        <div className="navidad-hero-banner">
+          <div className="navidad-banner-content">
+            <span className="navidad-tree-icon">{isNavidadSeason ? '🎄' : '🔥'}</span>
+            <div className="navidad-banner-texts">
+              <span className="navidad-banner-tag">
+                {isNavidadSeason ? '¡Especial Navideño Dominicano!' : '¡Ofertas Activas en Toda RD!'}
+              </span>
+              <span className="navidad-banner-headline">
+                {isNavidadSeason
+                  ? '¡Llegó Santa a República Dominicana! En esta Navidad, los mejores profesionales de RD llegan directo a tu hogar o negocio. 🎅✨'
+                  : 'Profesionales verificados en 15 min, 90 días gratis para comercios y 30% OFF en bolsas personalizadas. 🇩🇴⚡'}
+              </span>
+            </div>
+            <a href="#buscar-servicios" className="navidad-banner-action">
+              🔍 Buscar Servicios
+            </a>
+          </div>
+        </div>
+
+        <div className="lp-hero-video-card">
       
       {/* Copos de nieve decorativos solo durante temporada navideña */}
       {isNavidadSeason && (
@@ -1364,6 +1370,14 @@ export default function LandingPage({ navigate, lang }) {
            />
          </a>
       </div>
+        </div>
+      </div>
+
+      <HeroBolsasFlyer
+        onCustomize={() => {
+          window.location.href = '/?page=shop&customizer=1';
+        }}
+      />
     </div>
 
     {/* TIRA ALINEADA Y ANIMADA DE STICKERS DE OFERTAS */}
@@ -1405,6 +1419,16 @@ export default function LandingPage({ navigate, lang }) {
           onClick={() => setShowPlanModal(true)}
         />
       </div>
+    </div>
+
+    {/* FLYERS VERTICALES EN MÓVIL Y TABLET */}
+    <div className="lp-hero-flyers-mobile-row">
+      <HeroPartnerFlyer onOpenPartner={() => setShowDeliveryModal(true)} />
+      <HeroBolsasFlyer
+        onCustomize={() => {
+          window.location.href = '/?page=shop&customizer=1';
+        }}
+      />
     </div>
 
     {/*  CARRUSEL OFICIAL DE PLANES PROFESIONALES (BÁSICO, GOLD, PLATINUM, VIP)  */}
