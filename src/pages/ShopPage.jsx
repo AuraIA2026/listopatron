@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import ShopCarouselRow from '../components/ShopCarouselRow';
 import { PackagingQuoteWizard, ShopFaqSection } from '../components/ShopExtras';
 import ShopCatalogPdfModal from '../components/ShopCatalogPdfModal';
+import BagCustomizerStudio from '../components/BagCustomizerStudio';
 import SocialProofToast from '../components/SocialProofToast';
 import { trackEvent } from '../utils/analytics';
 import { StarburstSticker, FlashTagSticker, PriceDropSticker, MiniCardSticker, OfferCountdownClock, FloatingOfferStickerDock } from '../components/OfferStickers';
@@ -727,6 +728,11 @@ export default function ShopPage({ onNavigate, navigate }) {
           const found = products.find((p) => p.id === itemId);
           if (found) setZoomProduct(found);
         }
+        if (params.get('customizer') === '1' || window.location.hash === '#personalizar-bolsa') {
+          setTimeout(() => {
+            document.getElementById('personalizar-bolsa')?.scrollIntoView({ behavior: 'smooth' });
+          }, 300);
+        }
       } catch {
         // ignore URL parse issues
       }
@@ -879,6 +885,26 @@ export default function ShopPage({ onNavigate, navigate }) {
           </h1>
           <p className="shop-hero-desc">Bolsas personalizadas, cajas full color, mochilas de delivery, uniformes y equipos de seguridad con envíos rápidos a toda República Dominicana.</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px', marginTop: '18px' }}>
+            <button
+              type="button"
+              onClick={() => {
+                trackEvent('ir_personalizador_bolsa', { source: 'shop_hero' });
+                document.getElementById('personalizar-bolsa')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              style={{
+                padding: '11px 22px',
+                borderRadius: '999px',
+                border: '2px solid #FDE047',
+                background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+                color: '#FFFFFF',
+                fontWeight: '900',
+                fontSize: '13.5px',
+                cursor: 'pointer',
+                boxShadow: '0 8px 22px rgba(37, 211, 102, 0.42)',
+              }}
+            >
+              🎨 Personaliza Tu Bolsa (3 Caras) ↓
+            </button>
             <button
               type="button"
               onClick={() => document.getElementById('cotizador-rapido')?.scrollIntoView({ behavior: 'smooth' })}
@@ -1371,6 +1397,9 @@ export default function ShopPage({ onNavigate, navigate }) {
               </button>
             </div>
           )}
+          {/* ESTUDIO INTERACTIVO: PERSONALIZA TU BOLSA (FRENTE · LADO · ATRÁS) */}
+          <BagCustomizerStudio />
+
           {/* COTIZADOR RÁPIDO EN 3 PASOS + FAQ DE EMPAQUES Y ENVÍOS */}
           <PackagingQuoteWizard />
           <ShopFaqSection />
