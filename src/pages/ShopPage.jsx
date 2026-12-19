@@ -3,7 +3,6 @@ import ShopCarouselRow from '../components/ShopCarouselRow';
 import { PackagingQuoteWizard, ShopFaqSection } from '../components/ShopExtras';
 import ShopCatalogPdfModal from '../components/ShopCatalogPdfModal';
 import BagCustomizerStudio from '../components/BagCustomizerStudio';
-import SocialProofToast from '../components/SocialProofToast';
 import { trackEvent } from '../utils/analytics';
 import { StarburstSticker, FlashTagSticker, PriceDropSticker, MiniCardSticker, OfferCountdownClock, FloatingOfferStickerDock } from '../components/OfferStickers';
 
@@ -2216,7 +2215,6 @@ export default function ShopPage({ onNavigate, navigate }) {
       />
 
       {/* PRUEBA SOCIAL DISCRETA EN LA TIENDA */}
-      <SocialProofToast context="shop" />
 
       {/* FOOTER */}
       <FloatingOfferStickerDock

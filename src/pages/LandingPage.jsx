@@ -18,7 +18,6 @@ import logoMarcador from '../assets/logo_marcador.png';
 import ShopCarouselRow from '../components/ShopCarouselRow';
 import ServiceCategoryGrid from '../components/ServiceCategoryGrid';
 import TestimonialsSection from '../components/TestimonialsSection';
-import SocialProofToast from '../components/SocialProofToast';
 import WhatsAppQuickMenu from '../components/WhatsAppQuickMenu';
 import { HeroLeftSkyscraper, HeroRightSkyscraper, HeroMobileFlyersGrid } from '../components/HeroSideFlyers';
 import { trackEvent } from '../utils/analytics';
@@ -1070,7 +1069,6 @@ export default function LandingPage({ navigate, lang }) {
   <WhatsAppQuickMenu onGoCustomizer={() => { window.location.href = '/?page=shop&customizer=1'; }} />
 
   {/*  PRUEBA SOCIAL DISCRETA EN RD  */}
-  <SocialProofToast context="home" />
 
   {/*  STICKER FLOTANTE INTERACTIVO DE OFERTAS  */}
   <FloatingOfferStickerDock
